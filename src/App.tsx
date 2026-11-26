@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   Bot,
@@ -14,7 +14,7 @@ import {
   Users,
   SearchCheck,
 } from 'lucide-react';
-import { TOPIC_DRILLS } from './data/accaData';
+import { PLAN_14, SYLLABUS_AREA_NAMES, TOPIC_DRILLS } from './data/accaData';
 import { ADMIN_EMAIL, auth, googleProvider } from './firebase';
 import {
   ensureAndLoadUserProfile,
@@ -34,10 +34,24 @@ import type {
 import {
   computeReadinessScore,
   createDefaultProgress,
+  getAreaPercentage,
   normalizeProgress,
+  stampAreasPracticed,
   SYLLABUS_AREAS,
   touchStudyStreak,
 } from './utils/progressMetrics';
+import {
+  dispatchWeakAreaDesktopNotification,
+  evaluateWeakAreas,
+  getDesktopPermission,
+  getUnnotifiedOverdueAreas,
+  loadReminderPreferences,
+  requestDesktopPermission,
+  saveReminderPreferences,
+  type DesktopPermissionState,
+  type ReminderPreferences,
+  type WeakAreaStatus,
+} from './utils/weakAreaReminders';
 import { TutorView } from './components/TutorView';
 import { DashboardView } from './components/DashboardView';
 import { RevisionView } from './components/RevisionView';
@@ -46,6 +60,10 @@ import { SandboxView } from './components/SandboxView';
 import { FormulaeDrawer, FormulaeView } from './components/FormulaeView';
 import { DiagnosticModal } from './components/DiagnosticModal';
 import { CohortTrackerModal } from './components/CohortTrackerModal';
+import {
+  WeakAreaAlertsMenu,
+  WeakAreaPersistentToast,
+} from './components/WeakAreaReminderCenter';
 
 const STORAGE_KEY = 'acca_ma_cmd_v6';
 
@@ -68,6 +86,23 @@ function mergeAreaDeltas(base: AreaStatsMap, deltas: AreaStatsMap): AreaStatsMap
     };
   }
   return next;
+}
+
+function reconcileWeakAreas(
+  existingWeak: SyllabusArea[],
+  missedAreas: SyllabusArea[],
+  areaStats: AreaStatsMap
+): SyllabusArea[] {
+  const merged = new Set<SyllabusArea>([...existingWeak, ...missedAreas]);
+  for (const area of SYLLABUS_AREAS) {
+    const pct = getAreaPercentage(areaStats, area);
+    if (pct !== null && pct < 50) {
+      merged.add(area);
+    } else if (pct !== null && pct >= 50) {
+      merged.delete(area);
+    }
+  }
+  return Array.from(merged);
 }
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; breadcrumb: string; icon: typeof Bot }> = [
@@ -98,6 +133,12 @@ export default function App() {
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
   const [cohortOpen, setCohortOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [reminderPrefs, setReminderPrefs] = useState<ReminderPreferences>(loadReminderPreferences);
+  const [desktopPermission, setDesktopPermission] = useState<DesktopPermissionState>(
+    getDesktopPermission
+  );
+  const [clockNowMs, setClockNowMs] = useState<number>(() => Date.now());
+  const [previewAlertAreas, setPreviewAlertAreas] = useState<WeakAreaStatus[] | null>(null);
 
   const saveTimerRef = useRef<number | null>(null);
 
@@ -230,13 +271,19 @@ export default function App() {
   );
 
   const handleTogglePlanDay = useCallback((day: number) => {
+    const planItem = PLAN_14.find((p) => p.d === day);
     setProgress((prev) => {
-      const planDone = prev.planDone.includes(day)
-        ? prev.planDone.filter((d) => d !== day)
-        : [...prev.planDone, day];
+      const markingDone = !prev.planDone.includes(day);
+      const planDone = markingDone
+        ? [...prev.planDone, day]
+        : prev.planDone.filter((d) => d !== day);
       const nextBase: StudyProgressState = {
         ...prev,
         planDone,
+        areaLastPracticed:
+          markingDone && planItem
+            ? stampAreasPracticed(prev.areaLastPracticed, [planItem.a])
+            : prev.areaLastPracticed,
         loopSteps: { ...prev.loopSteps, plan: planDone.length > 0 || prev.loopSteps.plan },
       };
       const nextReadiness = computeReadinessScore(nextBase);
@@ -256,11 +303,16 @@ export default function App() {
   }, [showToast]);
 
   const handleMarkDrillDone = useCallback((drillId: string) => {
+    const drillItem = TOPIC_DRILLS.find((d) => d.id === drillId);
     setProgress((prev) => {
-      if (prev.drillsDone.includes(drillId)) return prev;
+      const alreadyDone = prev.drillsDone.includes(drillId);
+      const nextAreaLastPracticed = drillItem
+        ? stampAreasPracticed(prev.areaLastPracticed, [drillItem.area])
+        : prev.areaLastPracticed;
       const nextBase: StudyProgressState = {
         ...prev,
-        drillsDone: [...prev.drillsDone, drillId],
+        drillsDone: alreadyDone ? prev.drillsDone : [...prev.drillsDone, drillId],
+        areaLastPracticed: nextAreaLastPracticed,
         loopSteps: { ...prev.loopSteps, practise: true },
       };
       const nextReadiness = computeReadinessScore(nextBase);
@@ -276,6 +328,7 @@ export default function App() {
       areaDeltas: AreaStatsMap,
       title: string
     ) => {
+      const testedAreas = SYLLABUS_AREAS.filter((a) => areaDeltas[a].total > 0);
       let computedNextReadiness = 0;
       setProgress((prev) => {
         const areaStats = mergeAreaDeltas(prev.areaStats, areaDeltas);
@@ -283,15 +336,15 @@ export default function App() {
           ...prev,
           sessionRight: prev.sessionRight + earned,
           sessionTotal: prev.sessionTotal + max,
-          weakAreas: Array.from(new Set([...prev.weakAreas, ...missedAreas])),
+          weakAreas: reconcileWeakAreas(prev.weakAreas, missedAreas, areaStats),
           areaStats,
+          areaLastPracticed: stampAreasPracticed(prev.areaLastPracticed, testedAreas),
           loopSteps: { ...prev.loopSteps, practise: true },
         };
         computedNextReadiness = computeReadinessScore(nextBase);
         return { ...nextBase, ...touchStudyStreak(prev, computedNextReadiness) };
       });
 
-      const testedAreas = SYLLABUS_AREAS.filter((a) => areaDeltas[a].total > 0);
       const area: SyllabusFilter = testedAreas.length === 1 ? testedAreas[0] : 'ALL';
       pushLocalOrCloudAttempt({
         kind: 'quiz',
@@ -312,6 +365,7 @@ export default function App() {
       areaDeltas: AreaStatsMap;
       missedAreas: SyllabusArea[];
     }) => {
+      const testedAreas = SYLLABUS_AREAS.filter((a) => result.areaDeltas[a].total > 0);
       let computedNextReadiness = 0;
       setProgress((prev) => {
         const areaStats = mergeAreaDeltas(prev.areaStats, result.areaDeltas);
@@ -320,8 +374,9 @@ export default function App() {
           diagnosticDone: true,
           sessionRight: prev.sessionRight + result.earned,
           sessionTotal: prev.sessionTotal + result.max,
-          weakAreas: Array.from(new Set([...prev.weakAreas, ...result.missedAreas])),
+          weakAreas: reconcileWeakAreas(prev.weakAreas, result.missedAreas, areaStats),
           areaStats,
+          areaLastPracticed: stampAreasPracticed(prev.areaLastPracticed, testedAreas),
           loopSteps: { ...prev.loopSteps, diagnose: true, plan: true },
         };
         computedNextReadiness = computeReadinessScore(nextBase);
@@ -349,6 +404,7 @@ export default function App() {
       total: number,
       areaDeltas: AreaStatsMap
     ) => {
+      const testedAreas = SYLLABUS_AREAS.filter((a) => areaDeltas[a].total > 0);
       let computedNextReadiness = 0;
       setProgress((prev) => {
         const areaStats = mergeAreaDeltas(prev.areaStats, areaDeltas);
@@ -357,8 +413,9 @@ export default function App() {
           bestMock: prev.bestMock === null ? pct : Math.max(prev.bestMock, pct),
           sessionRight: prev.sessionRight + earned,
           sessionTotal: prev.sessionTotal + total,
-          weakAreas: Array.from(new Set([...prev.weakAreas, ...missedAreas])),
+          weakAreas: reconcileWeakAreas(prev.weakAreas, missedAreas, areaStats),
           areaStats,
+          areaLastPracticed: stampAreasPracticed(prev.areaLastPracticed, testedAreas),
           loopSteps: { ...prev.loopSteps, rehearse: true },
         };
         computedNextReadiness = computeReadinessScore(nextBase);
@@ -389,17 +446,15 @@ export default function App() {
           },
         };
         const pct = (result.marksAwarded / Math.max(1, result.maxMarks)) * 100;
-        const weakAreas =
-          pct < 50
-            ? Array.from(new Set([...prev.weakAreas, result.area]))
-            : prev.weakAreas;
+        const missedAreas: SyllabusArea[] = pct < 50 ? [result.area] : [];
 
         const nextBase: StudyProgressState = {
           ...prev,
           sessionRight: prev.sessionRight + result.marksAwarded,
           sessionTotal: prev.sessionTotal + result.maxMarks,
-          weakAreas,
+          weakAreas: reconcileWeakAreas(prev.weakAreas, missedAreas, areaStats),
           areaStats,
+          areaLastPracticed: stampAreasPracticed(prev.areaLastPracticed, [result.area]),
           loopSteps: { ...prev.loopSteps, marked: true },
         };
         computedNextReadiness = computeReadinessScore(nextBase);
@@ -436,6 +491,179 @@ export default function App() {
     setActiveTab('tutor');
     setPendingTutorAction({ type: 'weakness', nonce: Date.now() });
   }, []);
+
+  // Persist reminder preferences whenever changed
+  useEffect(() => {
+    saveReminderPreferences(reminderPrefs);
+  }, [reminderPrefs]);
+
+  // Periodically refresh reminder clock (every 15 minutes + on tab visibility return)
+  useEffect(() => {
+    const refreshClock = () => {
+      setClockNowMs(Date.now());
+      setDesktopPermission(getDesktopPermission());
+    };
+    const intervalId = window.setInterval(refreshClock, 15 * 60 * 1000);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        refreshClock();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  const weakAreaStatuses = useMemo(
+    () => evaluateWeakAreas(progress, recentAttempts, clockNowMs),
+    [progress, recentAttempts, clockNowMs]
+  );
+
+  const overdueWeakAreas = useMemo(
+    () => weakAreaStatuses.filter((item) => item.isOverdue),
+    [weakAreaStatuses]
+  );
+
+  const isAlertSnoozed = reminderPrefs.snoozedUntilMs > clockNowMs;
+
+  // Dispatch OS desktop notification automatically when weak areas exceed 48h unpracticed
+  useEffect(() => {
+    if (
+      overdueWeakAreas.length === 0 ||
+      !reminderPrefs.desktopNotificationsEnabled ||
+      desktopPermission !== 'granted'
+    ) {
+      return;
+    }
+
+    const unnotified = getUnnotifiedOverdueAreas(overdueWeakAreas, reminderPrefs, clockNowMs);
+    if (unnotified.length === 0) return;
+
+    const sent = dispatchWeakAreaDesktopNotification(unnotified, handlePracticeArea);
+    if (sent) {
+      setReminderPrefs((prev) => {
+        const nextMap = { ...prev.lastDesktopNotifiedByArea };
+        for (const item of unnotified) {
+          nextMap[item.area] = clockNowMs;
+        }
+        return { ...prev, lastDesktopNotifiedByArea: nextMap };
+      });
+    }
+  }, [
+    overdueWeakAreas,
+    reminderPrefs,
+    desktopPermission,
+    clockNowMs,
+    handlePracticeArea,
+  ]);
+
+  const handleTogglePersistentToast = useCallback(() => {
+    setReminderPrefs((prev) => {
+      const next = !prev.persistentToastEnabled;
+      showToast(next ? 'Persistent weak-area toast alerts enabled' : 'Persistent toast alerts paused');
+      return { ...prev, persistentToastEnabled: next };
+    });
+  }, [showToast]);
+
+  const handleEnableOrToggleDesktop = useCallback(async () => {
+    const current = getDesktopPermission();
+    if (current === 'unsupported') {
+      showToast('Desktop notifications are not supported in this browser — persistent toast stays active.');
+      return;
+    }
+    if (current === 'denied') {
+      showToast('Notifications are blocked in browser settings. Persistent toast alerts remain active.');
+      return;
+    }
+    if (current === 'default') {
+      const grantedState = await requestDesktopPermission();
+      setDesktopPermission(grantedState);
+      if (grantedState === 'granted') {
+        setReminderPrefs((prev) => ({ ...prev, desktopNotificationsEnabled: true }));
+        showToast('Desktop notifications enabled for weak areas overdue >48h');
+      } else {
+        showToast('Desktop permission not granted — persistent in-app alerts remain active.');
+      }
+      return;
+    }
+    // Already granted: toggle on/off
+    setReminderPrefs((prev) => {
+      const next = !prev.desktopNotificationsEnabled;
+      showToast(next ? 'Desktop weak-area notifications resumed' : 'Desktop notifications paused');
+      return { ...prev, desktopNotificationsEnabled: next };
+    });
+  }, [showToast]);
+
+  const handleSnoozeAlertHours = useCallback(
+    (hours: number) => {
+      const until = Date.now() + hours * 60 * 60 * 1000;
+      setReminderPrefs((prev) => ({ ...prev, snoozedUntilMs: until }));
+      setClockNowMs(Date.now());
+      showToast(`Weak-area reminder snoozed for ${hours} hours`);
+    },
+    [showToast]
+  );
+
+  const handleDismissAlertToday = useCallback(() => {
+    const tomorrow = new Date();
+    tomorrow.setHours(24, 0, 0, 0);
+    setReminderPrefs((prev) => ({ ...prev, snoozedUntilMs: tomorrow.getTime() }));
+    setClockNowMs(Date.now());
+    showToast('Reminder dismissed until tomorrow');
+  }, [showToast]);
+
+  const handleResumeAlert = useCallback(() => {
+    setReminderPrefs((prev) => ({ ...prev, snoozedUntilMs: 0 }));
+    setClockNowMs(Date.now());
+  }, []);
+
+  const handlePreviewAlert = useCallback(() => {
+    const targets: WeakAreaStatus[] =
+      overdueWeakAreas.length > 0
+        ? overdueWeakAreas
+        : weakAreaStatuses.length > 0
+          ? weakAreaStatuses.map((item) => ({
+              ...item,
+              hoursSincePractice: Math.max(49, item.hoursSincePractice ?? 52),
+              isOverdue: true,
+              remainingHours: 0,
+            }))
+          : [
+              {
+                area: 'C',
+                areaName: SYLLABUS_AREA_NAMES.C,
+                accuracyPct: 42,
+                lastPracticedIso: new Date(Date.now() - 52 * 60 * 60 * 1000).toISOString(),
+                hoursSincePractice: 52,
+                isOverdue: true,
+                remainingHours: 0,
+              },
+            ];
+
+    setPreviewAlertAreas(targets);
+    if (desktopPermission === 'granted' && reminderPrefs.desktopNotificationsEnabled) {
+      dispatchWeakAreaDesktopNotification(targets, handlePracticeArea, { isPreview: true });
+      showToast('Sent desktop notification + opened persistent alert preview');
+    } else {
+      showToast('Opened persistent weak-area alert preview');
+    }
+  }, [
+    overdueWeakAreas,
+    weakAreaStatuses,
+    desktopPermission,
+    reminderPrefs.desktopNotificationsEnabled,
+    handlePracticeArea,
+    showToast,
+  ]);
+
+  const activePersistentAreas = previewAlertAreas
+    ? previewAlertAreas
+    : reminderPrefs.persistentToastEnabled && !isAlertSnoozed
+      ? overdueWeakAreas
+      : [];
+  const hasVisiblePersistentAlert = activePersistentAreas.length > 0;
 
   const readiness = computeReadinessScore(progress);
   const studentName =
@@ -586,6 +814,20 @@ export default function App() {
               </button>
             )}
 
+            <WeakAreaAlertsMenu
+              weakAreas={weakAreaStatuses}
+              overdueAreas={overdueWeakAreas}
+              prefs={reminderPrefs}
+              desktopPermission={desktopPermission}
+              isSnoozed={isAlertSnoozed}
+              onTogglePersistentToast={handleTogglePersistentToast}
+              onEnableOrToggleDesktop={() => void handleEnableOrToggleDesktop()}
+              onPracticeArea={handlePracticeArea}
+              onResumeAlert={handleResumeAlert}
+              onPreviewAlert={handlePreviewAlert}
+              onStartDiagnostic={() => setDiagnosticOpen(true)}
+            />
+
             <button
               type="button"
               onClick={() => setFormulaeOpen(true)}
@@ -703,11 +945,25 @@ export default function App() {
       {/* Instructor Cohort Progress Tracker Modal */}
       <CohortTrackerModal open={cohortOpen} onClose={() => setCohortOpen(false)} />
 
-      {/* Toast Notification */}
+      {/* Persistent Weak Area (>48h) Toast Alert */}
+      <WeakAreaPersistentToast
+        overdueAreas={activePersistentAreas}
+        isPreview={Boolean(previewAlertAreas)}
+        desktopPermission={desktopPermission}
+        onPracticeArea={handlePracticeArea}
+        onSnoozeHours={handleSnoozeAlertHours}
+        onDismissToday={handleDismissAlertToday}
+        onClosePreview={() => setPreviewAlertAreas(null)}
+        onEnableDesktop={() => void handleEnableOrToggleDesktop()}
+      />
+
+      {/* Transient Status Toast */}
       {toastMsg && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg animate-fade-in"
+          className={`fixed right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg animate-fade-in transition-all ${
+            hasVisiblePersistentAlert ? 'bottom-52' : 'bottom-5'
+          }`}
         >
           {toastMsg}
         </div>

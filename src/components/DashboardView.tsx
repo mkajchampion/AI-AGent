@@ -18,6 +18,7 @@ import type {
 import { ReadinessOverview } from './ReadinessOverview';
 import { AdaptiveStudyLoop } from './AdaptiveStudyLoop';
 import { getAreaPercentage, SYLLABUS_AREAS } from '../utils/progressMetrics';
+import { evaluateWeakAreas, formatHoursAgo } from '../utils/weakAreaReminders';
 
 interface DashboardViewProps {
   progress: StudyProgressState;
@@ -88,6 +89,10 @@ export function DashboardView({
     progress.sessionTotal > 0
       ? Math.round((progress.sessionRight / progress.sessionTotal) * 100)
       : null;
+
+  const weakStatusByArea = new Map(
+    evaluateWeakAreas(progress, recentAttempts).map((item) => [item.area, item])
+  );
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -291,11 +296,17 @@ export function DashboardView({
             const drillPct = Math.round((completed / Math.max(1, areaDrills.length)) * 100);
             const accPct = getAreaPercentage(progress.areaStats, area);
             const isBelowPass = accPct !== null ? accPct < 50 : progress.weakAreas.includes(area);
+            const weakStatus = weakStatusByArea.get(area);
+            const isOverdueWeak = Boolean(weakStatus?.isOverdue);
 
             return (
               <div
                 key={area}
-                className="p-3.5 rounded-lg border border-slate-200 flex flex-col justify-between gap-3 hover:border-slate-300 transition-colors"
+                className={`p-3.5 rounded-lg border flex flex-col justify-between gap-3 transition-colors ${
+                  isOverdueWeak
+                    ? 'border-amber-300 bg-amber-50/30 hover:border-amber-400'
+                    : 'border-slate-200 hover:border-slate-300'
+                }`}
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
@@ -323,18 +334,28 @@ export function DashboardView({
                     />
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className={isBelowPass ? 'text-amber-700 font-medium' : 'text-slate-500'}>
-                    {accPct !== null
-                      ? accPct >= 50
-                        ? 'Above 50% pass'
-                        : 'Below 50% pass'
-                      : `${drillPct}% drilled`}
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span
+                    className={`truncate tabular-nums ${
+                      isOverdueWeak
+                        ? 'text-rose-700 font-semibold'
+                        : isBelowPass
+                          ? 'text-amber-700 font-medium'
+                          : 'text-slate-500'
+                    }`}
+                  >
+                    {isOverdueWeak && weakStatus
+                      ? `Overdue >48h · ${formatHoursAgo(weakStatus.hoursSincePractice)}`
+                      : accPct !== null
+                        ? accPct >= 50
+                          ? 'Above 50% pass'
+                          : 'Below 50% pass'
+                        : `${drillPct}% drilled`}
                   </span>
                   <button
                     type="button"
                     onClick={() => onPracticeArea(area)}
-                    className="font-semibold text-slate-900 hover:text-[#C8102E] transition-colors"
+                    className="font-semibold text-slate-900 hover:text-[#C8102E] transition-colors whitespace-nowrap shrink-0"
                   >
                     Practice Area {area} →
                   </button>

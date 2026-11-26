@@ -41,6 +41,15 @@ function buildSanitizedProfilePayload(user: User, progress: StudyProgressState) 
     F: { right: clean.areaStats.F.right, total: clean.areaStats.F.total },
   };
 
+  const areaLastPracticed = {
+    A: (clean.areaLastPracticed.A || '').slice(0, 40),
+    B: (clean.areaLastPracticed.B || '').slice(0, 40),
+    C: (clean.areaLastPracticed.C || '').slice(0, 40),
+    D: (clean.areaLastPracticed.D || '').slice(0, 40),
+    E: (clean.areaLastPracticed.E || '').slice(0, 40),
+    F: (clean.areaLastPracticed.F || '').slice(0, 40),
+  };
+
   return {
     uid: user.uid.slice(0, 128),
     displayName: (user.displayName || user.email?.split('@')[0] || 'ACCA Student').slice(0, 100),
@@ -59,6 +68,7 @@ function buildSanitizedProfilePayload(user: User, progress: StudyProgressState) 
     weekStartReadiness: clean.weekStartReadiness,
     weekStartDate: clean.weekStartDate.slice(0, 20),
     areaStats,
+    areaLastPracticed,
     loopSteps: {
       diagnose: Boolean(clean.loopSteps.diagnose),
       plan: Boolean(clean.loopSteps.plan),
@@ -128,6 +138,7 @@ export async function saveUserProgress(user: User, progress: StudyProgressState)
         weekStartReadiness: payload.weekStartReadiness,
         weekStartDate: payload.weekStartDate,
         areaStats: payload.areaStats,
+        areaLastPracticed: payload.areaLastPracticed,
         loopSteps: payload.loopSteps,
         updatedAt: serverTimestamp(),
       });

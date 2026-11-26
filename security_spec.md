@@ -23,3 +23,5 @@
 10. **Orphaned Attempt Write:** Creating `/users/{uid}/attempts/att1` before `/users/{uid}` exists.
 11. **Attempt Score Forgery (Update):** Attempting to `update` an already-logged `/users/{uid}/attempts/att1` document to inflate `earned` marks.
 12. **Unbounded Array / List Poisoning:** Writing 25 items into `planDone` (max 14) or non-string entries into `drillsDone`.
+13. **Area Timestamp Map Poisoning:** Writing shadow keys (e.g., `G: "2026-..."`) or a 500-char string inside `areaLastPracticed`.
+

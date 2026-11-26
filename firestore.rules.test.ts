@@ -119,4 +119,23 @@ export const DIRTY_DOZEN_PAYLOADS: DirtyDozenCase[] = [
     payload: { planDone: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
     expected: 'PERMISSION_DENIED',
   },
+  {
+    id: 13,
+    name: 'Shadow Key / Oversized String inside areaLastPracticed',
+    operation: 'update',
+    path: '/users/student_1',
+    auth: { uid: 'student_1', email: 's1@example.com', email_verified: true },
+    payload: {
+      areaLastPracticed: {
+        A: 'x'.repeat(120),
+        B: '',
+        C: '',
+        D: '',
+        E: '',
+        F: '',
+        G: 'shadow',
+      },
+    },
+    expected: 'PERMISSION_DENIED',
+  },
 ];

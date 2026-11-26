@@ -62,6 +62,18 @@ service cloud.firestore {
         isValidAreaStat(m.F);
     }
 
+    function isValidAreaLastPracticedMap(m) {
+      return m is map &&
+        m.keys().hasAll(['A', 'B', 'C', 'D', 'E', 'F']) &&
+        m.keys().hasOnly(['A', 'B', 'C', 'D', 'E', 'F']) &&
+        m.A is string && m.A.size() <= 40 &&
+        m.B is string && m.B.size() <= 40 &&
+        m.C is string && m.C.size() <= 40 &&
+        m.D is string && m.D.size() <= 40 &&
+        m.E is string && m.E.size() <= 40 &&
+        m.F is string && m.F.size() <= 40;
+    }
+
     function isValidLoopSteps(steps) {
       return steps is map &&
         steps.keys().hasAll(['diagnose', 'plan', 'practise', 'rehearse', 'marked']) &&
@@ -86,7 +98,7 @@ service cloud.firestore {
           'lastActiveDate', 'diagnosticDone', 'planDone', 'drillsDone',
           'weakAreas', 'bestMock', 'sessionRight', 'sessionTotal',
           'readinessScore', 'weekStartReadiness', 'weekStartDate',
-          'areaStats', 'loopSteps', 'createdAt', 'updatedAt'
+          'areaStats', 'areaLastPracticed', 'loopSteps', 'createdAt', 'updatedAt'
         ]) &&
         data.uid is string && data.uid == userId && isValidId(data.uid) &&
         data.displayName is string && data.displayName.size() <= 100 &&
@@ -109,6 +121,7 @@ service cloud.firestore {
         data.weekStartReadiness is number && data.weekStartReadiness >= 0 && data.weekStartReadiness <= 100 &&
         data.weekStartDate is string && data.weekStartDate.size() <= 20 &&
         isValidAreaStatsMap(data.areaStats) &&
+        (!('areaLastPracticed' in data) || isValidAreaLastPracticedMap(data.areaLastPracticed)) &&
         isValidLoopSteps(data.loopSteps) &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
@@ -160,12 +173,13 @@ service cloud.firestore {
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time && (
           isAdmin() ||
-          // Action 1: Update study progress, readiness, area stats, streak, loop steps
+          // Action 1: Update study progress, readiness, area stats, area timestamps, streak, loop steps
           (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
             'displayName', 'email', 'examDate', 'streakDays', 'lastActiveDate',
             'diagnosticDone', 'planDone', 'drillsDone', 'weakAreas', 'bestMock',
             'sessionRight', 'sessionTotal', 'readinessScore',
-            'weekStartReadiness', 'weekStartDate', 'areaStats', 'loopSteps', 'updatedAt'
+            'weekStartReadiness', 'weekStartDate', 'areaStats', 'areaLastPracticed',
+            'loopSteps', 'updatedAt'
           ])) ||
           // Action 2: Update target exam date only
           (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([

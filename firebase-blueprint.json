@@ -81,6 +81,10 @@
           "type": "object",
           "description": "Per-syllabus-area (A through F) right/total mark tallies."
         },
+        "areaLastPracticed": {
+          "type": "object",
+          "description": "Optional map of syllabus areas (A through F) to ISO-8601 UTC timestamp strings (maxLength 40 each) recording when each area was last practiced for 48-hour weak-area review alerts."
+        },
         "loopSteps": {
           "type": "object",
           "description": "Completion booleans for the 5-step adaptive study loop (diagnose, plan, practise, rehearse, marked)."

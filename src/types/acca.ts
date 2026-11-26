@@ -70,6 +70,7 @@ export interface AreaStat {
 }
 
 export type AreaStatsMap = Record<SyllabusArea, AreaStat>;
+export type AreaLastPracticedMap = Record<SyllabusArea, string>;
 
 export interface StudyLoopSteps {
   diagnose: boolean;
@@ -109,6 +110,7 @@ export interface StudyProgressState {
   weekStartReadiness: number;
   weekStartDate: string;
   areaStats: AreaStatsMap;
+  areaLastPracticed: AreaLastPracticedMap;
   loopSteps: StudyLoopSteps;
 }
 

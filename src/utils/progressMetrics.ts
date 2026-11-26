@@ -1,5 +1,6 @@
 import { TOPIC_DRILLS } from '../data/accaData';
 import type {
+  AreaLastPracticedMap,
   AreaStatsMap,
   StudyLoopSteps,
   StudyProgressState,
@@ -42,6 +43,33 @@ export function createEmptyAreaStats(): AreaStatsMap {
   };
 }
 
+export function createEmptyAreaLastPracticed(): AreaLastPracticedMap {
+  return {
+    A: '',
+    B: '',
+    C: '',
+    D: '',
+    E: '',
+    F: '',
+  };
+}
+
+export function stampAreasPracticed(
+  prev: AreaLastPracticedMap,
+  areas: SyllabusArea[],
+  isoNow = new Date().toISOString()
+): AreaLastPracticedMap {
+  if (areas.length === 0) return prev;
+  const safeIso = isoNow.slice(0, 40);
+  const next = { ...prev };
+  for (const area of areas) {
+    if (SYLLABUS_AREAS.includes(area)) {
+      next[area] = safeIso;
+    }
+  }
+  return next;
+}
+
 export function createDefaultLoopSteps(): StudyLoopSteps {
   return {
     diagnose: false,
@@ -68,6 +96,7 @@ export function createDefaultProgress(): StudyProgressState {
     weekStartReadiness: 0,
     weekStartDate: today,
     areaStats: createEmptyAreaStats(),
+    areaLastPracticed: createEmptyAreaLastPracticed(),
     loopSteps: createDefaultLoopSteps(),
   };
 }
@@ -265,6 +294,17 @@ export function normalizeProgress(raw: Partial<StudyProgressState> | null | unde
       ? Math.round(raw.bestMock)
       : null;
 
+  const areaLastPracticed = createEmptyAreaLastPracticed();
+  if (raw.areaLastPracticed && typeof raw.areaLastPracticed === 'object') {
+    for (const area of SYLLABUS_AREAS) {
+      const val = raw.areaLastPracticed[area];
+      if (typeof val === 'string' && val.trim().length > 0) {
+        const parsed = Date.parse(val);
+        areaLastPracticed[area] = Number.isNaN(parsed) ? '' : val.trim().slice(0, 40);
+      }
+    }
+  }
+
   return {
     planDone,
     drillsDone,
@@ -279,6 +319,7 @@ export function normalizeProgress(raw: Partial<StudyProgressState> | null | unde
     weekStartReadiness: Math.max(0, Math.min(100, Math.round(Number(raw.weekStartReadiness) || 0))),
     weekStartDate: typeof raw.weekStartDate === 'string' ? raw.weekStartDate.slice(0, 20) : base.weekStartDate,
     areaStats,
+    areaLastPracticed,
     loopSteps,
   };
 }
