@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student profile, syllabus Area A-F mastery stats, readiness score, study streak, and 5-step adaptive study loop state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Student display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Student email address (PII - owner and admin read only)."
+        },
+        "examDate": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Target ACCA MA exam sitting date in YYYY-MM-DD format."
+        },
+        "streakDays": {
+          "type": "number",
+          "description": "Current consecutive active study days."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Most recent active study date in YYYY-MM-DD format."
+        },
+        "diagnosticDone": {
+          "type": "boolean",
+          "description": "Whether the student has completed the 12-question baseline diagnostic."
+        },
+        "planDone": {
+          "type": "array",
+          "description": "Completed day numbers (1-14) from the 14-day ACCA MA sprint plan."
+        },
+        "drillsDone": {
+          "type": "array",
+          "description": "Completed topic drill IDs from the 29-topic syllabus bank."
+        },
+        "weakAreas": {
+          "type": "array",
+          "description": "Syllabus areas (A-F) flagged for priority review."
+        },
+        "bestMock": {
+          "type": "number",
+          "description": "Best CBE mock exam percentage (0-100), or -1 if not yet taken."
+        },
+        "sessionRight": {
+          "type": "number",
+          "description": "Cumulative CBE marks earned across quizzes and marked workings."
+        },
+        "sessionTotal": {
+          "type": "number",
+          "description": "Cumulative CBE marks attempted across quizzes and marked workings."
+        },
+        "readinessScore": {
+          "type": "number",
+          "description": "Current weighted exam readiness percentage (0-100)."
+        },
+        "weekStartReadiness": {
+          "type": "number",
+          "description": "Readiness percentage at the start of the current 7-day window for weekly delta tracking."
+        },
+        "weekStartDate": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Start date of the current weekly delta window in YYYY-MM-DD format."
+        },
+        "areaStats": {
+          "type": "object",
+          "description": "Per-syllabus-area (A through F) right/total mark tallies."
+        },
+        "loopSteps": {
+          "type": "object",
+          "description": "Completion booleans for the 5-step adaptive study loop (diagnose, plan, practise, rehearse, marked)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "examDate",
+        "streakDays",
+        "lastActiveDate",
+        "diagnosticDone",
+        "planDone",
+        "drillsDone",
+        "weakAreas",
+        "bestMock",
+        "sessionRight",
+        "sessionTotal",
+        "readinessScore",
+        "weekStartReadiness",
+        "weekStartDate",
+        "areaStats",
+        "loopSteps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyAttempt": {
+      "title": "StudyAttempt",
+      "description": "Immutable log of a graded diagnostic, kit drill, CBE mock exam, or AI-marked student working.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner student UID."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["diagnostic", "quiz", "mock", "ai_marked"],
+          "maxLength": 20,
+          "description": "Assessment category."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Human-readable title of the assessment or topic."
+        },
+        "area": {
+          "type": "string",
+          "enum": ["ALL", "A", "B", "C", "D", "E", "F"],
+          "maxLength": 8,
+          "description": "Primary syllabus area tested."
+        },
+        "earned": {
+          "type": "number",
+          "description": "Marks awarded."
+        },
+        "max": {
+          "type": "number",
+          "description": "Maximum available marks."
+        },
+        "pct": {
+          "type": "number",
+          "description": "Percentage score (0-100)."
+        },
+        "readinessAfter": {
+          "type": "number",
+          "description": "Snapshot of overall readiness score after this attempt."
+        },
+        "trapMissed": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Key ACCA examiner trap identified during marking (empty string if none)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the attempt was logged."
+        }
+      },
+      "required": [
+        "uid",
+        "kind",
+        "title",
+        "area",
+        "earned",
+        "max",
+        "pct",
+        "readinessAfter",
+        "trapMissed",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when admin role was granted."
+        }
+      },
+      "required": ["grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-student progress profile containing readiness, Area A-F stats, streaks, and loop state."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/StudyAttempt" },
+      "description": "Immutable assessment history for each student."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted instructor/admin registry for cohort progress viewing."
+    }
+  }
+}

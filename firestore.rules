@@ -1,0 +1,205 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything not explicitly matched below
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== PRIMITIVE HELPERS ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'karan9685747@gmail.com'
+      );
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidAreaStat(stat) {
+      return stat is map &&
+        stat.keys().hasAll(['right', 'total']) &&
+        stat.keys().hasOnly(['right', 'total']) &&
+        stat.right is number && stat.right >= 0 && stat.right <= 100000 &&
+        stat.total is number && stat.total >= 0 && stat.total <= 100000 &&
+        stat.right <= stat.total;
+    }
+
+    function isValidAreaStatsMap(m) {
+      return m is map &&
+        m.keys().hasAll(['A', 'B', 'C', 'D', 'E', 'F']) &&
+        m.keys().hasOnly(['A', 'B', 'C', 'D', 'E', 'F']) &&
+        isValidAreaStat(m.A) &&
+        isValidAreaStat(m.B) &&
+        isValidAreaStat(m.C) &&
+        isValidAreaStat(m.D) &&
+        isValidAreaStat(m.E) &&
+        isValidAreaStat(m.F);
+    }
+
+    function isValidLoopSteps(steps) {
+      return steps is map &&
+        steps.keys().hasAll(['diagnose', 'plan', 'practise', 'rehearse', 'marked']) &&
+        steps.keys().hasOnly(['diagnose', 'plan', 'practise', 'rehearse', 'marked']) &&
+        steps.diagnose is bool &&
+        steps.plan is bool &&
+        steps.practise is bool &&
+        steps.rehearse is bool &&
+        steps.marked is bool;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'email', 'examDate', 'streakDays',
+          'lastActiveDate', 'diagnosticDone', 'planDone', 'drillsDone',
+          'weakAreas', 'bestMock', 'sessionRight', 'sessionTotal',
+          'readinessScore', 'weekStartReadiness', 'weekStartDate',
+          'areaStats', 'loopSteps', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'examDate', 'streakDays',
+          'lastActiveDate', 'diagnosticDone', 'planDone', 'drillsDone',
+          'weakAreas', 'bestMock', 'sessionRight', 'sessionTotal',
+          'readinessScore', 'weekStartReadiness', 'weekStartDate',
+          'areaStats', 'loopSteps', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() <= 100 &&
+        data.email is string && data.email.size() <= 200 &&
+        data.examDate is string && data.examDate.size() <= 20 &&
+        data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 1000 &&
+        data.lastActiveDate is string && data.lastActiveDate.size() <= 20 &&
+        data.diagnosticDone is bool &&
+        data.planDone is list && data.planDone.size() <= 14 &&
+        (data.planDone.size() == 0 || data.planDone[0] is number) &&
+        data.drillsDone is list && data.drillsDone.size() <= 40 &&
+        (data.drillsDone.size() == 0 || data.drillsDone[0] is string) &&
+        data.weakAreas is list && data.weakAreas.size() <= 6 &&
+        data.weakAreas.hasOnly(['A', 'B', 'C', 'D', 'E', 'F']) &&
+        data.bestMock is number && data.bestMock >= -1 && data.bestMock <= 100 &&
+        data.sessionRight is number && data.sessionRight >= 0 && data.sessionRight <= 100000 &&
+        data.sessionTotal is number && data.sessionTotal >= 0 && data.sessionTotal <= 100000 &&
+        data.sessionRight <= data.sessionTotal &&
+        data.readinessScore is number && data.readinessScore >= 0 && data.readinessScore <= 100 &&
+        data.weekStartReadiness is number && data.weekStartReadiness >= 0 && data.weekStartReadiness <= 100 &&
+        data.weekStartDate is string && data.weekStartDate.size() <= 20 &&
+        isValidAreaStatsMap(data.areaStats) &&
+        isValidLoopSteps(data.loopSteps) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudyAttempt(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'kind', 'title', 'area', 'earned',
+          'max', 'pct', 'readinessAfter', 'trapMissed', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'kind', 'title', 'area', 'earned',
+          'max', 'pct', 'readinessAfter', 'trapMissed', 'createdAt'
+        ]) &&
+        data.uid is string && data.uid == request.auth.uid && data.uid == userId && isValidId(data.uid) &&
+        data.kind is string && data.kind.size() <= 20 &&
+        data.kind in ['diagnostic', 'quiz', 'mock', 'ai_marked'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.area is string && data.area.size() <= 8 &&
+        data.area in ['ALL', 'A', 'B', 'C', 'D', 'E', 'F'] &&
+        data.earned is number && data.earned >= 0 && data.earned <= 500 &&
+        data.max is number && data.max >= 1 && data.max <= 500 &&
+        data.earned <= data.max &&
+        data.pct is number && data.pct >= 0 && data.pct <= 100 &&
+        data.readinessAfter is number && data.readinessAfter >= 0 && data.readinessAfter <= 100 &&
+        data.trapMissed is string && data.trapMissed.size() <= 300 &&
+        data.createdAt is timestamp;
+    }
+
+    // ==================== COLLECTION RULES ====================
+
+    // Private student progress profiles (PII isolated to owner + verified admin)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          // Action 1: Update study progress, readiness, area stats, streak, loop steps
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'email', 'examDate', 'streakDays', 'lastActiveDate',
+            'diagnosticDone', 'planDone', 'drillsDone', 'weakAreas', 'bestMock',
+            'sessionRight', 'sessionTotal', 'readinessScore',
+            'weekStartReadiness', 'weekStartDate', 'areaStats', 'loopSteps', 'updatedAt'
+          ])) ||
+          // Action 2: Update target exam date only
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'examDate', 'updatedAt'
+          ]))
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Subcollection: Immutable student assessment attempts (Master Gate checks parent profile)
+      match /attempts/{attemptId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(attemptId) && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (
+          (isOwner(userId) && resource.data.uid == request.auth.uid) ||
+          isAdmin()
+        );
+
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          isValidId(attemptId) &&
+          isOwner(userId) &&
+          isValidStudyAttempt(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if false;
+        allow delete: if isAdmin() && isValidId(userId) && isValidId(attemptId);
+      }
+    }
+
+    // Trusted admin registry (read-only self-check; managed out-of-band)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && isOwner(adminId);
+      allow list, create, update, delete: if false;
+    }
+  }
+}

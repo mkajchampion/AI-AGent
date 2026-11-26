@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   Bot,
   LayoutDashboard,
@@ -8,48 +9,70 @@ import {
   Table2,
   Menu,
   X,
+  LogIn,
+  LogOut,
+  Users,
+  SearchCheck,
 } from 'lucide-react';
 import { TOPIC_DRILLS } from './data/accaData';
-import type { NavTab, StudyProgressState, SyllabusArea, SyllabusFilter } from './types/acca';
+import { ADMIN_EMAIL, auth, googleProvider } from './firebase';
+import {
+  ensureAndLoadUserProfile,
+  logStudyAttempt,
+  saveUserProgress,
+  subscribeRecentAttempts,
+} from './services/progressStore';
+import type {
+  AiMarkResult,
+  AreaStatsMap,
+  NavTab,
+  StudyAttemptRecord,
+  StudyProgressState,
+  SyllabusArea,
+  SyllabusFilter,
+} from './types/acca';
+import {
+  computeReadinessScore,
+  createDefaultProgress,
+  normalizeProgress,
+  SYLLABUS_AREAS,
+  touchStudyStreak,
+} from './utils/progressMetrics';
 import { TutorView } from './components/TutorView';
 import { DashboardView } from './components/DashboardView';
 import { RevisionView } from './components/RevisionView';
 import { MockExamView } from './components/MockExamView';
 import { SandboxView } from './components/SandboxView';
 import { FormulaeDrawer, FormulaeView } from './components/FormulaeView';
+import { DiagnosticModal } from './components/DiagnosticModal';
+import { CohortTrackerModal } from './components/CohortTrackerModal';
 
-const STORAGE_KEY = 'acca_ma_cmd_v5';
+const STORAGE_KEY = 'acca_ma_cmd_v6';
 
-const DEFAULT_PROGRESS: StudyProgressState = {
-  planDone: [],
-  drillsDone: [],
-  weakAreas: [],
-  bestMock: null,
-  sessionRight: 0,
-  sessionTotal: 0,
-};
-
-function loadProgress(): StudyProgressState {
+function loadLocalProgress(): StudyProgressState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PROGRESS;
-    const parsed = JSON.parse(raw);
-    return {
-      planDone: Array.isArray(parsed.planDone) ? parsed.planDone : [],
-      drillsDone: Array.isArray(parsed.drillsDone) ? parsed.drillsDone : [],
-      weakAreas: Array.isArray(parsed.weakAreas) ? parsed.weakAreas : [],
-      bestMock: typeof parsed.bestMock === 'number' ? parsed.bestMock : null,
-      sessionRight: typeof parsed.sessionRight === 'number' ? parsed.sessionRight : 0,
-      sessionTotal: typeof parsed.sessionTotal === 'number' ? parsed.sessionTotal : 0,
-    };
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('acca_ma_cmd_v5');
+    if (!raw) return createDefaultProgress();
+    return normalizeProgress(JSON.parse(raw));
   } catch {
-    return DEFAULT_PROGRESS;
+    return createDefaultProgress();
   }
+}
+
+function mergeAreaDeltas(base: AreaStatsMap, deltas: AreaStatsMap): AreaStatsMap {
+  const next = { ...base };
+  for (const area of SYLLABUS_AREAS) {
+    next[area] = {
+      right: Math.min(100000, base[area].right + deltas[area].right),
+      total: Math.min(100000, base[area].total + deltas[area].total),
+    };
+  }
+  return next;
 }
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; breadcrumb: string; icon: typeof Bot }> = [
   { id: 'tutor', label: 'AI Exam Tutor', breadcrumb: 'AI ACCA MA Exam Tutor', icon: Bot },
-  { id: 'dashboard', label: 'Dashboard & Plan', breadcrumb: 'Exam Readiness & 14-Day Plan', icon: LayoutDashboard },
+  { id: 'dashboard', label: 'Dashboard & Plan', breadcrumb: 'Exam Readiness & Study Loop', icon: LayoutDashboard },
   { id: 'revision', label: 'Revision & Traps', breadcrumb: 'Revision Cards & Examiner Traps', icon: BookOpen },
   { id: 'mock', label: 'CBE Mock Exam', breadcrumb: 'Timed 50-Mark CBE Mock Exam', icon: ClipboardCheck },
   { id: 'sandbox', label: 'Sandbox Lab', breadcrumb: 'Interactive Sandbox Lab (9 Simulators)', icon: Sliders },
@@ -58,17 +81,37 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; breadcrumb: string; icon: ty
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('tutor');
-  const [progress, setProgress] = useState<StudyProgressState>(loadProgress);
+  const [progress, setProgress] = useState<StudyProgressState>(loadLocalProgress);
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [cloudLoaded, setCloudLoaded] = useState(false);
+  const [recentAttempts, setRecentAttempts] = useState<StudyAttemptRecord[]>([]);
+
   const [tutorArea, setTutorArea] = useState<SyllabusFilter>('ALL');
   const [pendingTutorAction, setPendingTutorAction] = useState<{
-    type: 'kit' | 'weakness';
+    type: 'kit' | 'weakness' | 'mark';
     area?: SyllabusArea;
     nonce: number;
   } | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [formulaeOpen, setFormulaeOpen] = useState(false);
+  const [diagnosticOpen, setDiagnosticOpen] = useState(false);
+  const [cohortOpen, setCohortOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
+  const saveTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const id = window.setTimeout(() => setToastMsg(null), 2800);
+    return () => window.clearTimeout(id);
+  }, [toastMsg]);
+
+  // Persist locally on every progress change
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -77,23 +120,128 @@ export default function App() {
     }
   }, [progress]);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
+  // Firebase Auth listener + initial cloud profile sync
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (nextUser) => {
+      setUser(nextUser);
+      setAuthReady(true);
+
+      if (!nextUser) {
+        setCloudLoaded(false);
+        setRecentAttempts([]);
+        return;
+      }
+
+      try {
+        const loaded = await ensureAndLoadUserProfile(nextUser, loadLocalProgress());
+        setProgress(loaded);
+        setCloudLoaded(true);
+      } catch (err) {
+        console.error('Failed to load cloud profile:', err);
+        setCloudLoaded(false);
+      }
+    });
+    return () => unsub();
   }, []);
 
+  // Subscribe to recent attempts only when auth is ready and user is authenticated
   useEffect(() => {
-    if (!toastMsg) return;
-    const id = window.setTimeout(() => setToastMsg(null), 2600);
-    return () => window.clearTimeout(id);
-  }, [toastMsg]);
+    if (!authReady || !user || !cloudLoaded) return;
+    const unsub = subscribeRecentAttempts(user.uid, (items) => {
+      setRecentAttempts(items);
+    });
+    return () => unsub();
+  }, [authReady, user, cloudLoaded]);
+
+  // Debounced Firestore profile sync when signed in
+  useEffect(() => {
+    if (!user || !cloudLoaded) return;
+    if (saveTimerRef.current) {
+      window.clearTimeout(saveTimerRef.current);
+    }
+    saveTimerRef.current = window.setTimeout(() => {
+      void saveUserProgress(user, progress).catch((err) => {
+        console.error('Background progress sync error:', err);
+      });
+    }, 500);
+    return () => {
+      if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
+    };
+  }, [user, cloudLoaded, progress]);
+
+  const handleSignIn = async () => {
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      showToast(`Signed in as ${cred.user.displayName || cred.user.email} — progress synced`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (!msg.includes('popup-closed-by-user')) {
+        showToast('Sign-in was interrupted. Please allow popups and try again.');
+      }
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth);
+      showToast('Signed out — local study mode active');
+    } catch {
+      showToast('Could not sign out right now.');
+    }
+  };
+
+  const pushLocalOrCloudAttempt = useCallback(
+    (
+      attempt: {
+        kind: StudyAttemptRecord['kind'];
+        title: string;
+        area: SyllabusFilter;
+        earned: number;
+        max: number;
+        readinessAfter: number;
+        trapMissed?: string;
+      }
+    ) => {
+      const pct = Math.round((attempt.earned / Math.max(1, attempt.max)) * 100);
+      if (user && cloudLoaded) {
+        void logStudyAttempt(user, attempt).catch((err) => {
+          console.error('Attempt log error:', err);
+        });
+      } else {
+        setRecentAttempts((prev) => [
+          {
+            id: `local_${Date.now()}`,
+            uid: 'local',
+            kind: attempt.kind,
+            title: attempt.title,
+            area: attempt.area,
+            earned: attempt.earned,
+            max: attempt.max,
+            pct,
+            readinessAfter: attempt.readinessAfter,
+            trapMissed: attempt.trapMissed || '',
+            createdAtIso: new Date().toISOString(),
+          },
+          ...prev.slice(0, 14),
+        ]);
+      }
+    },
+    [user, cloudLoaded]
+  );
 
   const handleTogglePlanDay = useCallback((day: number) => {
-    setProgress((prev) => ({
-      ...prev,
-      planDone: prev.planDone.includes(day)
+    setProgress((prev) => {
+      const planDone = prev.planDone.includes(day)
         ? prev.planDone.filter((d) => d !== day)
-        : [...prev.planDone, day],
-    }));
+        : [...prev.planDone, day];
+      const nextBase: StudyProgressState = {
+        ...prev,
+        planDone,
+        loopSteps: { ...prev.loopSteps, plan: planDone.length > 0 || prev.loopSteps.plan },
+      };
+      const nextReadiness = computeReadinessScore(nextBase);
+      return { ...nextBase, ...touchStudyStreak(prev, nextReadiness) };
+    });
   }, []);
 
   const handleResetPlan = useCallback(() => {
@@ -101,33 +249,176 @@ export default function App() {
     showToast('14-Day Plan checklist reset');
   }, [showToast]);
 
+  const handleUpdateExamDate = useCallback((isoDate: string) => {
+    if (!isoDate) return;
+    setProgress((prev) => ({ ...prev, examDate: isoDate.slice(0, 20) }));
+    showToast('Target ACCA MA exam date updated');
+  }, [showToast]);
+
   const handleMarkDrillDone = useCallback((drillId: string) => {
-    setProgress((prev) =>
-      prev.drillsDone.includes(drillId)
-        ? prev
-        : { ...prev, drillsDone: [...prev.drillsDone, drillId] }
-    );
+    setProgress((prev) => {
+      if (prev.drillsDone.includes(drillId)) return prev;
+      const nextBase: StudyProgressState = {
+        ...prev,
+        drillsDone: [...prev.drillsDone, drillId],
+        loopSteps: { ...prev.loopSteps, practise: true },
+      };
+      const nextReadiness = computeReadinessScore(nextBase);
+      return { ...nextBase, ...touchStudyStreak(prev, nextReadiness) };
+    });
   }, []);
 
   const handleRecordQuizScore = useCallback(
-    (earned: number, max: number, missedAreas: SyllabusArea[]) => {
-      setProgress((prev) => ({
-        ...prev,
-        sessionRight: prev.sessionRight + earned,
-        sessionTotal: prev.sessionTotal + max,
-        weakAreas: Array.from(new Set([...prev.weakAreas, ...missedAreas])),
-      }));
+    (
+      earned: number,
+      max: number,
+      missedAreas: SyllabusArea[],
+      areaDeltas: AreaStatsMap,
+      title: string
+    ) => {
+      let computedNextReadiness = 0;
+      setProgress((prev) => {
+        const areaStats = mergeAreaDeltas(prev.areaStats, areaDeltas);
+        const nextBase: StudyProgressState = {
+          ...prev,
+          sessionRight: prev.sessionRight + earned,
+          sessionTotal: prev.sessionTotal + max,
+          weakAreas: Array.from(new Set([...prev.weakAreas, ...missedAreas])),
+          areaStats,
+          loopSteps: { ...prev.loopSteps, practise: true },
+        };
+        computedNextReadiness = computeReadinessScore(nextBase);
+        return { ...nextBase, ...touchStudyStreak(prev, computedNextReadiness) };
+      });
+
+      const testedAreas = SYLLABUS_AREAS.filter((a) => areaDeltas[a].total > 0);
+      const area: SyllabusFilter = testedAreas.length === 1 ? testedAreas[0] : 'ALL';
+      pushLocalOrCloudAttempt({
+        kind: 'quiz',
+        title,
+        area,
+        earned,
+        max,
+        readinessAfter: computedNextReadiness,
+      });
     },
-    []
+    [pushLocalOrCloudAttempt]
   );
 
-  const handleCompleteMock = useCallback((pct: number, missedAreas: SyllabusArea[]) => {
-    setProgress((prev) => ({
-      ...prev,
-      bestMock: prev.bestMock === null ? pct : Math.max(prev.bestMock, pct),
-      weakAreas: Array.from(new Set([...prev.weakAreas, ...missedAreas])),
-    }));
-  }, []);
+  const handleCompleteDiagnostic = useCallback(
+    (result: {
+      earned: number;
+      max: number;
+      areaDeltas: AreaStatsMap;
+      missedAreas: SyllabusArea[];
+    }) => {
+      let computedNextReadiness = 0;
+      setProgress((prev) => {
+        const areaStats = mergeAreaDeltas(prev.areaStats, result.areaDeltas);
+        const nextBase: StudyProgressState = {
+          ...prev,
+          diagnosticDone: true,
+          sessionRight: prev.sessionRight + result.earned,
+          sessionTotal: prev.sessionTotal + result.max,
+          weakAreas: Array.from(new Set([...prev.weakAreas, ...result.missedAreas])),
+          areaStats,
+          loopSteps: { ...prev.loopSteps, diagnose: true, plan: true },
+        };
+        computedNextReadiness = computeReadinessScore(nextBase);
+        return { ...nextBase, ...touchStudyStreak(prev, computedNextReadiness) };
+      });
+
+      pushLocalOrCloudAttempt({
+        kind: 'diagnostic',
+        title: '12-Question ACCA MA Baseline Diagnostic',
+        area: 'ALL',
+        earned: result.earned,
+        max: result.max,
+        readinessAfter: computedNextReadiness,
+      });
+      showToast('Baseline diagnostic graded — Readiness Gauge & Areas A–F updated');
+    },
+    [pushLocalOrCloudAttempt, showToast]
+  );
+
+  const handleCompleteMock = useCallback(
+    (
+      pct: number,
+      missedAreas: SyllabusArea[],
+      earned: number,
+      total: number,
+      areaDeltas: AreaStatsMap
+    ) => {
+      let computedNextReadiness = 0;
+      setProgress((prev) => {
+        const areaStats = mergeAreaDeltas(prev.areaStats, areaDeltas);
+        const nextBase: StudyProgressState = {
+          ...prev,
+          bestMock: prev.bestMock === null ? pct : Math.max(prev.bestMock, pct),
+          sessionRight: prev.sessionRight + earned,
+          sessionTotal: prev.sessionTotal + total,
+          weakAreas: Array.from(new Set([...prev.weakAreas, ...missedAreas])),
+          areaStats,
+          loopSteps: { ...prev.loopSteps, rehearse: true },
+        };
+        computedNextReadiness = computeReadinessScore(nextBase);
+        return { ...nextBase, ...touchStudyStreak(prev, computedNextReadiness) };
+      });
+
+      pushLocalOrCloudAttempt({
+        kind: 'mock',
+        title: '50-Mark Timed CBE Mock Exam',
+        area: 'ALL',
+        earned,
+        max: total,
+        readinessAfter: computedNextReadiness,
+      });
+    },
+    [pushLocalOrCloudAttempt]
+  );
+
+  const handleRecordAiMark = useCallback(
+    (result: AiMarkResult, title: string) => {
+      let computedNextReadiness = 0;
+      setProgress((prev) => {
+        const areaStats = {
+          ...prev.areaStats,
+          [result.area]: {
+            right: prev.areaStats[result.area].right + result.marksAwarded,
+            total: prev.areaStats[result.area].total + result.maxMarks,
+          },
+        };
+        const pct = (result.marksAwarded / Math.max(1, result.maxMarks)) * 100;
+        const weakAreas =
+          pct < 50
+            ? Array.from(new Set([...prev.weakAreas, result.area]))
+            : prev.weakAreas;
+
+        const nextBase: StudyProgressState = {
+          ...prev,
+          sessionRight: prev.sessionRight + result.marksAwarded,
+          sessionTotal: prev.sessionTotal + result.maxMarks,
+          weakAreas,
+          areaStats,
+          loopSteps: { ...prev.loopSteps, marked: true },
+        };
+        computedNextReadiness = computeReadinessScore(nextBase);
+        return { ...nextBase, ...touchStudyStreak(prev, computedNextReadiness) };
+      });
+
+      pushLocalOrCloudAttempt({
+        kind: 'ai_marked',
+        title,
+        area: result.area,
+        earned: result.marksAwarded,
+        max: result.maxMarks,
+        readinessAfter: computedNextReadiness,
+        trapMissed: result.trapMissed,
+      });
+      showToast(`AI Marked: ${result.marksAwarded}/${result.maxMarks} in Area ${result.area}`);
+    },
+    [pushLocalOrCloudAttempt, showToast]
+  );
 
   const handlePracticeArea = useCallback((area: SyllabusArea) => {
     setTutorArea(area);
@@ -135,22 +426,21 @@ export default function App() {
     setPendingTutorAction({ type: 'kit', area, nonce: Date.now() });
   }, []);
 
+  const handleStartAiMarking = useCallback((area: SyllabusArea) => {
+    setTutorArea(area);
+    setActiveTab('tutor');
+    setPendingTutorAction({ type: 'mark', area, nonce: Date.now() });
+  }, []);
+
   const handleCoachWeakAreas = useCallback(() => {
     setActiveTab('tutor');
     setPendingTutorAction({ type: 'weakness', nonce: Date.now() });
   }, []);
 
-  const quizAcc =
-    progress.sessionTotal > 0 ? Math.round((progress.sessionRight / progress.sessionTotal) * 100) : 0;
-  const readiness = Math.min(
-    100,
-    Math.round(
-      (progress.planDone.length / 14) * 35 +
-        (progress.drillsDone.length / TOPIC_DRILLS.length) * 35 +
-        ((progress.bestMock ?? quizAcc) / 100) * 30
-    )
-  );
-
+  const readiness = computeReadinessScore(progress);
+  const studentName =
+    user?.displayName?.split(' ')[0] || user?.email?.split('@')[0] || 'Candidate';
+  const isInstructor = Boolean(user?.email === ADMIN_EMAIL && user?.emailVerified);
   const activeNavMeta = NAV_ITEMS.find((n) => n.id === activeTab) || NAV_ITEMS[0];
 
   return (
@@ -217,14 +507,24 @@ export default function App() {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-medium">
               <span className="text-slate-400">Exam Readiness</span>
-              <span className="font-mono text-emerald-400 font-semibold tabular-nums">
+              <span
+                className={`font-mono font-semibold tabular-nums ${
+                  readiness >= 50 ? 'text-emerald-400' : 'text-amber-400'
+                }`}
+              >
                 {readiness}%
               </span>
             </div>
-            <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div className="relative w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
               <div
-                className="h-full bg-emerald-400 transition-all duration-300"
-                style={{ width: `${Math.max(8, readiness)}%` }}
+                className={`h-full transition-all duration-300 ${
+                  readiness >= 50 ? 'bg-emerald-400' : 'bg-amber-400'
+                }`}
+                style={{ width: `${Math.max(6, readiness)}%` }}
+              />
+              <div
+                className="absolute top-0 bottom-0 left-1/2 w-px bg-white/70"
+                title="50% Pass Line"
               />
             </div>
             <div className="text-[11px] text-slate-400 tabular-nums">
@@ -234,8 +534,17 @@ export default function App() {
 
           <button
             type="button"
+            onClick={() => setDiagnosticOpen(true)}
+            className="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+          >
+            <SearchCheck className="w-3.5 h-3.5 text-emerald-400" />
+            {progress.diagnosticDone ? 'Retake Diagnostic' : 'Baseline Diagnostic'}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setFormulaeOpen(true)}
-            className="w-full py-2 px-3 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+            className="w-full py-2 px-3 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
           >
             <Table2 className="w-3.5 h-3.5 text-[#FB7185]" />
             Quick Formulae Sheet
@@ -246,7 +555,7 @@ export default function App() {
       {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         {/* Clean Top Bar */}
-        <header className="h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0">
+        <header className="h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -265,14 +574,65 @@ export default function App() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setFormulaeOpen(true)}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 hover:border-slate-400 bg-white text-xs font-semibold text-slate-800 transition-colors whitespace-nowrap shrink-0"
-          >
-            <Table2 className="w-3.5 h-3.5 text-[#C8102E]" />
-            <span>Formulae &amp; Tables</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {isInstructor && (
+              <button
+                type="button"
+                onClick={() => setCohortOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-[#C8102E] bg-white text-xs font-semibold text-slate-800 transition-colors whitespace-nowrap"
+              >
+                <Users className="w-3.5 h-3.5 text-[#C8102E]" />
+                <span className="hidden sm:inline">Student Tracker</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setFormulaeOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400 bg-white text-xs font-semibold text-slate-800 transition-colors whitespace-nowrap"
+            >
+              <Table2 className="w-3.5 h-3.5 text-[#C8102E]" />
+              <span className="hidden md:inline">Formulae &amp; Tables</span>
+            </button>
+
+            {user ? (
+              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+                {user.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt={studentName}
+                    referrerPolicy="no-referrer"
+                    className="w-7 h-7 rounded-full border border-slate-200 object-cover"
+                  />
+                ) : (
+                  <div className="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">
+                    {studentName.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <span className="hidden xl:inline text-xs font-semibold text-slate-800 max-w-[110px] truncate">
+                  {studentName}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleSignOut()}
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition-colors"
+                  title="Sign out"
+                  aria-label="Sign out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleSignIn()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-[#C8102E] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In to Sync</span>
+              </button>
+            )}
+          </div>
         </header>
 
         {/* Scrollable Stage */}
@@ -280,10 +640,14 @@ export default function App() {
           {activeTab === 'tutor' && (
             <TutorView
               progress={progress}
+              studentName={studentName}
               selectedArea={tutorArea}
               onChangeArea={setTutorArea}
               onMarkDrillDone={handleMarkDrillDone}
               onRecordQuizScore={handleRecordQuizScore}
+              onRecordAiMark={handleRecordAiMark}
+              onStartDiagnostic={() => setDiagnosticOpen(true)}
+              onUpdateExamDate={handleUpdateExamDate}
               onToast={showToast}
               pendingAction={pendingTutorAction}
             />
@@ -292,10 +656,15 @@ export default function App() {
           {activeTab === 'dashboard' && (
             <DashboardView
               progress={progress}
+              studentName={studentName}
+              recentAttempts={recentAttempts}
               onTogglePlanDay={handleTogglePlanDay}
               onResetPlan={handleResetPlan}
               onNavigate={setActiveTab}
               onPracticeArea={handlePracticeArea}
+              onStartDiagnostic={() => setDiagnosticOpen(true)}
+              onStartAiMarking={handleStartAiMarking}
+              onUpdateExamDate={handleUpdateExamDate}
               onToast={showToast}
             />
           )}
@@ -322,6 +691,17 @@ export default function App() {
         onClose={() => setFormulaeOpen(false)}
         onToast={showToast}
       />
+
+      {/* 12-Question Baseline Diagnostic Modal */}
+      <DiagnosticModal
+        open={diagnosticOpen}
+        onClose={() => setDiagnosticOpen(false)}
+        onComplete={handleCompleteDiagnostic}
+        onPracticeArea={handlePracticeArea}
+      />
+
+      {/* Instructor Cohort Progress Tracker Modal */}
+      <CohortTrackerModal open={cohortOpen} onClose={() => setCohortOpen(false)} />
 
       {/* Toast Notification */}
       {toastMsg && (

@@ -15,6 +15,9 @@ import {
   SlidersHorizontal,
   Loader2,
   AlertCircle,
+  PenTool,
+  CheckCircle2,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   ESSENTIAL_READING_BANK,
@@ -24,6 +27,8 @@ import {
   TOPIC_DRILLS,
 } from '../data/accaData';
 import type {
+  AiMarkResult,
+  AreaStatsMap,
   ChatImageAttachment,
   ChatMessage,
   StudyProgressState,
@@ -34,15 +39,26 @@ import type {
 import { parseTutorReply } from '../utils/accaMath';
 import { FormattedTutorText } from './FormattedTutorText';
 import { QuizCardBlock } from './QuizCardBlock';
+import { ReadinessOverview } from './ReadinessOverview';
 
 interface TutorViewProps {
   progress: StudyProgressState;
+  studentName: string;
   selectedArea: SyllabusFilter;
   onChangeArea: (area: SyllabusFilter) => void;
   onMarkDrillDone: (drillId: string) => void;
-  onRecordQuizScore: (earned: number, max: number, missedAreas: SyllabusArea[]) => void;
+  onRecordQuizScore: (
+    earned: number,
+    max: number,
+    missedAreas: SyllabusArea[],
+    areaDeltas: AreaStatsMap,
+    title: string
+  ) => void;
+  onRecordAiMark: (result: AiMarkResult, title: string) => void;
+  onStartDiagnostic: () => void;
+  onUpdateExamDate: (isoDate: string) => void;
   onToast: (msg: string) => void;
-  pendingAction: { type: 'kit' | 'weakness'; area?: SyllabusArea; nonce: number } | null;
+  pendingAction: { type: 'kit' | 'weakness' | 'mark'; area?: SyllabusArea; nonce: number } | null;
 }
 
 const MODES: Array<{ id: TutorMode; label: string }> = [
@@ -51,6 +67,7 @@ const MODES: Array<{ id: TutorMode; label: string }> = [
   { id: 'solver', label: 'Step Solver' },
   { id: 'mtq', label: 'MTQ Coach' },
   { id: 'diagnostic', label: 'Diagnostic' },
+  { id: 'mark', label: 'AI Marking' },
 ];
 
 const WELCOME_MSG: ChatMessage = {
@@ -61,10 +78,14 @@ const WELCOME_MSG: ChatMessage = {
 
 export function TutorView({
   progress,
+  studentName,
   selectedArea,
   onChangeArea,
   onMarkDrillDone,
   onRecordQuizScore,
+  onRecordAiMark,
+  onStartDiagnostic,
+  onUpdateExamDate,
   onToast,
   pendingAction,
 }: TutorViewProps) {
@@ -101,13 +122,23 @@ export function TutorView({
     }
   }, [messages]);
 
-  // Handle cross-tab triggers (e.g. "Practice Area C Kit Drill" or "Coach Weak Areas")
+  // Handle cross-tab triggers (e.g. "Practice Area C Kit Drill", "Coach Weak Areas", "AI Marking")
   useEffect(() => {
     if (!pendingAction) return;
     if (pendingAction.type === 'kit') {
       launchInstantKitDrill(pendingAction.area || selectedArea);
     } else if (pendingAction.type === 'weakness') {
       launchWeaknessCoaching();
+    } else if (pendingAction.type === 'mark') {
+      setMode('mark');
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `mark-intro-${Date.now()}`,
+          role: 'ai',
+          text: `### AI Examiner Marking Mode Active (${pendingAction.area ? `Area ${pendingAction.area}` : 'All Areas'})\n\nPaste your calculation working, written answer, or upload a photo of your notebook below. I will award ACCA-style marks, flag any examiner trap you missed, and automatically update your **Readiness Gauge** and **Area A–F Pass-Line Chart**.`,
+        },
+      ]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pendingAction?.nonce]);
@@ -276,6 +307,50 @@ export function TutorView({
     let accumulated = '';
 
     try {
+      // Structured AI Examiner Marking flow ("Get Marked" step of the Adaptive Study Loop)
+      if (mode === 'mark' && !customText) {
+        const markRes = await fetch('/api/tutor/mark', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            message: text,
+            mode: 'mark',
+            area: selectedArea,
+            history: historyPayload,
+            image: imgCopy
+              ? { mimeType: imgCopy.mimeType, base64Data: imgCopy.base64Data }
+              : null,
+          }),
+        });
+
+        if (!markRes.ok) {
+          const errBody = await markRes.json().catch(() => ({}));
+          throw new Error(errBody.error || `Marking failed (${markRes.status})`);
+        }
+
+        const markResult = (await markRes.json()) as AiMarkResult;
+        const shortTitle = text
+          ? `AI Marked: ${text.slice(0, 72)}`
+          : `AI Marked Working (Area ${markResult.area})`;
+
+        onRecordAiMark(markResult, shortTitle);
+
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === aiMsgId
+              ? {
+                  ...m,
+                  text: markResult.workedSolution || 'Marking complete. Review your marksheet below.',
+                  aiMark: markResult,
+                  isStreaming: false,
+                }
+              : m
+          )
+        );
+        return;
+      }
+
       const response = await fetch('/api/tutor/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -523,7 +598,23 @@ export function TutorView({
   );
 
   return (
-    <div className="max-w-7xl mx-auto h-[calc(100vh-5.75rem)] flex flex-col lg:flex-row gap-4 min-h-[540px]">
+    <div className="max-w-7xl mx-auto h-[calc(100vh-5.75rem)] flex flex-col gap-3 min-h-[560px]">
+      {/* Compact Live Readiness & Area A-F Strip */}
+      <div className="shrink-0">
+        <ReadinessOverview
+          compact
+          progress={progress}
+          studentName={studentName}
+          onPracticeArea={(area) => {
+            onChangeArea(area);
+            launchInstantKitDrill(area);
+          }}
+          onStartDiagnostic={onStartDiagnostic}
+          onUpdateExamDate={onUpdateExamDate}
+        />
+      </div>
+
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-4">
       {/* Left Main Chat Column */}
       <div className="flex-1 min-w-0 bg-white rounded-xl border border-slate-200 flex flex-col overflow-hidden">
         {/* Clean Minimal Tutor Header */}
@@ -642,10 +733,58 @@ export function TutorView({
                     </>
                   )}
 
+                  {msg.aiMark && (
+                    <div className="rounded-xl border border-slate-200 bg-slate-50/80 overflow-hidden text-xs space-y-0">
+                      <div className="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 font-display font-bold">
+                          <PenTool className="w-3.5 h-3.5 text-[#FB7185]" />
+                          <span>ACCA Examiner Marksheet · Area {msg.aiMark.area}</span>
+                        </div>
+                        <div className="flex items-center gap-2.5 font-mono tabular-nums">
+                          <span className="font-extrabold text-sm text-emerald-400">
+                            {msg.aiMark.marksAwarded} / {msg.aiMark.maxMarks} marks
+                          </span>
+                          <span className="text-[11px] text-slate-300">
+                            ({Math.round((msg.aiMark.marksAwarded / Math.max(1, msg.aiMark.maxMarks)) * 100)}% · {msg.aiMark.verdict})
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-4 space-y-3 bg-white">
+                        {msg.aiMark.stepFeedback.length > 0 && (
+                          <ul className="space-y-1.5 text-slate-700">
+                            {msg.aiMark.stepFeedback.map((line, idx) => (
+                              <li key={idx} className="flex items-start gap-2">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                <span>{line}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {msg.aiMark.trapMissed && (
+                          <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 flex items-start gap-2">
+                            <AlertTriangle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
+                            <span>
+                              <strong>Examiner Trap: </strong>
+                              {msg.aiMark.trapMissed}
+                            </span>
+                          </div>
+                        )}
+                        {msg.aiMark.nextStep && (
+                          <div className="text-slate-600">
+                            <strong className="text-slate-900">Next Focus: </strong>
+                            {msg.aiMark.nextStep}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   {msg.quizSet && (
                     <QuizCardBlock
                       quizSet={msg.quizSet}
-                      onGraded={(earned, max, missed) => onRecordQuizScore(earned, max, missed)}
+                      onGraded={(earned, max, missed, areaDeltas, title) =>
+                        onRecordQuizScore(earned, max, missed, areaDeltas, title)
+                      }
                     />
                   )}
 
@@ -763,7 +902,11 @@ export function TutorView({
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Ask any ACCA MA topic, paste a question, or request 5 MCQs on variances..."
+            placeholder={
+              mode === 'mark'
+                ? 'Paste your calculation working or upload a photo to get ACCA-style marks & update your readiness...'
+                : 'Ask any ACCA MA topic, paste a question, or request 5 MCQs on variances...'
+            }
             className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#C8102E]"
           />
 
@@ -773,7 +916,7 @@ export function TutorView({
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9F1239] disabled:opacity-45 text-white text-sm font-semibold transition-colors shrink-0"
           >
             {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-            <span className="hidden sm:inline">Send</span>
+            <span className="hidden sm:inline">{mode === 'mark' ? 'Mark Working' : 'Send'}</span>
           </button>
         </form>
       </div>
@@ -782,6 +925,7 @@ export function TutorView({
       <aside className="hidden lg:block w-80 shrink-0 bg-white rounded-xl border border-slate-200 p-4 overflow-y-auto custom-scroll">
         {controlsPanel}
       </aside>
+      </div>
     </div>
   );
 }

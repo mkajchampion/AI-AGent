@@ -1,10 +1,17 @@
 import { useState } from 'react';
 import { Check, CheckCircle2, AlertTriangle, XCircle } from 'lucide-react';
-import type { QuizSet, SyllabusArea } from '../types/acca';
+import type { AreaStatsMap, QuizSet, SyllabusArea } from '../types/acca';
+import { createEmptyAreaStats } from '../utils/progressMetrics';
 
 interface QuizCardBlockProps {
   quizSet: QuizSet;
-  onGraded: (earned: number, maxPts: number, missedAreas: SyllabusArea[]) => void;
+  onGraded: (
+    earned: number,
+    maxPts: number,
+    missedAreas: SyllabusArea[],
+    areaDeltas: AreaStatsMap,
+    title: string
+  ) => void;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -36,14 +43,21 @@ export function QuizCardBlock({ quizSet, onGraded }: QuizCardBlockProps) {
     let earned = 0;
     let maxPts = 0;
     const missed: SyllabusArea[] = [];
+    const areaDeltas = createEmptyAreaStats();
 
     quizSet.questions.forEach((q, qi) => {
       const m = q.marks ?? 2;
       maxPts += m;
+      if (q.area) {
+        areaDeltas[q.area].total += m;
+      }
       const userSorted = [...selections[qi]].sort((a, b) => a - b).join(',');
       const ansSorted = [...q.ans].sort((a, b) => a - b).join(',');
       if (userSorted === ansSorted) {
         earned += m;
+        if (q.area) {
+          areaDeltas[q.area].right += m;
+        }
       } else if (q.area && !missed.includes(q.area)) {
         missed.push(q.area);
       }
@@ -51,7 +65,7 @@ export function QuizCardBlock({ quizSet, onGraded }: QuizCardBlockProps) {
 
     setGraded(true);
     setScore({ earned, max: maxPts });
-    onGraded(earned, maxPts, missed);
+    onGraded(earned, maxPts, missed, areaDeltas, quizSet.title);
   };
 
   const answeredCount = selections.filter((s) => s.length > 0).length;

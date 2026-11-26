@@ -1,25 +1,60 @@
-import { useEffect, useState } from 'react';
-import { Play, Pause, RotateCcw, Coffee, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  Coffee,
+  ArrowRight,
+  CheckCircle2,
+  History,
+} from 'lucide-react';
 import { PLAN_14, SYLLABUS_AREA_NAMES, TOPIC_DRILLS } from '../data/accaData';
-import type { NavTab, StudyProgressState, SyllabusArea } from '../types/acca';
+import type {
+  NavTab,
+  StudyAttemptRecord,
+  StudyProgressState,
+  SyllabusArea,
+} from '../types/acca';
+import { ReadinessOverview } from './ReadinessOverview';
+import { AdaptiveStudyLoop } from './AdaptiveStudyLoop';
+import { getAreaPercentage, SYLLABUS_AREAS } from '../utils/progressMetrics';
 
 interface DashboardViewProps {
   progress: StudyProgressState;
+  studentName: string;
+  recentAttempts: StudyAttemptRecord[];
   onTogglePlanDay: (day: number) => void;
   onResetPlan: () => void;
   onNavigate: (tab: NavTab) => void;
   onPracticeArea: (area: SyllabusArea) => void;
+  onStartDiagnostic: () => void;
+  onStartAiMarking: (area: SyllabusArea) => void;
+  onUpdateExamDate: (isoDate: string) => void;
   onToast: (msg: string) => void;
 }
 
+const ATTEMPT_LABELS: Record<StudyAttemptRecord['kind'], string> = {
+  diagnostic: 'Diagnostic',
+  quiz: 'Kit Drill',
+  mock: 'CBE Mock',
+  ai_marked: 'AI Marked',
+};
+
 export function DashboardView({
   progress,
+  studentName,
+  recentAttempts,
   onTogglePlanDay,
   onResetPlan,
   onNavigate,
   onPracticeArea,
+  onStartDiagnostic,
+  onStartAiMarking,
+  onUpdateExamDate,
   onToast,
 }: DashboardViewProps) {
+  const planSectionRef = useRef<HTMLDivElement>(null);
+
   // Pomodoro Focus Sprint timer
   const [pomoSec, setPomoSec] = useState(25 * 60);
   const [pomoRunning, setPomoRunning] = useState(false);
@@ -54,8 +89,6 @@ export function DashboardView({
       ? Math.round((progress.sessionRight / progress.sessionTotal) * 100)
       : null;
 
-  const areas: SyllabusArea[] = ['A', 'B', 'C', 'D', 'E', 'F'];
-
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header & Pomodoro Sprint Widget */}
@@ -65,7 +98,7 @@ export function DashboardView({
             Exam Readiness &amp; 14-Day Sprint Plan
           </h2>
           <p className="text-sm text-slate-600 mt-0.5">
-            Active-recall loop: Essential Reading · Sandbox Simulation · Kit Drills · Examiner Trap Check
+            Track your live pass-line readiness across Areas A–F, adaptive study loop, and graded history.
           </p>
         </div>
 
@@ -115,6 +148,27 @@ export function DashboardView({
         </div>
       </div>
 
+      {/* Feature 1: Readiness Gauge + Section A-F Pass-Line Chart */}
+      <ReadinessOverview
+        progress={progress}
+        studentName={studentName}
+        onPracticeArea={onPracticeArea}
+        onStartDiagnostic={onStartDiagnostic}
+        onUpdateExamDate={onUpdateExamDate}
+      />
+
+      {/* Feature 2: 5-Step Adaptive Study Loop */}
+      <AdaptiveStudyLoop
+        progress={progress}
+        onStartDiagnostic={onStartDiagnostic}
+        onFocusPlan={() =>
+          planSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+        onPracticeArea={onPracticeArea}
+        onStartMock={() => onNavigate('mock')}
+        onStartAiMarking={onStartAiMarking}
+      />
+
       {/* 4-Column KPI Summary Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-1">
@@ -136,7 +190,7 @@ export function DashboardView({
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-1">
-          <div className="text-xs font-medium text-slate-500">Tutor Quiz Accuracy</div>
+          <div className="text-xs font-medium text-slate-500">Graded Accuracy</div>
           <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
             {quizAccuracy !== null ? `${quizAccuracy}%` : '—'}
           </div>
@@ -154,7 +208,62 @@ export function DashboardView({
         </div>
       </div>
 
-      {/* Syllabus Area Progress Grid */}
+      {/* Recent Graded Attempts Log */}
+      {recentAttempts.length > 0 && (
+        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <History className="w-4 h-4 text-[#C8102E]" />
+              <h3 className="font-display font-bold text-base text-slate-900">
+                Recent Marked Attempts
+              </h3>
+            </div>
+            <span className="text-xs text-slate-500 tabular-nums">
+              Latest {recentAttempts.length} records
+            </span>
+          </div>
+
+          <div className="divide-y divide-slate-100">
+            {recentAttempts.slice(0, 6).map((att) => (
+              <div
+                key={att.id}
+                className="py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs tabular-nums"
+              >
+                <div className="min-w-0">
+                  <div className="font-semibold text-slate-900 truncate">{att.title}</div>
+                  <div className="text-[11px] text-slate-500 flex items-center gap-2">
+                    <span>{ATTEMPT_LABELS[att.kind]}</span>
+                    <span>·</span>
+                    <span>{att.area === 'ALL' ? 'Areas A–F' : `Area ${att.area}`}</span>
+                    {att.trapMissed && (
+                      <>
+                        <span>·</span>
+                        <span className="text-amber-700 truncate max-w-xs">
+                          Trap: {att.trapMissed}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 shrink-0 font-mono">
+                  <span
+                    className={`font-bold ${
+                      att.pct >= 50 ? 'text-emerald-700' : 'text-amber-700'
+                    }`}
+                  >
+                    {att.earned}/{att.max} ({att.pct}%)
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    Readiness {att.readinessAfter}%
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Syllabus Area Coverage Grid */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -162,7 +271,7 @@ export function DashboardView({
               Syllabus Area Coverage (A–F)
             </h3>
             <p className="text-xs text-slate-500">
-              Jump straight into targeted kit drills for any syllabus area.
+              Jump straight into targeted kit drills or AI marking for any syllabus area.
             </p>
           </div>
           <button
@@ -176,11 +285,12 @@ export function DashboardView({
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {areas.map((area) => {
+          {SYLLABUS_AREAS.map((area) => {
             const areaDrills = TOPIC_DRILLS.filter((d) => d.area === area);
             const completed = areaDrills.filter((d) => progress.drillsDone.includes(d.id)).length;
-            const pct = Math.round((completed / Math.max(1, areaDrills.length)) * 100);
-            const isWeak = progress.weakAreas.includes(area);
+            const drillPct = Math.round((completed / Math.max(1, areaDrills.length)) * 100);
+            const accPct = getAreaPercentage(progress.areaStats, area);
+            const isBelowPass = accPct !== null ? accPct < 50 : progress.weakAreas.includes(area);
 
             return (
               <div
@@ -192,22 +302,34 @@ export function DashboardView({
                     <span className="font-semibold text-slate-900 truncate">
                       {SYLLABUS_AREA_NAMES[area]}
                     </span>
-                    <span className="font-mono text-slate-600 tabular-nums shrink-0">
-                      {completed}/{areaDrills.length}
+                    <span
+                      className={`font-mono font-bold tabular-nums shrink-0 ${
+                        accPct === null
+                          ? 'text-slate-500'
+                          : accPct >= 50
+                            ? 'text-emerald-700'
+                            : 'text-amber-700'
+                      }`}
+                    >
+                      {accPct !== null ? `${accPct}%` : `${completed}/${areaDrills.length}`}
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all duration-300 ${
-                        isWeak ? 'bg-amber-500' : 'bg-[#C8102E]'
+                        isBelowPass ? 'bg-amber-500' : 'bg-emerald-500'
                       }`}
-                      style={{ width: `${pct}%` }}
+                      style={{ width: `${accPct ?? drillPct}%` }}
                     />
                   </div>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className={isWeak ? 'text-amber-700 font-medium' : 'text-slate-500'}>
-                    {isWeak ? 'Needs review' : `${pct}% drilled`}
+                  <span className={isBelowPass ? 'text-amber-700 font-medium' : 'text-slate-500'}>
+                    {accPct !== null
+                      ? accPct >= 50
+                        ? 'Above 50% pass'
+                        : 'Below 50% pass'
+                      : `${drillPct}% drilled`}
                   </span>
                   <button
                     type="button"
@@ -224,7 +346,10 @@ export function DashboardView({
       </div>
 
       {/* 14-Day Checklist */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+      <div
+        ref={planSectionRef}
+        className="bg-white rounded-xl border border-slate-200 p-5 space-y-4"
+      >
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="font-display font-bold text-base text-slate-900">
@@ -266,9 +391,15 @@ export function DashboardView({
                     <span>Day {item.d}</span>
                     <span className="text-slate-400">·</span>
                     <span className="text-slate-600">Area {item.a}</span>
-                    {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 ml-auto shrink-0" />}
+                    {done && (
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 ml-auto shrink-0" />
+                    )}
                   </div>
-                  <div className={`text-slate-600 leading-snug ${done ? 'line-through opacity-70' : ''}`}>
+                  <div
+                    className={`text-slate-600 leading-snug ${
+                      done ? 'line-through opacity-70' : ''
+                    }`}
+                  >
                     {item.t}
                   </div>
                 </div>

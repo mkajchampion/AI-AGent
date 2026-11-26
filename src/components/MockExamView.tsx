@@ -11,7 +11,8 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { EXAM_KIT_BANK, SECTION_B_MTQ_BANK } from '../data/accaData';
-import type { QuizQuestion, SyllabusArea } from '../types/acca';
+import type { AreaStatsMap, QuizQuestion, SyllabusArea } from '../types/acca';
+import { createEmptyAreaStats } from '../utils/progressMetrics';
 
 interface MockItem extends QuizQuestion {
   section: string;
@@ -22,7 +23,13 @@ interface MockItem extends QuizQuestion {
 
 interface MockExamViewProps {
   onOpenFormulae: () => void;
-  onCompleteMock: (pct: number, missedAreas: SyllabusArea[]) => void;
+  onCompleteMock: (
+    pct: number,
+    missedAreas: SyllabusArea[],
+    earned: number,
+    total: number,
+    areaDeltas: AreaStatsMap
+  ) => void;
   onCoachWeakAreas: () => void;
 }
 
@@ -129,18 +136,21 @@ export function MockExamView({
     let earned = 0;
     let total = 0;
     const missed: SyllabusArea[] = [];
+    const areaDeltas = createEmptyAreaStats();
     questions.forEach((q, i) => {
       total += q.marks;
+      areaDeltas[q.area].total += q.marks;
       const uArr = [...(answers[i] || [])].sort((a, b) => a - b).join(',');
       const aArr = [...q.ans].sort((a, b) => a - b).join(',');
       if (uArr === aArr) {
         earned += q.marks;
+        areaDeltas[q.area].right += q.marks;
       } else if (!missed.includes(q.area)) {
         missed.push(q.area);
       }
     });
     const pct = total > 0 ? Math.round((earned / Math.max(1, total)) * 100) : 0;
-    onCompleteMock(pct, missed);
+    onCompleteMock(pct, missed, earned, total, areaDeltas);
     setPhase('results');
   };
 

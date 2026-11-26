@@ -1,6 +1,6 @@
 export type SyllabusArea = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 export type SyllabusFilter = 'ALL' | SyllabusArea;
-export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic';
+export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark';
 export type NavTab = 'tutor' | 'dashboard' | 'revision' | 'mock' | 'sandbox' | 'formulae';
 
 export interface PlanDay {
@@ -64,6 +64,37 @@ export interface SectionBMTQ {
   tasks: QuizQuestion[];
 }
 
+export interface AreaStat {
+  right: number;
+  total: number;
+}
+
+export type AreaStatsMap = Record<SyllabusArea, AreaStat>;
+
+export interface StudyLoopSteps {
+  diagnose: boolean;
+  plan: boolean;
+  practise: boolean;
+  rehearse: boolean;
+  marked: boolean;
+}
+
+export type StudyAttemptKind = 'diagnostic' | 'quiz' | 'mock' | 'ai_marked';
+
+export interface StudyAttemptRecord {
+  id: string;
+  uid: string;
+  kind: StudyAttemptKind;
+  title: string;
+  area: SyllabusFilter;
+  earned: number;
+  max: number;
+  pct: number;
+  readinessAfter: number;
+  trapMissed: string;
+  createdAtIso: string;
+}
+
 export interface StudyProgressState {
   planDone: number[];
   drillsDone: string[];
@@ -71,6 +102,39 @@ export interface StudyProgressState {
   bestMock: number | null;
   sessionRight: number;
   sessionTotal: number;
+  examDate: string;
+  streakDays: number;
+  lastActiveDate: string;
+  diagnosticDone: boolean;
+  weekStartReadiness: number;
+  weekStartDate: string;
+  areaStats: AreaStatsMap;
+  loopSteps: StudyLoopSteps;
+}
+
+export interface AiMarkResult {
+  area: SyllabusArea;
+  marksAwarded: number;
+  maxMarks: number;
+  verdict: 'Pass Standard' | 'Borderline' | 'Needs Review';
+  stepFeedback: string[];
+  trapMissed: string;
+  nextStep: string;
+  workedSolution: string;
+}
+
+export interface StudentSummaryRow {
+  uid: string;
+  displayName: string;
+  email: string;
+  readinessScore: number;
+  streakDays: number;
+  diagnosticDone: boolean;
+  bestMock: number | null;
+  examDate: string;
+  areaStats: AreaStatsMap;
+  loopSteps: StudyLoopSteps;
+  lastActiveDate: string;
 }
 
 export interface ChatImageAttachment {
@@ -85,6 +149,7 @@ export interface ChatMessage {
   text: string;
   imagePreview?: string;
   quizSet?: QuizSet | null;
+  aiMark?: AiMarkResult | null;
   scenarioCallout?: string;
   showCostBehaviourDiagram?: boolean;
   isStreaming?: boolean;

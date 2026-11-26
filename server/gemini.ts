@@ -1,8 +1,8 @@
-import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import type { Content, Part } from '@google/genai';
 import { LruTtlCache } from './cache.ts';
 
-export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic';
+export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark';
 export type SyllabusArea = 'ALL' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
 export interface HistoryTurn {
@@ -23,7 +23,7 @@ export interface TutorRequestPayload {
   image?: TutorImageInput | null;
 }
 
-const VALID_MODES = new Set<TutorMode>(['explain', 'quiz', 'solver', 'mtq', 'diagnostic']);
+const VALID_MODES = new Set<TutorMode>(['explain', 'quiz', 'solver', 'mtq', 'diagnostic', 'mark']);
 const VALID_AREAS = new Set<SyllabusArea>(['ALL', 'A', 'B', 'C', 'D', 'E', 'F']);
 const ALLOWED_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_MESSAGE_CHARS = 4000;
@@ -162,7 +162,9 @@ function buildContents(payload: TutorRequestPayload): Content[] {
 }
 
 function pickThinkingLevel(mode: TutorMode): ThinkingLevel {
-  return mode === 'solver' || mode === 'diagnostic' ? ThinkingLevel.MEDIUM : ThinkingLevel.LOW;
+  return mode === 'solver' || mode === 'diagnostic' || mode === 'mark'
+    ? ThinkingLevel.MEDIUM
+    : ThinkingLevel.LOW;
 }
 
 function getCacheKey(payload: TutorRequestPayload): string | null {
@@ -269,6 +271,118 @@ export async function streamTutorReply(
   }
 
   return { fullText, cached: false, model: MODEL_NAME };
+}
+
+export interface MarkedWorkingResponse {
+  area: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+  marksAwarded: number;
+  maxMarks: number;
+  verdict: 'Pass Standard' | 'Borderline' | 'Needs Review';
+  stepFeedback: string[];
+  trapMissed: string;
+  nextStep: string;
+  workedSolution: string;
+}
+
+export async function markStudentWorking(
+  payload: TutorRequestPayload
+): Promise<MarkedWorkingResponse> {
+  const ai = getAiClient();
+  const areaHint =
+    payload.area === 'ALL'
+      ? 'Infer the single best ACCA MA syllabus area (A, B, C, D, E, or F) from the student submission.'
+      : `The student selected Syllabus Area ${payload.area}; use Area ${payload.area} unless the question clearly belongs to another Area A-F.`;
+
+  const systemInstruction = `You are a Senior ACCA MA (F2) Examiner marking a student's calculation, written answer, or uploaded working screenshot.
+${areaHint}
+Award realistic ACCA marks (typically out of 2 for an OT item, 4 for a calculation, or up to 10 for a multi-part MTQ working).
+NEVER use raw LaTeX. Use clean math symbols (×, ÷, √, ², −).
+Be encouraging, precise, and highlight the exact ACCA examiner trap if marks were dropped.`;
+
+  const response = await withBackoffRetry(() =>
+    ai.models.generateContent({
+      model: MODEL_NAME,
+      contents: buildContents(payload),
+      config: {
+        systemInstruction,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            area: {
+              type: Type.STRING,
+              enum: ['A', 'B', 'C', 'D', 'E', 'F'],
+            },
+            marksAwarded: { type: Type.INTEGER },
+            maxMarks: { type: Type.INTEGER },
+            verdict: {
+              type: Type.STRING,
+              enum: ['Pass Standard', 'Borderline', 'Needs Review'],
+            },
+            stepFeedback: {
+              type: Type.ARRAY,
+              items: { type: Type.STRING },
+            },
+            trapMissed: { type: Type.STRING },
+            nextStep: { type: Type.STRING },
+            workedSolution: { type: Type.STRING },
+          },
+          required: [
+            'area',
+            'marksAwarded',
+            'maxMarks',
+            'verdict',
+            'stepFeedback',
+            'trapMissed',
+            'nextStep',
+            'workedSolution',
+          ],
+        },
+      },
+    })
+  );
+
+  const raw = response.text?.trim();
+  if (!raw) {
+    throw new Error('EMPTY_MODEL_RESPONSE');
+  }
+
+  const parsed = JSON.parse(raw) as Partial<MarkedWorkingResponse>;
+  const validAreas = new Set(['A', 'B', 'C', 'D', 'E', 'F']);
+  const area = (
+    parsed.area && validAreas.has(parsed.area)
+      ? parsed.area
+      : payload.area !== 'ALL'
+        ? payload.area
+        : 'C'
+  ) as MarkedWorkingResponse['area'];
+
+  const maxMarks = Math.max(2, Math.min(10, Math.round(Number(parsed.maxMarks) || 4)));
+  const marksAwarded = Math.max(0, Math.min(maxMarks, Math.round(Number(parsed.marksAwarded) || 0)));
+  const pct = (marksAwarded / maxMarks) * 100;
+  const verdict: MarkedWorkingResponse['verdict'] =
+    parsed.verdict === 'Pass Standard' || parsed.verdict === 'Borderline' || parsed.verdict === 'Needs Review'
+      ? parsed.verdict
+      : pct >= 70
+        ? 'Pass Standard'
+        : pct >= 50
+          ? 'Borderline'
+          : 'Needs Review';
+
+  return {
+    area,
+    marksAwarded,
+    maxMarks,
+    verdict,
+    stepFeedback: Array.isArray(parsed.stepFeedback)
+      ? parsed.stepFeedback.filter((s): s is string => typeof s === 'string').slice(0, 6)
+      : [],
+    trapMissed: typeof parsed.trapMissed === 'string' ? parsed.trapMissed.slice(0, 280) : '',
+    nextStep: typeof parsed.nextStep === 'string' ? parsed.nextStep.slice(0, 260) : '',
+    workedSolution:
+      typeof parsed.workedSolution === 'string' ? parsed.workedSolution.slice(0, 2500) : '',
+  };
 }
 
 export function mapUpstreamError(err: unknown): { status: number; message: string } {

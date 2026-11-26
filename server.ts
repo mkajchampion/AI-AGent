@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import {
   generateTutorReply,
   mapUpstreamError,
+  markStudentWorking,
   streamTutorReply,
   validateTutorRequest,
 } from './server/gemini.ts';
@@ -135,6 +136,25 @@ async function startServer() {
         cached: result.cached,
         model: result.model,
       });
+    } catch (err) {
+      const mapped = mapUpstreamError(err);
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  });
+
+  // Structured AI Marking endpoint ("Get Marked" step of the Adaptive Study Loop)
+  app.post('/api/tutor/mark', async (req, res) => {
+    const clientIp = req.ip || 'local';
+    if (!checkRateLimit(clientIp)) {
+      res.status(429).json({ error: 'Too many requests. Please pause a few seconds.' });
+      return;
+    }
+
+    try {
+      const payload = validateTutorRequest({ ...(req.body || {}), mode: 'mark' });
+      const markResult = await markStudentWorking(payload);
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json(markResult);
     } catch (err) {
       const mapped = mapUpstreamError(err);
       res.status(mapped.status).json({ error: mapped.message });
