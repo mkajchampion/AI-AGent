@@ -1,0 +1,6 @@
+{
+  "name": "ACCA MA (F2) Command Center",
+  "description": "Comprehensive ACCA Management Accounting (MA/F2) exam preparation studio with a streaming AI exam tutor, 9 interactive financial & costing sandboxes, a timed 50-mark CBE mock simulator, 29 syllabus topic drills, and official 4-page exam tables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
