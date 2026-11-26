@@ -18,6 +18,8 @@ import {
   PenTool,
   CheckCircle2,
   AlertTriangle,
+  Sparkles,
+  RefreshCw,
 } from 'lucide-react';
 import {
   ESSENTIAL_READING_BANK,
@@ -31,6 +33,8 @@ import type {
   AreaStatsMap,
   ChatImageAttachment,
   ChatMessage,
+  QuestionGeneratorConfig,
+  QuizQuestion,
   StudyProgressState,
   SyllabusArea,
   SyllabusFilter,
@@ -40,6 +44,7 @@ import { parseTutorReply } from '../utils/accaMath';
 import { FormattedTutorText } from './FormattedTutorText';
 import { QuizCardBlock } from './QuizCardBlock';
 import { ReadinessOverview } from './ReadinessOverview';
+import { QuestionGeneratorModal } from './QuestionGeneratorModal';
 
 interface TutorViewProps {
   progress: StudyProgressState;
@@ -66,8 +71,8 @@ const MODES: Array<{ id: TutorMode; label: string }> = [
   { id: 'quiz', label: 'Exam Quiz' },
   { id: 'solver', label: 'Step Solver' },
   { id: 'mtq', label: 'MTQ Coach' },
-  { id: 'diagnostic', label: 'Diagnostic' },
   { id: 'mark', label: 'AI Marking' },
+  { id: 'forge', label: 'Question Forge' },
 ];
 
 const WELCOME_MSG: ChatMessage = {
@@ -97,6 +102,10 @@ export function TutorView({
   const [selectedDrillId, setSelectedDrillId] = useState<string>('A1');
   const [selectedMtqKey, setSelectedMtqKey] = useState<string>('horizon');
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
+  const [qGenOpen, setQGenOpen] = useState(false);
+  const [isGeneratingSet, setIsGeneratingSet] = useState(false);
+  const [lastQGenConfig, setLastQGenConfig] = useState<QuestionGeneratorConfig | null>(null);
+  const [generatedStems, setGeneratedStems] = useState<string[]>([]);
 
   const feedRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -259,14 +268,144 @@ export function TutorView({
     void sendPrompt(chosen.prompt);
   };
 
+  const handleGenerateCustomQuestions = async (config: QuestionGeneratorConfig) => {
+    if (isGeneratingSet || isSending) return;
+    setLastQGenConfig(config);
+    setIsGeneratingSet(true);
+
+    const sourceLabel = config.file
+      ? `${config.file.fileName}${config.sourceText ? ' + pasted notes' : ''}`
+      : 'your provided study notes';
+    const formatLabel =
+      config.format === 'section_b_mtq'
+        ? '10-Mark Section B MTQ'
+        : `${config.questionCount} Section A Objective Tests`;
+
+    const aiMsgId = `qgen-${Date.now()}`;
+    setQGenOpen(false);
+    setMobileControlsOpen(false);
+
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `u-qgen-${Date.now()}`,
+        role: 'user',
+        text: `Generate a new & unique ACCA MA Examiner set (${formatLabel} · ${config.difficulty.replace('_', ' ')}) from ${sourceLabel}.`,
+      },
+      {
+        id: aiMsgId,
+        role: 'ai',
+        text: '',
+        isStreaming: true,
+      },
+    ]);
+
+    try {
+      const res = await fetch('/api/tutor/generate-questions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sourceText: config.sourceText,
+          format: config.format,
+          questionCount: config.questionCount,
+          difficulty: config.difficulty,
+          area: config.area,
+          includeMulti: config.includeMulti,
+          selectedTraps: config.selectedTraps,
+          avoidQuestions: generatedStems.slice(-24),
+          file: config.file
+            ? {
+                mimeType: config.file.mimeType,
+                base64Data: config.file.base64Data,
+                fileName: config.file.fileName,
+              }
+            : null,
+        }),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || `Question generation failed (${res.status})`);
+      }
+
+      const data = (await res.json()) as {
+        title: string;
+        format: 'section_a' | 'section_b_mtq';
+        scenario?: string;
+        examinerNote: string;
+        trapsEmbedded?: string[];
+        questions: QuizQuestion[];
+      };
+
+      const newStems = data.questions.map((q) => q.q.slice(0, 180));
+      setGeneratedStems((prev) => [...prev, ...newStems].slice(-40));
+
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === aiMsgId
+            ? {
+                ...m,
+                text: `### ${data.title}\n\n**ACCA Examiner Brief:** ${data.examinerNote}\n\nAnswer every question below and click **Submit All & Grade** for Zero Partial Marking, full worked solutions, and live updates to your Readiness Gauge.`,
+                scenarioCallout: data.scenario || undefined,
+                quizSet: {
+                  title: data.title,
+                  questions: data.questions,
+                },
+                generatedFromCustomData: true,
+                trapsEmbedded: data.trapsEmbedded || config.selectedTraps,
+                isStreaming: false,
+              }
+            : m
+        )
+      );
+      onToast(`Generated ${data.questions.length} unique ACCA Examiner questions`);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to generate custom questions right now.';
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === aiMsgId
+            ? { ...m, text: msg, isStreaming: false, isError: true }
+            : m
+        )
+      );
+    } finally {
+      setIsGeneratingSet(false);
+    }
+  };
+
   const sendPrompt = async (customText?: string) => {
     const text = (customText ?? inputValue).trim();
     const imgCopy = customText ? null : attachment;
-    if ((!text && !imgCopy) || isSending) return;
+    if ((!text && !imgCopy) || isSending || isGeneratingSet) return;
 
     if (!customText) {
       setInputValue('');
       setAttachment(null);
+    }
+
+    // In Question Forge coaching mode, directly author unique ACCA CBE questions from pasted data/screenshot
+    if (mode === 'forge' && !customText) {
+      await handleGenerateCustomQuestions({
+        sourceText: text,
+        format: lastQGenConfig?.format ?? 'section_a',
+        questionCount: lastQGenConfig?.questionCount ?? 5,
+        difficulty: lastQGenConfig?.difficulty ?? 'examiner_trap',
+        area: selectedArea,
+        includeMulti: lastQGenConfig?.includeMulti ?? true,
+        selectedTraps: lastQGenConfig?.selectedTraps ?? [],
+        file: imgCopy
+          ? {
+              mimeType: imgCopy.mimeType,
+              base64Data: imgCopy.base64Data,
+              fileName: 'Uploaded study screenshot',
+              sizeBytes: Math.round((imgCopy.base64Data.length * 3) / 4),
+            }
+          : null,
+      });
+      return;
     }
 
     const userMsgId = `u-${Date.now()}`;
@@ -451,6 +590,27 @@ export function TutorView({
 
   const controlsPanel = (
     <div className="space-y-5">
+      {/* Custom Data Question Forge CTA */}
+      <div className="p-3.5 rounded-xl bg-slate-900 text-white space-y-2.5">
+        <div className="flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-[#FB7185] shrink-0" />
+          <span className="font-display font-bold text-xs">
+            Question Forge (Your Data)
+          </span>
+        </div>
+        <p className="text-[11px] text-slate-300 leading-relaxed">
+          Paste your notes or upload a PDF/image to author brand-new, unique ACCA CBE questions &amp; traps.
+        </p>
+        <button
+          type="button"
+          disabled={isGeneratingSet || isSending}
+          onClick={() => setQGenOpen(true)}
+          className="w-full py-2 px-3 rounded-lg bg-[#C8102E] hover:bg-[#9F1239] disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+        >
+          Generate from My Data
+        </button>
+      </div>
+
       {/* Mode Selector */}
       <div className="space-y-2">
         <div className="text-xs font-semibold text-slate-900">Coaching Mode</div>
@@ -635,6 +795,15 @@ export function TutorView({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              disabled={isGeneratingSet || isSending}
+              onClick={() => setQGenOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C8102E] hover:bg-[#9F1239] disabled:opacity-50 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Generate from My Data</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setMobileControlsOpen((o) => !o)}
               className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700"
             >
@@ -788,8 +957,44 @@ export function TutorView({
                     />
                   )}
 
+                  {msg.trapsEmbedded && msg.trapsEmbedded.length > 0 && (
+                    <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <span className="font-semibold text-amber-900">Examiner Traps Tested:</span>
+                      {msg.trapsEmbedded.map((trap, ti) => (
+                        <span
+                          key={ti}
+                          className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 font-medium"
+                        >
+                          {trap}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {!msg.isStreaming && !msg.isError && msg.id !== 'welcome' && (
                     <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+                      {msg.generatedFromCustomData && lastQGenConfig && (
+                        <>
+                          <button
+                            type="button"
+                            disabled={isGeneratingSet || isSending}
+                            onClick={() => void handleGenerateCustomQuestions(lastQGenConfig)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-[#C8102E] disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+                          >
+                            <RefreshCw className={`w-3.5 h-3.5 ${isGeneratingSet ? 'animate-spin' : ''}`} />
+                            Generate Another Unique Set
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isGeneratingSet || isSending}
+                            onClick={() => setQGenOpen(true)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-slate-400 text-slate-700 text-xs font-semibold transition-colors"
+                          >
+                            <Sparkles className="w-3.5 h-3.5 text-[#C8102E]" />
+                            Edit Data &amp; Traps
+                          </button>
+                        </>
+                      )}
                       <button
                         type="button"
                         onClick={() => {
@@ -905,18 +1110,28 @@ export function TutorView({
             placeholder={
               mode === 'mark'
                 ? 'Paste your calculation working or upload a photo to get ACCA-style marks & update your readiness...'
-                : 'Ask any ACCA MA topic, paste a question, or request 5 MCQs on variances...'
+                : mode === 'forge'
+                  ? 'Paste your study notes, formulas, or table here (or attach a photo) to forge unique ACCA CBE questions...'
+                  : 'Ask any ACCA MA topic, paste a question, or request 5 MCQs on variances...'
             }
             className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#C8102E]"
           />
 
           <button
             type="submit"
-            disabled={isSending || (!inputValue.trim() && !attachment)}
+            disabled={isSending || isGeneratingSet || (!inputValue.trim() && !attachment)}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8102E] hover:bg-[#9F1239] disabled:opacity-45 text-white text-sm font-semibold transition-colors shrink-0"
           >
-            {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-            <span className="hidden sm:inline">{mode === 'mark' ? 'Mark Working' : 'Send'}</span>
+            {isSending || isGeneratingSet ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : mode === 'forge' ? (
+              <Sparkles className="w-4 h-4" />
+            ) : (
+              <Send className="w-4 h-4" />
+            )}
+            <span className="hidden sm:inline">
+              {mode === 'mark' ? 'Mark Working' : mode === 'forge' ? 'Forge Questions' : 'Send'}
+            </span>
           </button>
         </form>
       </div>
@@ -926,6 +1141,17 @@ export function TutorView({
         {controlsPanel}
       </aside>
       </div>
+
+      {/* Custom Data ACCA Question Generator Modal */}
+      <QuestionGeneratorModal
+        open={qGenOpen}
+        initialArea={selectedArea}
+        initialConfig={lastQGenConfig}
+        previousUniqueCount={generatedStems.length}
+        isGenerating={isGeneratingSet}
+        onClose={() => setQGenOpen(false)}
+        onGenerate={handleGenerateCustomQuestions}
+      />
     </div>
   );
 }

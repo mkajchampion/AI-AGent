@@ -5,10 +5,12 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
+  generateAccaQuestionsFromData,
   generateTutorReply,
   mapUpstreamError,
   markStudentWorking,
   streamTutorReply,
+  validateQuestionGenRequest,
   validateTutorRequest,
 } from './server/gemini.ts';
 
@@ -64,7 +66,7 @@ async function startServer() {
     next();
   });
 
-  app.use(express.json({ limit: '6mb' }));
+  app.use(express.json({ limit: '10mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -155,6 +157,25 @@ async function startServer() {
       const markResult = await markStudentWorking(payload);
       res.setHeader('Cache-Control', 'private, no-store');
       res.json(markResult);
+    } catch (err) {
+      const mapped = mapUpstreamError(err);
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  });
+
+  // Custom ACCA Examiner-Style Question Generator from student-provided notes / PDFs / screenshots
+  app.post('/api/tutor/generate-questions', async (req, res) => {
+    const clientIp = req.ip || 'local';
+    if (!checkRateLimit(clientIp)) {
+      res.status(429).json({ error: 'Too many requests. Please pause a few seconds.' });
+      return;
+    }
+
+    try {
+      const payload = validateQuestionGenRequest(req.body);
+      const generated = await generateAccaQuestionsFromData(payload);
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json(generated);
     } catch (err) {
       const mapped = mapUpstreamError(err);
       res.status(mapped.status).json({ error: mapped.message });

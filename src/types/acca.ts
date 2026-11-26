@@ -1,6 +1,6 @@
 export type SyllabusArea = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 export type SyllabusFilter = 'ALL' | SyllabusArea;
-export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark';
+export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark' | 'forge';
 export type NavTab = 'tutor' | 'dashboard' | 'revision' | 'mock' | 'sandbox' | 'formulae';
 
 export interface PlanDay {
@@ -137,6 +137,24 @@ export interface StudentSummaryRow {
   lastActiveDate: string;
 }
 
+export interface QuestionGeneratorFile {
+  mimeType: string;
+  base64Data: string;
+  fileName: string;
+  sizeBytes: number;
+}
+
+export interface QuestionGeneratorConfig {
+  sourceText: string;
+  format: 'section_a' | 'section_b_mtq';
+  questionCount: number;
+  difficulty: 'foundation' | 'exam_standard' | 'examiner_trap';
+  area: SyllabusFilter;
+  includeMulti: boolean;
+  selectedTraps: string[];
+  file: QuestionGeneratorFile | null;
+}
+
 export interface ChatImageAttachment {
   mimeType: string;
   base64Data: string;
@@ -151,6 +169,8 @@ export interface ChatMessage {
   quizSet?: QuizSet | null;
   aiMark?: AiMarkResult | null;
   scenarioCallout?: string;
+  generatedFromCustomData?: boolean;
+  trapsEmbedded?: string[];
   showCostBehaviourDiagram?: boolean;
   isStreaming?: boolean;
   isError?: boolean;
