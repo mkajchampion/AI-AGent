@@ -14,7 +14,13 @@ import {
   where,
   type Unsubscribe,
 } from 'firebase/firestore';
-import { db, handleFirestoreError, OperationType } from '../firebase';
+import {
+  auth,
+  db,
+  handleFirestoreError,
+  isFirestoreConfigured,
+  OperationType,
+} from '../firebase';
 import type {
   StudentSummaryRow,
   StudyAttemptKind,
@@ -27,6 +33,37 @@ import {
   normalizeProgress,
   SYLLABUS_AREAS,
 } from '../utils/progressMetrics';
+
+const attemptSubscribers = new Map<string, Set<(items: StudyAttemptRecord[]) => void>>();
+
+function notifyAttemptSubscribers(uid: string, items: StudyAttemptRecord[]): void {
+  const subs = attemptSubscribers.get(uid);
+  if (!subs) return;
+  for (const cb of subs) {
+    cb(items);
+  }
+}
+
+async function fetchAuthedJson<T>(
+  user: User,
+  url: string,
+  init: RequestInit = {}
+): Promise<T> {
+  const idToken = await user.getIdToken();
+  const res = await fetch(url, {
+    ...init,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${idToken}`,
+      ...(init.headers || {}),
+    },
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || `Sync request failed (${res.status})`);
+  }
+  return (await res.json()) as T;
+}
 
 function buildSanitizedProfilePayload(user: User, progress: StudyProgressState) {
   const clean = normalizeProgress(progress);
@@ -83,6 +120,28 @@ export async function ensureAndLoadUserProfile(
   user: User,
   localFallback: StudyProgressState
 ): Promise<StudyProgressState> {
+  if (!isFirestoreConfigured || !db) {
+    const data = await fetchAuthedJson<{ profile: Record<string, unknown> | null }>(
+      user,
+      '/api/progress/me'
+    );
+    if (data.profile) {
+      return normalizeProgress({
+        ...(data.profile as Partial<StudyProgressState>),
+        bestMock:
+          typeof data.profile.bestMock === 'number' && data.profile.bestMock >= 0
+            ? data.profile.bestMock
+            : null,
+      });
+    }
+    const basePayload = buildSanitizedProfilePayload(user, localFallback);
+    await fetchAuthedJson(user, '/api/progress/me', {
+      method: 'PUT',
+      body: JSON.stringify(basePayload),
+    });
+    return normalizeProgress(localFallback);
+  }
+
   const path = `users/${user.uid}`;
   const ref = doc(db, 'users', user.uid);
   try {
@@ -108,9 +167,18 @@ export async function ensureAndLoadUserProfile(
 }
 
 export async function saveUserProgress(user: User, progress: StudyProgressState): Promise<void> {
+  const payload = buildSanitizedProfilePayload(user, progress);
+
+  if (!isFirestoreConfigured || !db) {
+    await fetchAuthedJson(user, '/api/progress/me', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
   const path = `users/${user.uid}`;
   const ref = doc(db, 'users', user.uid);
-  const payload = buildSanitizedProfilePayload(user, progress);
 
   try {
     const snap = await getDoc(ref);
@@ -160,13 +228,35 @@ export async function logStudyAttempt(
     trapMissed?: string;
   }
 ): Promise<void> {
-  const attemptId = `att_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-  const path = `users/${user.uid}/attempts/${attemptId}`;
-  const ref = doc(db, 'users', user.uid, 'attempts', attemptId);
-
   const safeMax = Math.max(1, Math.min(500, Math.round(attempt.max)));
   const safeEarned = Math.max(0, Math.min(safeMax, Math.round(attempt.earned)));
   const pct = Math.min(100, Math.max(0, Math.round((safeEarned / safeMax) * 100)));
+
+  if (!isFirestoreConfigured || !db) {
+    await fetchAuthedJson(user, '/api/progress/attempts', {
+      method: 'POST',
+      body: JSON.stringify({
+        kind: attempt.kind,
+        title: (attempt.title || 'ACCA MA Practice').trim().slice(0, 140),
+        area: attempt.area,
+        earned: safeEarned,
+        max: safeMax,
+        pct,
+        readinessAfter: Math.min(100, Math.max(0, Math.round(attempt.readinessAfter))),
+        trapMissed: (attempt.trapMissed || '').trim().slice(0, 300),
+      }),
+    });
+    const listData = await fetchAuthedJson<{ attempts: StudyAttemptRecord[] }>(
+      user,
+      '/api/progress/attempts'
+    );
+    notifyAttemptSubscribers(user.uid, listData.attempts || []);
+    return;
+  }
+
+  const attemptId = `att_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const path = `users/${user.uid}/attempts/${attemptId}`;
+  const ref = doc(db, 'users', user.uid, 'attempts', attemptId);
 
   try {
     await setDoc(ref, {
@@ -190,6 +280,34 @@ export function subscribeRecentAttempts(
   userId: string,
   onData: (attempts: StudyAttemptRecord[]) => void
 ): Unsubscribe {
+  if (!isFirestoreConfigured || !db) {
+    let subs = attemptSubscribers.get(userId);
+    if (!subs) {
+      subs = new Set();
+      attemptSubscribers.set(userId, subs);
+    }
+    subs.add(onData);
+
+    const currentUser = auth.currentUser;
+    if (currentUser && currentUser.uid === userId) {
+      void fetchAuthedJson<{ attempts: StudyAttemptRecord[] }>(
+        currentUser,
+        '/api/progress/attempts'
+      )
+        .then((res) => onData(res.attempts || []))
+        .catch(() => {
+          onData([]);
+        });
+    }
+
+    return () => {
+      subs?.delete(onData);
+      if (subs && subs.size === 0) {
+        attemptSubscribers.delete(userId);
+      }
+    };
+  }
+
   const path = `users/${userId}/attempts`;
   const q = query(
     collection(db, 'users', userId, 'attempts'),
@@ -231,6 +349,37 @@ export function subscribeRecentAttempts(
 }
 
 export async function fetchAllStudentsForAdmin(): Promise<StudentSummaryRow[]> {
+  if (!isFirestoreConfigured || !db) {
+    const currentUser = auth.currentUser;
+    if (!currentUser) return [];
+    const data = await fetchAuthedJson<{ students: Array<Record<string, unknown>> }>(
+      currentUser,
+      '/api/progress/cohort'
+    );
+    return (data.students || []).map((row) => {
+      const norm = normalizeProgress({
+        ...(row as Partial<StudyProgressState>),
+        bestMock: typeof row.bestMock === 'number' && row.bestMock >= 0 ? row.bestMock : null,
+      });
+      return {
+        uid: String(row.uid || ''),
+        displayName: String(row.displayName || 'ACCA Student'),
+        email: String(row.email || ''),
+        readinessScore:
+          typeof row.readinessScore === 'number'
+            ? row.readinessScore
+            : computeReadinessScore(norm),
+        streakDays: norm.streakDays,
+        diagnosticDone: norm.diagnosticDone,
+        bestMock: norm.bestMock,
+        examDate: norm.examDate,
+        areaStats: norm.areaStats,
+        loopSteps: norm.loopSteps,
+        lastActiveDate: norm.lastActiveDate,
+      };
+    });
+  }
+
   const path = 'users';
   try {
     const q = query(collection(db, 'users'), orderBy('readinessScore', 'desc'), limit(100));

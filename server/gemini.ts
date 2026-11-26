@@ -1,9 +1,18 @@
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import type { Content, Part } from '@google/genai';
 import { LruTtlCache } from './cache.ts';
+import {
+  buildBackendKnowledgePacket,
+  getAreaGroundingBrief,
+  getBackendInstantPracticePack,
+  type CurriculumFilter,
+} from './curriculumBank.ts';
+import { getTutorRagContext, searchKnowledgeBase } from './knowledgeDb.ts';
 
-export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark' | 'forge';
-export type SyllabusArea = 'ALL' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark';
+export type SyllabusArea = CurriculumFilter;
+export type QuestionLabFormat = 'mixed' | 'mcq' | 'mtq';
+export type QuestionLabDifficulty = 'foundation' | 'exam_standard' | 'examiner_trap';
 
 export interface HistoryTurn {
   role: 'user' | 'model';
@@ -23,14 +32,72 @@ export interface TutorRequestPayload {
   image?: TutorImageInput | null;
 }
 
-const VALID_MODES = new Set<TutorMode>(['explain', 'quiz', 'solver', 'mtq', 'diagnostic', 'mark', 'forge']);
+export interface QuestionLabRequestPayload {
+  area: SyllabusArea;
+  chapterIds: number[];
+  topicIds: string[];
+  format: QuestionLabFormat;
+  mcqCount: number;
+  difficulty: QuestionLabDifficulty;
+  includeMulti: boolean;
+  selectedTraps: string[];
+  customFocus: string;
+  avoidStems: string[];
+}
+
+export interface LabQuizQuestion {
+  area: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+  ref: string;
+  marks: number;
+  type: 'single' | 'multi';
+  q: string;
+  opts: string[];
+  ans: number[];
+  exp: string;
+  trap: string;
+}
+
+export interface QuestionLabGeneratedResponse {
+  title: string;
+  format: QuestionLabFormat;
+  sourceMode: 'ai_synthesized';
+  scenario?: string;
+  examinerNote: string;
+  trapsEmbedded: string[];
+  groundedSources: string[];
+  questions: LabQuizQuestion[];
+  mtqTitle?: string;
+  mtqScenario?: string;
+  mtqQuestions?: LabQuizQuestion[];
+}
+
+const VALID_MODES = new Set<TutorMode>(['explain', 'quiz', 'solver', 'mtq', 'diagnostic', 'mark']);
 const VALID_AREAS = new Set<SyllabusArea>(['ALL', 'A', 'B', 'C', 'D', 'E', 'F']);
 const ALLOWED_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_MESSAGE_CHARS = 4000;
 const MAX_HISTORY_TURNS = 6;
 const MAX_IMAGE_BASE64_BYTES = 5 * 1024 * 1024; // ~3.7MB raw image
 
-const MODEL_NAME = 'gemini-4-hydrogen';
+const FREE_TIER_MODELS = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'] as const;
+const MODEL_NAME = FREE_TIER_MODELS[0];
+const modelCooldownUntil = new Map<string, number>();
+
+export function isQuotaExhaustedError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  return /429|RESOURCE_EXHAUSTED|quota|rate[- ]?limit/i.test(msg);
+}
+
+function getCandidateModels(): string[] {
+  const now = Date.now();
+  const available = FREE_TIER_MODELS.filter((m) => (modelCooldownUntil.get(m) ?? 0) <= now);
+  return available.length > 0 ? [...available] : [...FREE_TIER_MODELS];
+}
+
+function markModelQuotaCooldown(model: string, errMessage: string): void {
+  const isDaily = /PerDay|daily|free_tier_requests/i.test(errMessage);
+  const cooldownMs = isDaily ? 15 * 60 * 1000 : 60 * 1000;
+  modelCooldownUntil.set(model, Date.now() + cooldownMs);
+}
 
 // Shared singleton client + LRU cache for instant drill responses
 let cachedClient: GoogleGenAI | null = null;
@@ -113,10 +180,34 @@ export function validateTutorRequest(body: unknown): TutorRequestPayload {
   };
 }
 
-function buildSystemInstruction(mode: TutorMode, area: SyllabusArea): string {
+const MODE_DIRECTIVES: Record<TutorMode, string> = {
+  explain:
+    'Explain clearly from first principles using the Beginner Formula Rule, highlight the #1 ACCA Examiner Trap, and end with 2 clickable CBE MCQs in the fenced JSON block.',
+  quiz:
+    'Act as an ACCA CBE Examiner: provide a crisp 2-line setup and immediately append 3 to 5 high-yield clickable CBE questions (mix of calculation and Select-TWO) inside the fenced JSON block.',
+  solver:
+    'Solve the numerical problem using the 4-Step Structured Calculation Pipeline, verify intermediate figures (OAR, Equivalent Units, Flexed Hours, Discount Factors), and call out rounding/sign traps.',
+  mtq:
+    'Coach Section B 10-mark Multi-Task Questions (MTQs): present a realistic mini-scenario with clean data table and 5 linked 2-mark tasks in the fenced JSON block.',
+  diagnostic:
+    'Diagnose root conceptual gaps across Areas A–F, link Area E/F errors back to Area A/C fundamentals, and provide 2 targeted diagnostic MCQs.',
+  mark:
+    'Award realistic ACCA CBE marks, identify exact steps earned vs dropped, flag the examiner trap missed, and provide a clean model solution.',
+};
+
+function buildSystemInstruction(
+  mode: TutorMode,
+  area: SyllabusArea,
+  userMessage = ''
+): string {
+  const areaGrounding = getAreaGroundingBrief(area);
+  const sqliteRag = userMessage ? getTutorRagContext(userMessage, area) : '';
   return `You are a Senior ACCA MA (F2) Examiner & Diagnostic Tutor.
-Active Coaching Mode: ${mode.toUpperCase()}
+Active Coaching Mode: ${mode.toUpperCase()} — ${MODE_DIRECTIVES[mode]}
 Syllabus Focus: ${area === 'ALL' ? 'All Areas (A to F)' : `Area ${area}`}
+
+${areaGrounding}
+${sqliteRag ? `\n${sqliteRag}\n` : ''}
 
 STRICT ACCA MA PEDAGOGICAL & DIAGNOSTIC RULES:
 1. CLEAN FORMATTING: NEVER output raw LaTeX (no \\frac, no $...$). Use clean math symbols (×, ÷, √, ², −) and clear headings (### Heading), bullet points, and bold highlights (**text**).
@@ -168,9 +259,9 @@ function pickThinkingLevel(mode: TutorMode): ThinkingLevel {
 }
 
 function getCacheKey(payload: TutorRequestPayload): string | null {
-  // Only cache clean single-turn text prompts (like 29 Topic Drills & formula decoders)
   if (payload.image || payload.history.length > 0) return null;
   return LruTtlCache.makeKey({
+    kbVersion: 'acca-master-sqlite-v2',
     model: MODEL_NAME,
     mode: payload.mode,
     area: payload.area,
@@ -178,40 +269,92 @@ function getCacheKey(payload: TutorRequestPayload): string | null {
   });
 }
 
-async function withBackoffRetry<T>(fn: () => Promise<T>, maxAttempts = 2): Promise<T> {
+async function runWithModelFallback<T>(
+  fn: (model: string) => Promise<T>
+): Promise<{ result: T; modelUsed: string }> {
+  const candidates = getCandidateModels();
   let lastError: unknown;
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    try {
-      return await fn();
-    } catch (err) {
-      lastError = err;
-      const msg = err instanceof Error ? err.message : String(err);
-      const isTransient = /429|503|500|UNAVAILABLE|RESOURCE_EXHAUSTED|ECONNRESET|ETIMEDOUT/i.test(msg);
-      if (!isTransient || attempt === maxAttempts - 1) {
-        throw err;
+
+  for (const model of candidates) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const result = await fn(model);
+        return { result, modelUsed: model };
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        if (isQuotaExhaustedError(err)) {
+          markModelQuotaCooldown(model, msg);
+          break; // Immediately fall back to next free-tier model
+        }
+        const isTransient = /503|500|UNAVAILABLE|ECONNRESET|ETIMEDOUT/i.test(msg);
+        if (!isTransient || attempt === 1) {
+          break;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 400));
       }
-      await new Promise((resolve) => setTimeout(resolve, 450 * Math.pow(2, attempt)));
     }
   }
+
   throw lastError;
+}
+
+function buildOfflineKnowledgeBaseReply(payload: TutorRequestPayload): string {
+  const hits = searchKnowledgeBase(payload.message, {
+    limit: 4,
+    entityTypes: ['concept', 'formula', 'trap', 'question'],
+  });
+
+  const sections: string[] = [
+    `### ACCA MA Knowledge Base Answer (SQLite FTS5 Offline Mode)`,
+    `> Live AI free-tier daily quota is temporarily resting — answering directly from your verified backend SQLite + ACCA MA Knowledge Base.`,
+  ];
+
+  if (hits.length > 0) {
+    sections.push(`### Top Matching Kaplan/BPP & Syllabus Records`);
+    for (const h of hits) {
+      sections.push(`- **${h.title}** *(${h.tags})*: ${h.body}`);
+    }
+  } else {
+    sections.push(`### Active Syllabus Reference\n${getAreaGroundingBrief(payload.area)}`);
+  }
+
+  const instantPack = getBackendInstantPracticePack({
+    area: payload.area,
+    format: 'mcq',
+    mcqCount: 2,
+  });
+
+  if (instantPack.questions.length > 0) {
+    const quizPayload = {
+      title: `Practice Drill · ${payload.area === 'ALL' ? 'Areas A–F' : `Area ${payload.area}`}`,
+      questions: instantPack.questions,
+    };
+    sections.push(`\n\`\`\`json\n${JSON.stringify(quizPayload)}\n\`\`\``);
+  }
+
+  return sections.join('\n\n');
 }
 
 export async function generateTutorReply(
   payload: TutorRequestPayload
 ): Promise<{ text: string; cached: boolean; model: string }> {
   const cacheKey = getCacheKey(payload);
+  let activeModel: string = MODEL_NAME;
+
   const execute = async (): Promise<string> => {
     const ai = getAiClient();
-    const response = await withBackoffRetry(() =>
+    const { result: response, modelUsed } = await runWithModelFallback((model) =>
       ai.models.generateContent({
-        model: MODEL_NAME,
+        model,
         contents: buildContents(payload),
         config: {
-          systemInstruction: buildSystemInstruction(payload.mode, payload.area),
+          systemInstruction: buildSystemInstruction(payload.mode, payload.area, payload.message),
           thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode) },
         },
       })
     );
+    activeModel = modelUsed;
     const text = response.text?.trim();
     if (!text) {
       throw new Error('EMPTY_MODEL_RESPONSE');
@@ -219,13 +362,23 @@ export async function generateTutorReply(
     return text;
   };
 
-  if (cacheKey) {
-    const { value, hit } = await tutorCache.getOrCompute(cacheKey, execute);
-    return { text: value, cached: hit, model: MODEL_NAME };
+  try {
+    if (cacheKey) {
+      const { value, hit } = await tutorCache.getOrCompute(cacheKey, execute);
+      return { text: value, cached: hit, model: activeModel };
+    }
+    const text = await execute();
+    return { text, cached: false, model: activeModel };
+  } catch (err) {
+    if (isQuotaExhaustedError(err)) {
+      return {
+        text: buildOfflineKnowledgeBaseReply(payload),
+        cached: false,
+        model: 'sqlite-fts5-kb',
+      };
+    }
+    throw err;
   }
-
-  const text = await execute();
-  return { text, cached: false, model: MODEL_NAME };
 }
 
 export async function streamTutorReply(
@@ -242,35 +395,44 @@ export async function streamTutorReply(
   }
 
   const ai = getAiClient();
-  const stream = await withBackoffRetry(() =>
-    ai.models.generateContentStream({
-      model: MODEL_NAME,
-      contents: buildContents(payload),
-      config: {
-        systemInstruction: buildSystemInstruction(payload.mode, payload.area),
-        thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode) },
-      },
-    })
-  );
+  try {
+    const { result: stream, modelUsed } = await runWithModelFallback((model) =>
+      ai.models.generateContentStream({
+        model,
+        contents: buildContents(payload),
+        config: {
+          systemInstruction: buildSystemInstruction(payload.mode, payload.area, payload.message),
+          thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode) },
+        },
+      })
+    );
 
-  let fullText = '';
-  for await (const chunk of stream) {
-    const piece = chunk.text ?? '';
-    if (piece) {
-      fullText += piece;
-      onChunk(piece);
+    let fullText = '';
+    for await (const chunk of stream) {
+      const piece = chunk.text ?? '';
+      if (piece) {
+        fullText += piece;
+        onChunk(piece);
+      }
     }
-  }
 
-  if (!fullText.trim()) {
-    throw new Error('EMPTY_MODEL_RESPONSE');
-  }
+    if (!fullText.trim()) {
+      throw new Error('EMPTY_MODEL_RESPONSE');
+    }
 
-  if (cacheKey) {
-    tutorCache.set(cacheKey, fullText);
-  }
+    if (cacheKey) {
+      tutorCache.set(cacheKey, fullText);
+    }
 
-  return { fullText, cached: false, model: MODEL_NAME };
+    return { fullText, cached: false, model: modelUsed };
+  } catch (err) {
+    if (isQuotaExhaustedError(err)) {
+      const offlineReply = buildOfflineKnowledgeBaseReply(payload);
+      onChunk(offlineReply);
+      return { fullText: offlineReply, cached: false, model: 'sqlite-fts5-kb' };
+    }
+    throw err;
+  }
 }
 
 export interface MarkedWorkingResponse {
@@ -293,15 +455,17 @@ export async function markStudentWorking(
       ? 'Infer the single best ACCA MA syllabus area (A, B, C, D, E, or F) from the student submission.'
       : `The student selected Syllabus Area ${payload.area}; use Area ${payload.area} unless the question clearly belongs to another Area A-F.`;
 
+  const sqliteRag = getTutorRagContext(payload.message, payload.area);
   const systemInstruction = `You are a Senior ACCA MA (F2) Examiner marking a student's calculation, written answer, or uploaded working screenshot.
 ${areaHint}
+${sqliteRag}
 Award realistic ACCA marks (typically out of 2 for an OT item, 4 for a calculation, or up to 10 for a multi-part MTQ working).
 NEVER use raw LaTeX. Use clean math symbols (×, ÷, √, ², −).
 Be encouraging, precise, and highlight the exact ACCA examiner trap if marks were dropped.`;
 
-  const response = await withBackoffRetry(() =>
+  const { result: response } = await runWithModelFallback((model) =>
     ai.models.generateContent({
-      model: MODEL_NAME,
+      model,
       contents: buildContents(payload),
       config: {
         systemInstruction,
@@ -385,248 +549,258 @@ Be encouraging, precise, and highlight the exact ACCA examiner trap if marks wer
   };
 }
 
-export type QuestionGenFormat = 'section_a' | 'section_b_mtq';
-export type QuestionGenDifficulty = 'foundation' | 'exam_standard' | 'examiner_trap';
+// ============================================================================
+// QUESTION LAB: BACKEND SYLLABUS KNOWLEDGE + GEMINI AI SYNTHESIS (MCQs & MTQs)
+// ============================================================================
 
-export interface QuestionGenAttachment {
-  mimeType: string;
-  base64Data: string;
-  fileName?: string;
-}
-
-export interface QuestionGenRequestPayload {
-  sourceText: string;
-  format: QuestionGenFormat;
-  questionCount: number;
-  difficulty: QuestionGenDifficulty;
-  area: SyllabusArea;
-  includeMulti: boolean;
-  selectedTraps: string[];
-  avoidQuestions: string[];
-  file?: QuestionGenAttachment | null;
-}
-
-export interface GeneratedQuestionItem {
-  area: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
-  ref: string;
-  marks: number;
-  type: 'single' | 'multi';
-  q: string;
-  opts: string[];
-  ans: number[];
-  exp: string;
-  trap: string;
-}
-
-export interface GeneratedQuestionSetResponse {
-  title: string;
-  format: QuestionGenFormat;
-  scenario?: string;
-  examinerNote: string;
-  trapsEmbedded: string[];
-  questions: GeneratedQuestionItem[];
-}
-
-const ALLOWED_SOURCE_MIMES = new Set([
-  'application/pdf',
-  'image/png',
-  'image/jpeg',
-  'image/webp',
-]);
-const MAX_SOURCE_TEXT_CHARS = 20_000;
-const MAX_SOURCE_FILE_BASE64_BYTES = 8_500_000; // ~6MB raw PDF or image
-
-export function validateQuestionGenRequest(body: unknown): QuestionGenRequestPayload {
+export function validateQuestionLabRequest(body: unknown): QuestionLabRequestPayload {
   if (!body || typeof body !== 'object') {
     throw new Error('INVALID_PAYLOAD: Request body must be a JSON object.');
   }
-
   const raw = body as Record<string, unknown>;
-  const sourceText = typeof raw.sourceText === 'string' ? raw.sourceText.trim() : '';
-  const format: QuestionGenFormat =
-    raw.format === 'section_b_mtq' ? 'section_b_mtq' : 'section_a';
-  const difficulty: QuestionGenDifficulty =
-    raw.difficulty === 'foundation' || raw.difficulty === 'examiner_trap'
-      ? raw.difficulty
-      : 'exam_standard';
   const area: SyllabusArea = VALID_AREAS.has(raw.area as SyllabusArea)
     ? (raw.area as SyllabusArea)
     : 'ALL';
+  const format: QuestionLabFormat =
+    raw.format === 'mcq' || raw.format === 'mtq' || raw.format === 'mixed'
+      ? raw.format
+      : 'mixed';
+  const difficulty: QuestionLabDifficulty =
+    raw.difficulty === 'foundation' ||
+    raw.difficulty === 'exam_standard' ||
+    raw.difficulty === 'examiner_trap'
+      ? raw.difficulty
+      : 'examiner_trap';
+  const rawCount = Number(raw.mcqCount);
+  const mcqCount = Number.isFinite(rawCount) ? Math.max(2, Math.min(8, Math.round(rawCount))) : 4;
   const includeMulti = raw.includeMulti !== false;
-
-  const rawCount = Math.round(Number(raw.questionCount) || 5);
-  const questionCount =
-    format === 'section_b_mtq' ? 5 : Math.max(2, Math.min(8, rawCount));
-
-  let file: QuestionGenAttachment | null = null;
-  if (raw.file && typeof raw.file === 'object') {
-    const f = raw.file as Record<string, unknown>;
-    const mimeType = typeof f.mimeType === 'string' ? f.mimeType.trim().toLowerCase() : '';
-    const base64Data = typeof f.base64Data === 'string' ? f.base64Data.trim() : '';
-    const fileName = typeof f.fileName === 'string' ? f.fileName.trim().slice(0, 120) : undefined;
-
-    if (!ALLOWED_SOURCE_MIMES.has(mimeType)) {
-      throw new Error(
-        'INVALID_PAYLOAD: Unsupported file type. Upload PDF, PNG, JPEG, WebP, or paste text/TXT/MD/CSV notes.'
-      );
-    }
-    if (!base64Data || base64Data.length > MAX_SOURCE_FILE_BASE64_BYTES) {
-      throw new Error('INVALID_PAYLOAD: Uploaded file exceeds the 6 MB limit.');
-    }
-    if (!/^[A-Za-z0-9+/=]+$/.test(base64Data)) {
-      throw new Error('INVALID_PAYLOAD: Malformed file attachment.');
-    }
-    file = { mimeType, base64Data, fileName };
-  }
-
-  if (!sourceText && !file) {
-    throw new Error(
-      'INVALID_PAYLOAD: Paste study notes/data or upload a PDF/image before generating questions.'
-    );
-  }
-  if (sourceText.length > MAX_SOURCE_TEXT_CHARS) {
-    throw new Error(
-      `INVALID_PAYLOAD: Source notes exceed ${MAX_SOURCE_TEXT_CHARS.toLocaleString()} characters.`
-    );
-  }
-
+  const chapterIds = Array.isArray(raw.chapterIds)
+    ? [
+        ...new Set(
+          raw.chapterIds
+            .map((x) => Math.round(Number(x)))
+            .filter((n) => Number.isInteger(n) && n >= 1 && n <= 100)
+        ),
+      ].slice(0, 8)
+    : [];
+  const topicIds = Array.isArray(raw.topicIds)
+    ? raw.topicIds
+        .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+        .map((x) => x.trim().slice(0, 12))
+        .slice(0, 12)
+    : [];
   const selectedTraps = Array.isArray(raw.selectedTraps)
     ? raw.selectedTraps
-        .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
-        .map((s) => s.trim().slice(0, 120))
+        .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+        .map((x) => x.trim().slice(0, 120))
         .slice(0, 6)
     : [];
-
-  const avoidQuestions = Array.isArray(raw.avoidQuestions)
-    ? raw.avoidQuestions
-        .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
-        .map((s) => s.trim().slice(0, 220))
+  const customFocus =
+    typeof raw.customFocus === 'string' ? raw.customFocus.trim().slice(0, 500) : '';
+  const avoidStems = Array.isArray(raw.avoidStems)
+    ? raw.avoidStems
+        .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+        .map((x) => x.trim().slice(0, 180))
         .slice(-24)
     : [];
 
   return {
-    sourceText,
-    format,
-    questionCount,
-    difficulty,
     area,
+    chapterIds,
+    topicIds,
+    format,
+    mcqCount,
+    difficulty,
     includeMulti,
     selectedTraps,
-    avoidQuestions,
-    file,
+    customFocus,
+    avoidStems,
   };
 }
 
-export async function generateAccaQuestionsFromData(
-  payload: QuestionGenRequestPayload
-): Promise<GeneratedQuestionSetResponse> {
-  const ai = getAiClient();
-  const uniqueSeed = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+const QUESTION_ITEM_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    area: { type: Type.STRING, enum: ['A', 'B', 'C', 'D', 'E', 'F'] },
+    ref: { type: Type.STRING },
+    marks: { type: Type.INTEGER },
+    type: { type: Type.STRING, enum: ['single', 'multi'] },
+    q: { type: Type.STRING },
+    opts: { type: Type.ARRAY, items: { type: Type.STRING } },
+    ans: { type: Type.ARRAY, items: { type: Type.INTEGER } },
+    exp: { type: Type.STRING },
+    trap: { type: Type.STRING },
+  },
+  required: ['area', 'ref', 'marks', 'type', 'q', 'opts', 'ans', 'exp', 'trap'],
+};
+
+function sanitizeLabQuestions(
+  items: unknown,
+  fallbackArea: 'A' | 'B' | 'C' | 'D' | 'E' | 'F',
+  prefix: string
+): LabQuizQuestion[] {
+  if (!Array.isArray(items)) return [];
+  const validAreas = new Set(['A', 'B', 'C', 'D', 'E', 'F']);
+  const out: LabQuizQuestion[] = [];
+
+  for (let i = 0; i < items.length; i++) {
+    const raw = items[i] as Record<string, unknown>;
+    if (!raw || typeof raw !== 'object') continue;
+
+    const q = typeof raw.q === 'string' ? raw.q.trim() : '';
+    const opts = Array.isArray(raw.opts)
+      ? raw.opts
+          .filter((o): o is string => typeof o === 'string' && o.trim().length > 0)
+          .map((o) => o.trim().slice(0, 260))
+          .slice(0, 4)
+      : [];
+    if (!q || opts.length < 4) continue;
+
+    const rawType = raw.type === 'multi' ? 'multi' : 'single';
+    let ans = Array.isArray(raw.ans)
+      ? [
+          ...new Set(
+            raw.ans
+              .map((n) => Math.round(Number(n)))
+              .filter((n) => Number.isInteger(n) && n >= 0 && n < opts.length)
+          ),
+        ].sort((a, b) => a - b)
+      : [];
+
+    if (rawType === 'multi') {
+      if (ans.length < 2) ans = [0, 1];
+      if (ans.length > 2) ans = ans.slice(0, 2);
+    } else {
+      ans = ans.length > 0 ? [ans[0]] : [0];
+    }
+
+    const areaVal =
+      typeof raw.area === 'string' && validAreas.has(raw.area)
+        ? (raw.area as LabQuizQuestion['area'])
+        : fallbackArea;
+
+    out.push({
+      area: areaVal,
+      ref:
+        typeof raw.ref === 'string' && raw.ref.trim()
+          ? raw.ref.trim().slice(0, 40)
+          : `${prefix} ${i + 1}`,
+      marks: 2,
+      type: rawType,
+      q: q.slice(0, 750),
+      opts,
+      ans,
+      exp:
+        typeof raw.exp === 'string' && raw.exp.trim()
+          ? raw.exp.trim().slice(0, 1400)
+          : 'Verify each intermediate step using official ACCA MA principles.',
+      trap:
+        typeof raw.trap === 'string' && raw.trap.trim()
+          ? raw.trap.trim().slice(0, 320)
+          : 'Check sign conventions, units, and exact ACCA wording.',
+    });
+  }
+
+  return out;
+}
+
+async function generateSingleLabSegment(
+  ai: GoogleGenAI,
+  packet: ReturnType<typeof buildBackendKnowledgePacket>,
+  payload: QuestionLabRequestPayload,
+  segment: 'mcq' | 'mtq'
+): Promise<{
+  title: string;
+  examinerNote: string;
+  trapsEmbedded: string[];
+  scenario?: string;
+  questions: LabQuizQuestion[];
+}> {
+  const rigourDirective =
+    payload.difficulty === 'examiner_trap'
+      ? 'RIGOUR: EXAMINER TRAP HEAVY — engineer EVERY wrong distractor from a realistic ACCA student blunder (e.g. Variance vs SD, Hours Paid vs Hours Worked, failing to strip stepped fixed costs or depreciation, ignoring double-negative in IRR, flexing fixed overheads, or mixing ROI vs RI controllability).'
+      : payload.difficulty === 'exam_standard'
+        ? 'RIGOUR: REAL ACCA CBE EXAM STANDARD — balanced mix of numerical calculations and conceptual decision-making with subtle distractors.'
+        : 'RIGOUR: FOUNDATION BUILDER — clean round numbers, clear core definitions, and one highlighted beginner pitfall per question.';
 
   const formatDirective =
-    payload.format === 'section_b_mtq'
-      ? `Generate an ORIGINAL ACCA MA Section B 10-Mark Multi-Task Question (MTQ):
-- Write a crisp, realistic business mini-case "scenario" (120–220 words) with fresh company name, realistic numbers, and operational context derived from the student's provided data/concepts.
-- Create EXACTLY 5 linked 2-mark tasks (10 marks total) that test calculation, interpretation, working backwards, and conceptual judgement from that scenario.
-- Include ${payload.includeMulti ? 'at least 1 "Select TWO" (type: "multi", 2 correct indices, Zero Partial Marking) task and 4 single-choice tasks' : '5 single-choice tasks'}.`
-      : `Generate EXACTLY ${payload.questionCount} ORIGINAL ACCA MA Section A Objective Test (OT) questions (2 marks each):
-- Leave "scenario" as an empty string "".
-- Mix computational scenarios, conceptual/statement evaluation, and working-backwards questions where appropriate to the provided data.
-- ${payload.includeMulti && payload.questionCount >= 3 ? 'Include 1–2 "Select TWO" questions ("type":"multi" with exactly 2 indices in "ans" and 4–5 options) enforcing ACCA Zero Partial Marking; make the remaining questions "type":"single" with 4 options and 1 index in "ans".' : 'Make all questions "type":"single" with 4 options and 1 index in "ans".'}`;
+    segment === 'mtq'
+      ? `FORMAT: 10-MARK SECTION B MTQ CASE STUDY:
+- In "scenario": write ONE rich ACCA MA Section B company case scenario with clean financial figures/tables (around 120–180 words).
+- In "questions": author EXACTLY 5 linked 2-mark tasks (10 marks total) tied strictly to the scenario (3–4 calculations + 1–2 conceptual/decision tasks).`
+      : `FORMAT: SECTION A OBJECTIVE TESTS (MCQs):
+- In "questions": author EXACTLY ${payload.mcqCount} standalone 2-mark Section A Objective Test questions, each with a fresh realistic company name and distinct numbers.`;
 
-  const difficultyDirective =
-    payload.difficulty === 'foundation'
-      ? 'Difficulty: FOUNDATION — clear, accessible ACCA CBE items testing core definitions, direct formula application, and fundamental logic.'
-      : payload.difficulty === 'examiner_trap'
-        ? 'Difficulty: EXAMINER TRAP HEAVY — engineer every wrong distractor from a realistic ACCA student blunder (e.g., forgetting to square-root variance, using hours paid instead of hours worked for efficiency, flexing fixed overheads, failing to remove depreciation/sunk costs from cash flows, mixing up ROI vs RI controllability, or truncating instead of rounding).'
-        : 'Difficulty: EXAM STANDARD — authentic BPP/Kaplan & real ACCA MA CBE level balancing direct testing with subtle examiner traps.';
-
-  const trapSelectionBlock =
-    payload.selectedTraps.length > 0
-      ? `\nMANDATORY SPECIFIC ACCA EXAMINER TRAPS TO ENGINEER INTO THIS SET (embed these explicitly into scenarios and distractor options wherever compatible with the provided data):\n${payload.selectedTraps
-          .map((t, i) => `${i + 1}. ${t}`)
-          .join('\n')}\n`
-      : '\nSelect the most relevant official ACCA MA Examiner Traps for the provided study data and embed them into distractor options.\n';
+  const multiRule =
+    payload.includeMulti && segment === 'mcq'
+      ? 'Include at least ONE "Select TWO" question (type: "multi", ans: [idx1, idx2], explicitly instructing "(Select TWO)" in the stem and mentioning Zero Partial Marking in exp).'
+      : payload.includeMulti && segment === 'mtq'
+        ? 'Make 4 tasks single-best-answer ("single") and 1 conceptual task "Select TWO" ("multi", ans: [idx1, idx2], noting Zero Partial Marking in exp).'
+        : 'Use strictly single-best-answer questions (type: "single", ans: [idx]).';
 
   const avoidBlock =
-    payload.avoidQuestions.length > 0
-      ? `\nPREVIOUSLY GENERATED QUESTION STEMS (STRICTLY DO NOT REPEAT, REUSE NUMBERS FROM, OR PARAPHRASE THESE):\n${payload.avoidQuestions
-          .map((q, i) => `${i + 1}. ${q}`)
-          .join('\n')}\n`
+    payload.avoidStems.length > 0
+      ? `\nANTI-REPETITION MANDATE (NEVER reuse or closely paraphrase these prior stems or company names):\n${payload.avoidStems
+          .map((s, idx) => `${idx + 1}. ${s}`)
+          .join('\n')}`
       : '';
 
-  const systemInstruction = `You are a Chief ACCA MA (F2 — Management Accounting) Examiner authoring brand-new, unique CBE exam questions strictly from a candidate's provided study material.
+  const chapterCheckBlock =
+    payload.chapterIds.length > 0 && packet.selectedChapterTitles.length > 0
+      ? `\nCHAPTER LEARNED MASTERY CHECK MANDATE:\nThe student explicitly finished studying these chapters and wants to test mastery:\n${packet.selectedChapterTitles.map((c) => `- ${c}`).join('\n')}\nEnsure EVERY generated question directly probes the examinable rules, formulas, and trap codes from these chapters!`
+      : '';
 
-NON-NEGOTIABLE ACCA EXAMINER STANDARDS:
-1. STRICTLY GROUNDED YET 100% ORIGINAL & UNIQUE (Variation Seed: ${uniqueSeed}):
-   - Base EVERY question strictly on the topics, rules, formulas, tables, or concepts present in the student's provided notes/document.
-   - NEVER copy or lightly reword an existing example or question from the provided material. Always invent fresh company names, new clean numbers, different numerical angles (e.g., working backwards, sensitivity twist, statement pair check), and fresh framing.
-2. ${formatDirective}
-3. ${difficultyDirective}
-4. SYLLABUS AREA TAGGING: ${payload.area === 'ALL' ? 'Assign the most accurate ACCA MA Syllabus Area (A, B, C, D, E, or F) to each question.' : `Tag questions primarily under Area ${payload.area} (unless a sub-concept clearly belongs to another Area A–F).`}
-5. MATHEMATICAL ACCURACY & CLEAN FORMATTING:
-   - Double-check EVERY arithmetic calculation step-by-step before choosing the correct option index in "ans". Ensure the exact numerical answer appears in "opts" at the 0-based index listed in "ans".
-   - NEVER output raw LaTeX (no \\frac, no $...$). Use clean math symbols (×, ÷, √, ², −).
-   - For every question, populate "exp" with a clear step-by-step worked solution and "trap" with the specific ACCA Examiner Trap engineered into the distractors.
-   - Populate "trapsEmbedded" with 2–5 short labels naming the exact ACCA Examiner Traps woven into this set.
-   - Set "ref" to a crisp tag like "Custom OT 1" or "Custom MTQ Task 1".${trapSelectionBlock}${avoidBlock}`;
+  const customFocusBlock = payload.customFocus
+    ? `\nEXTRA EXAMINER FOCUS REQUESTED BY STUDENT:\n${payload.customFocus}`
+    : '';
 
-  const userParts: Part[] = [];
-  if (payload.sourceText) {
-    userParts.push({
-      text: `STUDENT PROVIDED STUDY DATA / NOTES:\n"""\n${payload.sourceText}\n"""\n\nGenerate the unique ACCA MA Examiner-style question set now.`,
-    });
-  } else {
-    userParts.push({
-      text: 'Analyze the attached study material/document and generate the unique ACCA MA Examiner-style question set grounded in its content.',
-    });
+  const systemInstruction = `You are the Chief ACCA MA (Management Accounting F2) CBE Exam Author.
+Synthesize BRAND-NEW, 100% ORIGINAL exam questions grounded strictly in the official Master SQLite syllabus knowledge base provided by the user.
+
+${formatDirective}
+${rigourDirective}
+${multiRule}
+
+MATHEMATICAL & ACCA INTEGRITY RULES:
+1. NEVER copy any example or calibration question from the backend data — ALWAYS invent brand-new company names (e.g. Kestrel Components, Veridian Foods, Solis Logistics), fresh realistic numbers, and original contexts.
+2. DOUBLE-CHECK EVERY SINGLE ARITHMETIC CALCULATION step-by-step before committing "opts" and "ans". Whenever PV factors, Annuity factors, or Normal Z-table probabilities are provided in the SQLite Official ACCA Math Tables block, USE THOSE EXACT OFFICIAL TABLE VALUES so answers match official ACCA CBE rounding.
+3. NEVER use raw LaTeX (no \\frac, no $...$). Use clean math symbols (×, ÷, √, ², −).
+4. Every question must have EXACTLY 4 distinct options ("opts"), a concise worked solution ("exp", 2–4 lines citing the exact rule/formula), and a specific ACCA Examiner Trap ("trap", citing the error_code like ERR_MC_LUMP_SUM where applicable).
+5. Keep "trapsEmbedded" as 3–5 concise trap titles actually tested in this generated set.${chapterCheckBlock}${avoidBlock}${customFocusBlock}`;
+
+  const schemaProperties: Record<string, unknown> = {
+    title: { type: Type.STRING },
+    examinerNote: { type: Type.STRING },
+    trapsEmbedded: { type: Type.ARRAY, items: { type: Type.STRING } },
+    questions: { type: Type.ARRAY, items: QUESTION_ITEM_SCHEMA },
+  };
+  const requiredFields = ['title', 'examinerNote', 'trapsEmbedded', 'questions'];
+  if (segment === 'mtq') {
+    schemaProperties.scenario = { type: Type.STRING };
+    requiredFields.push('scenario');
   }
 
-  if (payload.file) {
-    userParts.push({
-      inlineData: {
-        mimeType: payload.file.mimeType,
-        data: payload.file.base64Data,
-      },
-    });
-  }
-
-  const response = await withBackoffRetry(() =>
+  const { result: response } = await runWithModelFallback((model) =>
     ai.models.generateContent({
-      model: MODEL_NAME,
-      contents: [{ role: 'user', parts: userParts }],
+      model,
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `Use the following Backend ACCA MA Syllabus Knowledge Bank to author a brand-new, mathematically verified ${segment === 'mtq' ? 'Section B 10-mark MTQ case' : 'Section A Objective Test MCQ set'}.\n\n${packet.groundingText}`,
+            },
+          ],
+        },
+      ],
       config: {
         systemInstruction,
-        temperature: 0.75,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
-          properties: {
-            title: { type: Type.STRING },
-            scenario: { type: Type.STRING },
-            examinerNote: { type: Type.STRING },
-            trapsEmbedded: { type: Type.ARRAY, items: { type: Type.STRING } },
-            questions: {
-              type: Type.ARRAY,
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  area: { type: Type.STRING, enum: ['A', 'B', 'C', 'D', 'E', 'F'] },
-                  ref: { type: Type.STRING },
-                  marks: { type: Type.INTEGER },
-                  type: { type: Type.STRING, enum: ['single', 'multi'] },
-                  q: { type: Type.STRING },
-                  opts: { type: Type.ARRAY, items: { type: Type.STRING } },
-                  ans: { type: Type.ARRAY, items: { type: Type.INTEGER } },
-                  exp: { type: Type.STRING },
-                  trap: { type: Type.STRING },
-                },
-                required: ['area', 'ref', 'marks', 'type', 'q', 'opts', 'ans', 'exp', 'trap'],
-              },
-            },
-          },
-          required: ['title', 'scenario', 'examinerNote', 'trapsEmbedded', 'questions'],
+          properties: schemaProperties,
+          required: requiredFields,
         },
       },
     })
@@ -637,86 +811,99 @@ NON-NEGOTIABLE ACCA EXAMINER STANDARDS:
     throw new Error('EMPTY_MODEL_RESPONSE');
   }
 
-  const parsed = JSON.parse(rawText) as {
-    title?: string;
-    scenario?: string;
-    examinerNote?: string;
-    trapsEmbedded?: string[];
-    questions?: Array<Partial<GeneratedQuestionItem>>;
-  };
-
-  const validAreas = new Set(['A', 'B', 'C', 'D', 'E', 'F']);
-  const fallbackArea = (payload.area !== 'ALL' ? payload.area : 'C') as GeneratedQuestionItem['area'];
-
-  const sanitizedQuestions: GeneratedQuestionItem[] = (parsed.questions || [])
-    .slice(0, payload.format === 'section_b_mtq' ? 5 : payload.questionCount)
-    .map((item, idx) => {
-      const opts = Array.isArray(item.opts)
-        ? item.opts.filter((o): o is string => typeof o === 'string' && o.trim().length > 0).slice(0, 5)
-        : [];
-      const validAns = Array.isArray(item.ans)
-        ? Array.from(
-            new Set(
-              item.ans
-                .map((n) => Math.round(Number(n)))
-                .filter((n) => Number.isInteger(n) && n >= 0 && n < opts.length)
-            )
-          ).sort((a, b) => a - b)
-        : [];
-      const ans = validAns.length > 0 ? validAns : [0];
-      const qType: 'single' | 'multi' =
-        item.type === 'multi' && ans.length > 1 ? 'multi' : 'single';
-      const normalizedAns = qType === 'single' ? [ans[0]] : ans;
-      const qArea = (
-        item.area && validAreas.has(item.area) ? item.area : fallbackArea
-      ) as GeneratedQuestionItem['area'];
-
-      return {
-        area: qArea,
-        ref:
-          typeof item.ref === 'string' && item.ref.trim()
-            ? item.ref.trim().slice(0, 32)
-            : payload.format === 'section_b_mtq'
-              ? `MTQ Task ${idx + 1}`
-              : `Custom OT ${idx + 1}`,
-        marks: 2,
-        type: qType,
-        q: typeof item.q === 'string' ? item.q.trim() : '',
-        opts,
-        ans: normalizedAns,
-        exp: typeof item.exp === 'string' ? item.exp.trim() : '',
-        trap: typeof item.trap === 'string' ? item.trap.trim() : '',
-      };
-    })
-    .filter((q) => q.q.length > 0 && q.opts.length >= 2);
-
-  if (sanitizedQuestions.length === 0) {
+  let cleanedJson = rawText
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  const firstBrace = cleanedJson.indexOf('{');
+  const lastBrace = cleanedJson.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    cleanedJson = cleanedJson.slice(firstBrace, lastBrace + 1);
+  }
+  const parsed = JSON.parse(cleanedJson) as Record<string, unknown>;
+  const fallbackArea = packet.resolvedAreas[0] || 'C';
+  const questions = sanitizeLabQuestions(
+    parsed.questions,
+    fallbackArea,
+    segment === 'mtq' ? 'MTQ Task' : 'Sec A OT'
+  );
+  if (questions.length === 0) {
     throw new Error('EMPTY_MODEL_RESPONSE');
   }
 
   return {
     title:
       typeof parsed.title === 'string' && parsed.title.trim()
-        ? parsed.title.trim().slice(0, 120)
-        : payload.format === 'section_b_mtq'
-          ? 'Custom ACCA MA Section B MTQ (10 Marks)'
-          : 'Custom ACCA MA Objective Test Set',
-    format: payload.format,
-    scenario:
-      payload.format === 'section_b_mtq' && typeof parsed.scenario === 'string'
-        ? parsed.scenario.trim()
-        : undefined,
+        ? parsed.title.trim().slice(0, 140)
+        : segment === 'mtq'
+          ? `Section B 10-Mark MTQ · ${payload.area === 'ALL' ? 'Areas A–F' : `Area ${payload.area}`}`
+          : `Section A Objective Tests · ${payload.area === 'ALL' ? 'Areas A–F' : `Area ${payload.area}`}`,
     examinerNote:
       typeof parsed.examinerNote === 'string' && parsed.examinerNote.trim()
-        ? parsed.examinerNote.trim()
-        : 'Generated fresh from your study material following ACCA MA CBE standards and distractor traps.',
+        ? parsed.examinerNote.trim().slice(0, 600)
+        : 'Synthesized fresh from the ACCA MA backend curriculum bank with targeted examiner traps.',
     trapsEmbedded: Array.isArray(parsed.trapsEmbedded)
       ? parsed.trapsEmbedded
           .filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
-          .map((t) => t.trim().slice(0, 100))
+          .map((t) => t.trim().slice(0, 120))
           .slice(0, 6)
       : payload.selectedTraps,
-    questions: sanitizedQuestions,
+    scenario:
+      segment === 'mtq' && typeof parsed.scenario === 'string'
+        ? parsed.scenario.trim().slice(0, 2600)
+        : undefined,
+    questions,
+  };
+}
+
+export async function generateQuestionLabPack(
+  payload: QuestionLabRequestPayload
+): Promise<QuestionLabGeneratedResponse> {
+  const ai = getAiClient();
+  const packet = buildBackendKnowledgePacket({
+    area: payload.area,
+    chapterIds: payload.chapterIds,
+    topicIds: payload.topicIds,
+    selectedTraps: payload.selectedTraps,
+    customFocus: payload.customFocus,
+  });
+
+  if (payload.format === 'mixed') {
+    const [mcqPart, mtqPart] = await Promise.all([
+      generateSingleLabSegment(ai, packet, payload, 'mcq'),
+      generateSingleLabSegment(ai, packet, payload, 'mtq'),
+    ]);
+
+    const combinedTraps = [...new Set([...mcqPart.trapsEmbedded, ...mtqPart.trapsEmbedded])].slice(
+      0,
+      6
+    );
+    const areaLabel = payload.area === 'ALL' ? 'Areas A–F' : `Area ${payload.area}`;
+
+    return {
+      title: `Combined ACCA CBE Pack · ${areaLabel} (${mcqPart.questions.length} MCQs + 10m MTQ)`,
+      format: 'mixed',
+      sourceMode: 'ai_synthesized',
+      examinerNote: `${mcqPart.examinerNote} Part 2 adds a 10-mark Section B case: ${mtqPart.title}.`,
+      trapsEmbedded: combinedTraps,
+      groundedSources: packet.groundedSources,
+      questions: mcqPart.questions,
+      mtqTitle: mtqPart.title,
+      mtqScenario: mtqPart.scenario,
+      mtqQuestions: mtqPart.questions,
+    };
+  }
+
+  const single = await generateSingleLabSegment(ai, packet, payload, payload.format);
+  return {
+    title: single.title,
+    format: payload.format,
+    sourceMode: 'ai_synthesized',
+    scenario: single.scenario,
+    examinerNote: single.examinerNote,
+    trapsEmbedded: single.trapsEmbedded,
+    groundedSources: packet.groundedSources,
+    questions: single.questions,
   };
 }
 
@@ -728,7 +915,7 @@ export function mapUpstreamError(err: unknown): { status: number; message: strin
   if (raw === 'GEMINI_API_KEY_MISSING') {
     return {
       status: 503,
-      message: 'AI tutor key is not configured yet. Check your API key in Settings > Secrets, or use the built-in Kit Drills and Section B MTQs.',
+      message: 'AI tutor key is not configured yet. Check your API key in Settings > Secrets, or use the built-in Kit Drills and Instant Backend Sets.',
     };
   }
   if (/API_KEY_INVALID|PERMISSION_DENIED|403|401/i.test(raw)) {
@@ -740,7 +927,17 @@ export function mapUpstreamError(err: unknown): { status: number; message: strin
   if (/RESOURCE_EXHAUSTED|429/i.test(raw)) {
     return {
       status: 429,
-      message: 'Rate limit reached on the AI tutor. Wait a few seconds and try again, or use instant Kit Drills.',
+      message: 'Rate limit reached on the AI tutor. Wait a few seconds and try again, or use instant backend drills.',
+    };
+  }
+  const sanitized = raw
+    .replace(/AIza[0-9A-Za-z_-]{20,}/g, '[REDACTED]')
+    .replace(/\s+/g, ' ')
+    .slice(0, 180);
+  if (process.env.NODE_ENV !== 'production' && sanitized) {
+    return {
+      status: 502,
+      message: `Unable to reach the AI exam tutor right now (${sanitized}).`,
     };
   }
   return {

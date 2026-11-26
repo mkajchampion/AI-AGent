@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   Bot,
+  FlaskConical,
   LayoutDashboard,
   BookOpen,
   ClipboardCheck,
@@ -53,6 +54,7 @@ import {
   type WeakAreaStatus,
 } from './utils/weakAreaReminders';
 import { TutorView } from './components/TutorView';
+import { QuestionLabView } from './components/QuestionLabView';
 import { DashboardView } from './components/DashboardView';
 import { RevisionView } from './components/RevisionView';
 import { MockExamView } from './components/MockExamView';
@@ -107,6 +109,12 @@ function reconcileWeakAreas(
 
 const NAV_ITEMS: Array<{ id: NavTab; label: string; breadcrumb: string; icon: typeof Bot }> = [
   { id: 'tutor', label: 'AI Exam Tutor', breadcrumb: 'AI ACCA MA Exam Tutor', icon: Bot },
+  {
+    id: 'question_lab',
+    label: 'Question Lab',
+    breadcrumb: 'AI Question Lab (MCQs & MTQs)',
+    icon: FlaskConical,
+  },
   { id: 'dashboard', label: 'Dashboard & Plan', breadcrumb: 'Exam Readiness & Study Loop', icon: LayoutDashboard },
   { id: 'revision', label: 'Revision & Traps', breadcrumb: 'Revision Cards & Examiner Traps', icon: BookOpen },
   { id: 'mock', label: 'CBE Mock Exam', breadcrumb: 'Timed 50-Mark CBE Mock Exam', icon: ClipboardCheck },
@@ -892,6 +900,14 @@ export default function App() {
               onUpdateExamDate={handleUpdateExamDate}
               onToast={showToast}
               pendingAction={pendingTutorAction}
+            />
+          )}
+
+          {activeTab === 'question_lab' && (
+            <QuestionLabView
+              initialArea={tutorArea}
+              onRecordQuizScore={handleRecordQuizScore}
+              onToast={showToast}
             />
           )}
 

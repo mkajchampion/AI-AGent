@@ -5,14 +5,35 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  generateAccaQuestionsFromData,
+  generateQuestionLabPack,
   generateTutorReply,
+  isQuotaExhaustedError,
   mapUpstreamError,
   markStudentWorking,
   streamTutorReply,
-  validateQuestionGenRequest,
+  validateQuestionLabRequest,
   validateTutorRequest,
 } from './server/gemini.ts';
+import {
+  getBackendInstantPracticePack,
+  getQuestionLabCatalog,
+} from './server/curriculumBank.ts';
+import {
+  getKnowledgeBaseStats,
+  getKnowledgeDb,
+  getMasterChapters,
+  lookupOfficialMathTables,
+  searchKnowledgeBase,
+} from './server/knowledgeDb.ts';
+import {
+  addStoredUserAttempt,
+  ADMIN_EMAIL,
+  getStoredUserProfile,
+  listAllStoredStudents,
+  listStoredUserAttempts,
+  upsertStoredUserProfile,
+  verifyFirebaseIdToken,
+} from './server/progressStore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -163,19 +184,157 @@ async function startServer() {
     }
   });
 
-  // Custom ACCA Examiner-Style Question Generator from student-provided notes / PDFs / screenshots
-  app.post('/api/tutor/generate-questions', async (req, res) => {
+  // Authenticated Student Progress & Instructor Cohort endpoints (verified via Firebase Auth ID token)
+  app.get('/api/progress/me', async (req, res) => {
+    try {
+      const verified = await verifyFirebaseIdToken(req.headers.authorization);
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json({ profile: getStoredUserProfile(verified.uid) });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unauthorized';
+      res.status(401).json({ error: msg.replace(/^UNAUTHORIZED:\s*/, '') });
+    }
+  });
+
+  app.put('/api/progress/me', async (req, res) => {
+    try {
+      const verified = await verifyFirebaseIdToken(req.headers.authorization);
+      const profile = upsertStoredUserProfile(
+        verified,
+        (req.body || {}) as Record<string, unknown>
+      );
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json({ profile });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unauthorized';
+      res.status(401).json({ error: msg.replace(/^UNAUTHORIZED:\s*/, '') });
+    }
+  });
+
+  app.get('/api/progress/attempts', async (req, res) => {
+    try {
+      const verified = await verifyFirebaseIdToken(req.headers.authorization);
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json({ attempts: listStoredUserAttempts(verified.uid) });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unauthorized';
+      res.status(401).json({ error: msg.replace(/^UNAUTHORIZED:\s*/, '') });
+    }
+  });
+
+  app.post('/api/progress/attempts', async (req, res) => {
+    try {
+      const verified = await verifyFirebaseIdToken(req.headers.authorization);
+      const attempt = addStoredUserAttempt(
+        verified.uid,
+        (req.body || {}) as Record<string, unknown>
+      );
+      res.status(201).json({ attempt });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unauthorized';
+      res.status(401).json({ error: msg.replace(/^UNAUTHORIZED:\s*/, '') });
+    }
+  });
+
+  app.get('/api/progress/cohort', async (req, res) => {
+    try {
+      const verified = await verifyFirebaseIdToken(req.headers.authorization);
+      if (verified.email !== ADMIN_EMAIL || !verified.emailVerified) {
+        res.status(403).json({ error: 'Instructor access required.' });
+        return;
+      }
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json({ students: listAllStoredStudents() });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unauthorized';
+      res.status(401).json({ error: msg.replace(/^UNAUTHORIZED:\s*/, '') });
+    }
+  });
+
+  // Backend SQLite 3 + FTS5 Knowledge Base endpoints
+  getKnowledgeDb();
+
+  app.get('/api/kb/stats', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(getKnowledgeBaseStats());
+  });
+
+  app.get('/api/kb/search', (req, res) => {
+    const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 200) : '';
+    const limitRaw = Number(req.query.limit);
+    const limit = Number.isFinite(limitRaw) ? Math.max(1, Math.min(20, Math.round(limitRaw))) : 10;
+    const hits = q ? searchKnowledgeBase(q, { limit }) : [];
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ query: q, count: hits.length, hits });
+  });
+
+  app.get('/api/kb/chapters', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ chapters: getMasterChapters() });
+  });
+
+  app.get('/api/kb/math-lookup', (req, res) => {
+    const ratePct = req.query.rate !== undefined ? Number(req.query.rate) : null;
+    const periodN = req.query.n !== undefined ? Number(req.query.n) : null;
+    const zValue = req.query.z !== undefined ? Number(req.query.z) : null;
+    const result = lookupOfficialMathTables({ ratePct, periodN, zValue });
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(result);
+  });
+
+  // Question Lab endpoints (Backend ACCA MA Knowledge Bank + Gemini AI Synthesis for MCQs & MTQs)
+  app.get('/api/question-lab/catalog', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(getQuestionLabCatalog());
+  });
+
+  app.post('/api/question-lab/generate', async (req, res) => {
     const clientIp = req.ip || 'local';
     if (!checkRateLimit(clientIp)) {
       res.status(429).json({ error: 'Too many requests. Please pause a few seconds.' });
       return;
     }
 
+    let payload: ReturnType<typeof validateQuestionLabRequest> | null = null;
     try {
-      const payload = validateQuestionGenRequest(req.body);
-      const generated = await generateAccaQuestionsFromData(payload);
+      payload = validateQuestionLabRequest(req.body);
+      const generated = await generateQuestionLabPack(payload);
       res.setHeader('Cache-Control', 'private, no-store');
       res.json(generated);
+    } catch (err) {
+      if (payload && isQuotaExhaustedError(err)) {
+        const fallbackPack = getBackendInstantPracticePack({
+          area: payload.area,
+          chapterIds: payload.chapterIds,
+          format: payload.format,
+          mcqCount: payload.mcqCount,
+          avoidStems: payload.avoidStems,
+        });
+        res.setHeader('Cache-Control', 'no-store');
+        res.json({
+          ...fallbackPack,
+          examinerNote: `Daily free-tier AI quota is temporarily full — served a fresh, non-repeating practice set directly from your Master SQLite & ACCA Exam Kit bank. ${fallbackPack.examinerNote}`,
+        });
+        return;
+      }
+      console.warn('[QuestionLab] Generation error:', err instanceof Error ? err.message : err);
+      const mapped = mapUpstreamError(err);
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  });
+
+  app.post('/api/question-lab/instant-bank', (req, res) => {
+    try {
+      const payload = validateQuestionLabRequest(req.body);
+      const pack = getBackendInstantPracticePack({
+        area: payload.area,
+        chapterIds: payload.chapterIds,
+        format: payload.format,
+        mcqCount: payload.mcqCount,
+        avoidStems: payload.avoidStems,
+      });
+      res.setHeader('Cache-Control', 'no-store');
+      res.json(pack);
     } catch (err) {
       const mapped = mapUpstreamError(err);
       res.status(mapped.status).json({ error: mapped.message });

@@ -1,7 +1,14 @@
 export type SyllabusArea = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 export type SyllabusFilter = 'ALL' | SyllabusArea;
-export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark' | 'forge';
-export type NavTab = 'tutor' | 'dashboard' | 'revision' | 'mock' | 'sandbox' | 'formulae';
+export type TutorMode = 'explain' | 'quiz' | 'solver' | 'mtq' | 'diagnostic' | 'mark';
+export type NavTab =
+  | 'tutor'
+  | 'question_lab'
+  | 'dashboard'
+  | 'revision'
+  | 'mock'
+  | 'sandbox'
+  | 'formulae';
 
 export interface PlanDay {
   d: number;
@@ -139,24 +146,6 @@ export interface StudentSummaryRow {
   lastActiveDate: string;
 }
 
-export interface QuestionGeneratorFile {
-  mimeType: string;
-  base64Data: string;
-  fileName: string;
-  sizeBytes: number;
-}
-
-export interface QuestionGeneratorConfig {
-  sourceText: string;
-  format: 'section_a' | 'section_b_mtq';
-  questionCount: number;
-  difficulty: 'foundation' | 'exam_standard' | 'examiner_trap';
-  area: SyllabusFilter;
-  includeMulti: boolean;
-  selectedTraps: string[];
-  file: QuestionGeneratorFile | null;
-}
-
 export interface ChatImageAttachment {
   mimeType: string;
   base64Data: string;
@@ -171,9 +160,110 @@ export interface ChatMessage {
   quizSet?: QuizSet | null;
   aiMark?: AiMarkResult | null;
   scenarioCallout?: string;
-  generatedFromCustomData?: boolean;
-  trapsEmbedded?: string[];
   showCostBehaviourDiagram?: boolean;
   isStreaming?: boolean;
   isError?: boolean;
+}
+
+export type QuestionLabFormat = 'mixed' | 'mcq' | 'mtq';
+export type QuestionLabDifficulty = 'foundation' | 'exam_standard' | 'examiner_trap';
+
+export interface MasterChapterItem {
+  conceptId: number;
+  area: SyllabusArea;
+  topic: string;
+  subtopic: string;
+  cognitiveLevel: string;
+  summary: string;
+  keyRules: string;
+  sourceRef: string;
+}
+
+export interface KnowledgeBaseStats {
+  engine: string;
+  areasCount?: number;
+  sourcesCount: number;
+  chaptersCount?: number;
+  conceptsCount: number;
+  formulasCount?: number;
+  trapsCount?: number;
+  practiceQuestionsCount: number;
+  verifiedQuestionsCount: number;
+  mathTableRowsCount?: number;
+  revisionPlanDays?: number;
+  syllabusIndexCount: number;
+  architectureRulesCount: number;
+  ftsIndexedDocs: number;
+  publishers: string[];
+}
+
+export interface KbSearchHit {
+  entityType: string;
+  refId: number;
+  title: string;
+  body: string;
+  tags: string;
+  area: SyllabusArea;
+}
+
+export interface QuestionLabCatalog {
+  summary: {
+    areaCount: number;
+    chapterCount?: number;
+    topicCount: number;
+    formulaCount: number;
+    trapCount: number;
+    kitQuestionCount: number;
+    mtqCaseCount: number;
+  };
+  knowledgeBase?: KnowledgeBaseStats;
+  chapters?: MasterChapterItem[];
+  areas: Array<{
+    id: SyllabusArea;
+    name: string;
+    topicCount: number;
+    formulaCount: number;
+    trapCount: number;
+    kitQuestionCount: number;
+    mtqCaseCount: number;
+    checklistCount: number;
+  }>;
+  topics: Array<{
+    id: string;
+    area: SyllabusArea;
+    label: string;
+  }>;
+  formulas: Array<{
+    area: SyllabusArea;
+    tag: string;
+    title: string;
+    formula: string;
+  }>;
+  traps: Array<{
+    area: SyllabusArea;
+    errorCode?: string;
+    title: string;
+    cleanTitle: string;
+    detail: string;
+  }>;
+  mtqBenchmarks: Array<{
+    key: string;
+    area: SyllabusArea;
+    shortTitle: string;
+    title: string;
+  }>;
+}
+
+export interface QuestionLabPack {
+  title: string;
+  format: QuestionLabFormat;
+  sourceMode: 'ai_synthesized' | 'backend_bank';
+  scenario?: string;
+  examinerNote: string;
+  trapsEmbedded: string[];
+  groundedSources: string[];
+  questions: QuizQuestion[];
+  mtqTitle?: string;
+  mtqScenario?: string;
+  mtqQuestions?: QuizQuestion[];
 }
