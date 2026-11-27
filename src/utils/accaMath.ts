@@ -1,4 +1,4 @@
-import type { QuizSet, SyllabusArea } from '../types/acca';
+import type { CustomDiagramSpec, DiagramKey, QuizSet, SyllabusArea } from '../types/acca';
 
 export function normCdfHalf(z: number): number {
   const az = Math.abs(z);
@@ -37,11 +37,94 @@ export function annuityFactor(ratePct: number, n: number): number {
   return (1 - Math.pow(1 + r, -n)) / r;
 }
 
+const VALID_DIAGRAM_KEYS = new Set<DiagramKey>([
+  'anthony_hierarchy',
+  'data_classification',
+  'cost_behaviour',
+  'sampling_methods',
+  'high_low_regression',
+  'normal_curve',
+  'eoq_sawtooth',
+  'ac_vs_mc',
+  'process_costing',
+  'budget_master_flow',
+  'npv_irr_curve',
+  'variance_tree',
+  'roi_ri_bsc',
+  'vfm_3es',
+]);
+
 /**
- * Safely extracts an optional interactive quiz JSON block from an AI response
- * and strips raw fenced JSON from the visible markdown text.
+ * Safely extracts an optional interactive quiz JSON block, a built-in [DIAGRAM: key]
+ * directive, and/or a custom ```diagram JSON visual block from an AI response.
  */
-export function parseTutorReply(rawText: string): { cleanText: string; quizSet: QuizSet | null } {
+export function parseTutorReply(rawText: string): {
+  cleanText: string;
+  quizSet: QuizSet | null;
+  diagramKey: DiagramKey | null;
+  customDiagram: CustomDiagramSpec | null;
+} {
+  let diagramKey: DiagramKey | null = null;
+  const tagMatch = rawText.match(/\[DIAGRAM:\s*([a-z0-9_-]+)\]/i);
+  if (tagMatch) {
+    const candidate = tagMatch[1].trim().toLowerCase() as DiagramKey;
+    if (VALID_DIAGRAM_KEYS.has(candidate)) {
+      diagramKey = candidate;
+    }
+  }
+
+  let customDiagram: CustomDiagramSpec | null = null;
+  const diagramBlockMatch = rawText.match(/```diagram\s*([\s\S]*?)```/i);
+  if (diagramBlockMatch) {
+    try {
+      const parsed = JSON.parse(diagramBlockMatch[1].trim()) as Record<string, unknown>;
+      if (parsed && typeof parsed.title === 'string') {
+        const type = parsed.type === 'compare' ? 'compare' : 'flow';
+        const steps = Array.isArray(parsed.steps)
+          ? parsed.steps
+              .filter(
+                (s): s is Record<string, unknown> =>
+                  Boolean(s) && typeof s === 'object' && typeof (s as Record<string, unknown>).label === 'string'
+              )
+              .map((s) => ({
+                label: String(s.label).trim().slice(0, 80),
+                detail: typeof s.detail === 'string' ? s.detail.trim().slice(0, 220) : '',
+              }))
+              .slice(0, 6)
+          : undefined;
+        const columns = Array.isArray(parsed.columns)
+          ? parsed.columns
+              .filter(
+                (c): c is Record<string, unknown> =>
+                  Boolean(c) &&
+                  typeof c === 'object' &&
+                  typeof (c as Record<string, unknown>).heading === 'string' &&
+                  Array.isArray((c as Record<string, unknown>).points)
+              )
+              .map((c) => ({
+                heading: String(c.heading).trim().slice(0, 80),
+                points: (c.points as unknown[])
+                  .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+                  .map((p) => p.trim().slice(0, 180))
+                  .slice(0, 6),
+              }))
+              .slice(0, 3)
+          : undefined;
+        if ((steps && steps.length > 0) || (columns && columns.length >= 2)) {
+          customDiagram = {
+            type,
+            title: parsed.title.trim().slice(0, 120),
+            caption: typeof parsed.caption === 'string' ? parsed.caption.trim().slice(0, 120) : undefined,
+            steps,
+            columns,
+          };
+        }
+      }
+    } catch {
+      customDiagram = null;
+    }
+  }
+
   const jsonMatch = rawText.match(/```json\s*([\s\S]*?)```/i);
   let quizSet: QuizSet | null = null;
 
@@ -84,6 +167,9 @@ export function parseTutorReply(rawText: string): { cleanText: string; quizSet: 
   }
 
   let cleanText = rawText
+    .replace(/\[DIAGRAM:\s*[a-z0-9_-]+\]/gi, '')
+    .replace(/```diagram[\s\S]*?```/gi, '')
+    .replace(/```diagram[\s\S]*$/i, '')
     .replace(/```json[\s\S]*?```/gi, '')
     .replace(/```json[\s\S]*$/i, '') // Hide incomplete trailing JSON block while streaming
     .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1) ÷ ($2)')
@@ -97,5 +183,5 @@ export function parseTutorReply(rawText: string): { cleanText: string; quizSet: 
   // Strip any accidental raw SVG tags so we never inject untrusted markup
   cleanText = cleanText.replace(/<svg[\s\S]*?<\/svg>/gi, '').trim();
 
-  return { cleanText, quizSet };
+  return { cleanText, quizSet, diagramKey, customDiagram };
 }

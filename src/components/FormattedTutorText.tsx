@@ -1,18 +1,29 @@
 import React from 'react';
+import type { CustomDiagramSpec, DiagramKey } from '../types/acca';
+import { BuiltInTopicDiagram, CustomVisualDiagram } from './TopicDiagrams';
 
 interface FormattedTutorTextProps {
   text: string;
   showCostBehaviourDiagram?: boolean;
+  diagramKey?: DiagramKey | null;
+  customDiagram?: CustomDiagramSpec | null;
 }
 
 function renderInlineSegments(line: string): React.ReactNode[] {
-  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
   return parts.map((segment, index) => {
     if (segment.startsWith('**') && segment.endsWith('**') && segment.length > 4) {
       return (
         <strong key={index} className="font-semibold text-slate-900">
           {segment.slice(2, -2)}
         </strong>
+      );
+    }
+    if (segment.startsWith('*') && segment.endsWith('*') && segment.length > 2) {
+      return (
+        <em key={index} className="italic text-slate-800">
+          {segment.slice(1, -1)}
+        </em>
       );
     }
     if (segment.startsWith('`') && segment.endsWith('`') && segment.length > 2) {
@@ -29,76 +40,151 @@ function renderInlineSegments(line: string): React.ReactNode[] {
   });
 }
 
-export function CostBehaviourSvgGrid() {
-  return (
-    <div className="my-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-      <div className="text-[11px] font-medium text-slate-500 mb-2">
-        Cost Behaviour Patterns (Total Cost vs Activity Level)
-      </div>
-      <svg viewBox="0 0 400 100" className="w-full h-auto" role="img" aria-label="Four cost behaviour graphs: Fixed, Variable, Stepped, Semi-Variable">
-        <g transform="translate(8,4)">
-          <line x1="12" y1="72" x2="86" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="12" x2="12" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="38" x2="84" y2="38" stroke="#c8102e" strokeWidth="2.4" />
-          <text x="48" y="88" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1e293b">Fixed</text>
-        </g>
-        <g transform="translate(106,4)">
-          <line x1="12" y1="72" x2="86" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="12" x2="12" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="72" x2="84" y2="16" stroke="#059669" strokeWidth="2.4" />
-          <text x="48" y="88" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1e293b">Variable</text>
-        </g>
-        <g transform="translate(204,4)">
-          <line x1="12" y1="72" x2="86" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="12" x2="12" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <polyline points="12,56 36,56 36,38 60,38 60,20 84,20" fill="none" stroke="#d97706" strokeWidth="2.4" />
-          <text x="48" y="88" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1e293b">Stepped</text>
-        </g>
-        <g transform="translate(302,4)">
-          <line x1="12" y1="72" x2="86" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="12" x2="12" y2="72" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="12" y1="50" x2="84" y2="16" stroke="#0284c7" strokeWidth="2.4" />
-          <text x="48" y="88" textAnchor="middle" fontSize="10" fontWeight="600" fill="#1e293b">Semi-Variable</text>
-        </g>
-      </svg>
-    </div>
-  );
+function parseTableRow(line: string): string[] {
+  return line
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim());
+}
+
+function isTableSeparator(line: string): boolean {
+  return /^\|?[\s:-]+(?:\|[\s:-]+)+\|?$/.test(line);
 }
 
 /**
- * Pure React markdown renderer (no raw HTML injection) for AI tutor replies.
+ * Pure React markdown renderer (no raw HTML injection) for AI tutor replies,
+ * supporting headings, bullets, numbered lists, callout quotes, tables, and visual explanation diagrams.
  */
-export function FormattedTutorText({ text, showCostBehaviourDiagram }: FormattedTutorTextProps) {
+export function FormattedTutorText({
+  text,
+  showCostBehaviourDiagram,
+  diagramKey,
+  customDiagram,
+}: FormattedTutorTextProps) {
   const lines = text.split('\n');
   const blocks: React.ReactNode[] = [];
-  let listBuffer: string[] = [];
+  let ulBuffer: string[] = [];
+  let olBuffer: string[] = [];
+  let tableBuffer: string[] = [];
 
-  const flushList = (keyPrefix: string) => {
-    if (listBuffer.length === 0) return;
+  const flushUl = (keyPrefix: string) => {
+    if (ulBuffer.length === 0) return;
     blocks.push(
-      <ul key={keyPrefix} className="list-disc pl-5 space-y-1 text-[13.5px] text-slate-700 leading-relaxed">
-        {listBuffer.map((item, idx) => (
+      <ul
+        key={keyPrefix}
+        className="list-disc pl-5 space-y-1 text-[13.5px] text-slate-700 leading-relaxed"
+      >
+        {ulBuffer.map((item, idx) => (
           <li key={idx}>{renderInlineSegments(item)}</li>
         ))}
       </ul>
     );
-    listBuffer = [];
+    ulBuffer = [];
+  };
+
+  const flushOl = (keyPrefix: string) => {
+    if (olBuffer.length === 0) return;
+    blocks.push(
+      <ol
+        key={keyPrefix}
+        className="list-decimal pl-5 space-y-1 text-[13.5px] text-slate-700 leading-relaxed"
+      >
+        {olBuffer.map((item, idx) => (
+          <li key={idx}>{renderInlineSegments(item)}</li>
+        ))}
+      </ol>
+    );
+    olBuffer = [];
+  };
+
+  const flushTable = (keyPrefix: string) => {
+    if (tableBuffer.length === 0) return;
+    const rows = tableBuffer
+      .filter((r) => !isTableSeparator(r))
+      .map((r) => parseTableRow(r));
+    if (rows.length >= 2) {
+      const [header, ...bodyRows] = rows;
+      blocks.push(
+        <div
+          key={keyPrefix}
+          className="my-2 overflow-x-auto rounded-lg border border-slate-200 bg-white"
+        >
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="bg-slate-900 text-white">
+                {header.map((cell, ci) => (
+                  <th key={ci} className="px-3 py-2 font-semibold whitespace-nowrap">
+                    {renderInlineSegments(cell)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {bodyRows.map((row, ri) => (
+                <tr key={ri} className={ri % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}>
+                  {row.map((cell, ci) => (
+                    <td key={ci} className="px-3 py-2 text-slate-700 align-top leading-snug">
+                      {renderInlineSegments(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    } else {
+      rows.forEach((r, ri) => {
+        blocks.push(
+          <p key={`${keyPrefix}-p-${ri}`} className="text-[13.5px] text-slate-700 leading-relaxed">
+            {renderInlineSegments(r.join(' · '))}
+          </p>
+        );
+      });
+    }
+    tableBuffer = [];
+  };
+
+  const flushAll = (suffix: string) => {
+    flushUl(`ul-${suffix}`);
+    flushOl(`ol-${suffix}`);
+    flushTable(`tbl-${suffix}`);
   };
 
   lines.forEach((rawLine, idx) => {
     const line = rawLine.trim();
     if (!line) {
-      flushList(`list-${idx}`);
+      flushAll(`${idx}`);
       return;
     }
 
+    // Horizontal rule
+    if (/^[-*_]{3,}$/.test(line)) {
+      flushAll(`${idx}`);
+      blocks.push(<hr key={`hr-${idx}`} className="border-slate-200 my-2" />);
+      return;
+    }
+
+    // Markdown table line
+    if (line.includes('|') && (line.startsWith('|') || isTableSeparator(line) || tableBuffer.length > 0)) {
+      flushUl(`ul-${idx}`);
+      flushOl(`ol-${idx}`);
+      tableBuffer.push(line);
+      return;
+    }
+
+    flushTable(`tbl-${idx}`);
+
+    // Heading
     const headingMatch = line.match(/^#{1,4}\s+(.+)$/);
     if (headingMatch) {
-      flushList(`list-${idx}`);
+      flushUl(`ul-${idx}`);
+      flushOl(`ol-${idx}`);
       blocks.push(
         <h4
           key={`h-${idx}`}
-          className="font-display font-bold text-slate-900 text-[14px] pt-2 first:pt-0"
+          className="font-display font-bold text-slate-900 text-[14.5px] pt-2.5 first:pt-0"
         >
           {renderInlineSegments(headingMatch[1])}
         </h4>
@@ -106,13 +192,40 @@ export function FormattedTutorText({ text, showCostBehaviourDiagram }: Formatted
       return;
     }
 
-    const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
-    if (bulletMatch) {
-      listBuffer.push(bulletMatch[1]);
+    // Blockquote / tip callout
+    const quoteMatch = line.match(/^>\s+(.+)$/);
+    if (quoteMatch) {
+      flushUl(`ul-${idx}`);
+      flushOl(`ol-${idx}`);
+      blocks.push(
+        <div
+          key={`q-${idx}`}
+          className="px-3.5 py-2.5 rounded-lg bg-amber-50/90 border-l-4 border-[#C8102E] text-xs text-slate-800 leading-relaxed"
+        >
+          {renderInlineSegments(quoteMatch[1])}
+        </div>
+      );
       return;
     }
 
-    flushList(`list-${idx}`);
+    // Unordered list
+    const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+    if (bulletMatch) {
+      flushOl(`ol-${idx}`);
+      ulBuffer.push(bulletMatch[1]);
+      return;
+    }
+
+    // Ordered list
+    const numMatch = line.match(/^\d+\.\s+(.+)$/);
+    if (numMatch) {
+      flushUl(`ul-${idx}`);
+      olBuffer.push(numMatch[1]);
+      return;
+    }
+
+    flushUl(`ul-${idx}`);
+    flushOl(`ol-${idx}`);
     blocks.push(
       <p key={`p-${idx}`} className="text-[13.5px] text-slate-700 leading-relaxed">
         {renderInlineSegments(line)}
@@ -120,12 +233,16 @@ export function FormattedTutorText({ text, showCostBehaviourDiagram }: Formatted
     );
   });
 
-  flushList('list-end');
+  flushAll('end');
+
+  const effectiveDiagramKey: DiagramKey | null =
+    diagramKey ?? (showCostBehaviourDiagram ? 'cost_behaviour' : null);
 
   return (
     <div className="space-y-2">
       {blocks}
-      {showCostBehaviourDiagram && <CostBehaviourSvgGrid />}
+      {effectiveDiagramKey && <BuiltInTopicDiagram diagramKey={effectiveDiagramKey} />}
+      {customDiagram && <CustomVisualDiagram spec={customDiagram} />}
     </div>
   );
 }

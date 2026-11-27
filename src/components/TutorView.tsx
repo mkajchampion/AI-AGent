@@ -38,6 +38,7 @@ import type {
 } from '../types/acca';
 import { parseTutorReply } from '../utils/accaMath';
 import { FormattedTutorText } from './FormattedTutorText';
+import { inferDiagramKey } from './TopicDiagrams';
 import { QuizCardBlock } from './QuizCardBlock';
 import { ReadinessOverview } from './ReadinessOverview';
 
@@ -255,10 +256,17 @@ export function TutorView({
     setSelectedDrillId(chosen.id);
     onMarkDrillDone(chosen.id);
     setMobileControlsOpen(false);
-    void sendPrompt(chosen.prompt);
+    void sendPrompt(chosen.prompt, {
+      areaOverride: chosen.area,
+      modeOverride: 'explain',
+      drillId: chosen.id,
+    });
   };
 
-  const sendPrompt = async (customText?: string) => {
+  const sendPrompt = async (
+    customText?: string,
+    options?: { areaOverride?: SyllabusArea; modeOverride?: TutorMode; drillId?: string }
+  ) => {
     const text = (customText ?? inputValue).trim();
     const imgCopy = customText ? null : attachment;
     if ((!text && !imgCopy) || isSending) return;
@@ -268,9 +276,11 @@ export function TutorView({
       setAttachment(null);
     }
 
+    const effectiveArea: SyllabusFilter = options?.areaOverride ?? selectedArea;
+    const effectiveMode: TutorMode = options?.modeOverride ?? mode;
     const userMsgId = `u-${Date.now()}`;
     const aiMsgId = `a-${Date.now() + 1}`;
-    const wantsCostDiagram = /cost behaviour|fixed, variable, stepped|semi-variable/i.test(text);
+    const inferredDiagram = inferDiagramKey(text, options?.drillId);
 
     // Compact sliding conversation history (last 6 non-error text turns)
     const historyPayload = messages
@@ -294,7 +304,7 @@ export function TutorView({
         role: 'ai',
         text: '',
         isStreaming: true,
-        showCostBehaviourDiagram: wantsCostDiagram,
+        diagramKey: inferredDiagram,
       },
     ]);
 
@@ -350,19 +360,21 @@ export function TutorView({
         return;
       }
 
+      const requestBody = {
+        message: text,
+        mode: effectiveMode,
+        area: effectiveArea,
+        history: historyPayload,
+        image: imgCopy
+          ? { mimeType: imgCopy.mimeType, base64Data: imgCopy.base64Data }
+          : null,
+      };
+
       const response = await fetch('/api/tutor/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
-        body: JSON.stringify({
-          message: text,
-          mode,
-          area: selectedArea,
-          history: historyPayload,
-          image: imgCopy
-            ? { mimeType: imgCopy.mimeType, base64Data: imgCopy.base64Data }
-            : null,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       if (!response.ok) {
@@ -395,10 +407,18 @@ export function TutorView({
 
           if (eventName === 'chunk' && typeof parsedData.text === 'string') {
             accumulated += parsedData.text;
-            const { cleanText } = parseTutorReply(accumulated);
+            const { cleanText, diagramKey, customDiagram } = parseTutorReply(accumulated);
             setMessages((prev) =>
               prev.map((m) =>
-                m.id === aiMsgId ? { ...m, text: cleanText, isStreaming: true } : m
+                m.id === aiMsgId
+                  ? {
+                      ...m,
+                      text: cleanText,
+                      diagramKey: diagramKey ?? inferredDiagram,
+                      customDiagram,
+                      isStreaming: true,
+                    }
+                  : m
               )
             );
           } else if (eventName === 'error') {
@@ -407,7 +427,30 @@ export function TutorView({
         }
       }
 
-      const { cleanText, quizSet } = parseTutorReply(accumulated);
+      // Automatic non-streaming fallback if SSE stream ever completed without payload
+      if (!accumulated.trim()) {
+        const fallbackRes = await fetch('/api/tutor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(requestBody),
+        });
+        if (!fallbackRes.ok) {
+          const errBody = await fallbackRes.json().catch(() => ({}));
+          throw new Error(errBody.error || `Tutor request failed (${fallbackRes.status})`);
+        }
+        const fallbackJson = (await fallbackRes.json()) as { reply?: string };
+        accumulated = fallbackJson.reply || '';
+      }
+
+      const { cleanText, quizSet, diagramKey, customDiagram } = parseTutorReply(accumulated);
+      if (!cleanText && !quizSet) {
+        throw new Error('The AI tutor returned an empty response. Please try again.');
+      }
+
+      const resolvedDiagram =
+        diagramKey ?? inferredDiagram ?? inferDiagramKey(cleanText);
+
       setMessages((prev) =>
         prev.map((m) =>
           m.id === aiMsgId
@@ -415,6 +458,8 @@ export function TutorView({
                 ...m,
                 text: cleanText || 'Here is your practice check:',
                 quizSet,
+                diagramKey: resolvedDiagram,
+                customDiagram,
                 isStreaming: false,
               }
             : m
@@ -725,6 +770,8 @@ export function TutorView({
                       <FormattedTutorText
                         text={msg.text}
                         showCostBehaviourDiagram={msg.showCostBehaviourDiagram}
+                        diagramKey={msg.diagramKey}
+                        customDiagram={msg.customDiagram}
                       />
                       {msg.isStreaming && (
                         <span className="inline-block w-2 h-4 bg-[#C8102E] align-middle animate-pulse ml-0.5" />

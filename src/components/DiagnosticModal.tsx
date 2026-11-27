@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   X,
   CheckCircle2,
@@ -7,9 +7,10 @@ import {
   ArrowLeft,
   AlertTriangle,
   SearchCheck,
+  RotateCcw,
 } from 'lucide-react';
-import { EXAM_KIT_BANK, SYLLABUS_AREA_NAMES } from '../data/accaData';
-import type { AreaStatsMap, QuizQuestion, SyllabusArea } from '../types/acca';
+import { BASELINE_DIAGNOSTIC_BANK, SYLLABUS_AREA_NAMES } from '../data/accaData';
+import type { AreaStatsMap, SyllabusArea } from '../types/acca';
 import { createEmptyAreaStats, SYLLABUS_AREAS } from '../utils/progressMetrics';
 
 interface DiagnosticModalProps {
@@ -26,43 +27,44 @@ interface DiagnosticModalProps {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
-function buildDiagnosticQuestions(): Array<QuizQuestion & { area: SyllabusArea }> {
-  const picked: Array<QuizQuestion & { area: SyllabusArea }> = [];
-  for (const area of SYLLABUS_AREAS) {
-    const pool = EXAM_KIT_BANK.filter((q) => q.area === area);
-    for (const q of pool.slice(0, 2)) {
-      picked.push({ ...q, area });
-    }
-  }
-  return picked;
-}
-
 export function DiagnosticModal({
   open,
   onClose,
   onComplete,
   onPracticeArea,
 }: DiagnosticModalProps) {
-  const questions = useMemo(() => buildDiagnosticQuestions(), []);
+  const questions = BASELINE_DIAGNOSTIC_BANK;
   const [idx, setIdx] = useState(0);
   const [answers, setAnswers] = useState<number[][]>(() => questions.map(() => []));
   const [finished, setFinished] = useState(false);
+  const [confirmIncomplete, setConfirmIncomplete] = useState(false);
+  const [reviewFilter, setReviewFilter] = useState<'all' | 'missed'>('all');
 
   if (!open) return null;
 
   const current = questions[idx];
-  const isMulti = current && (current.type === 'multi' || current.ans.length > 1);
+  const requiredCount = current ? current.ans.length : 1;
+  const isMulti = current && (current.type === 'multi' || requiredCount > 1);
   const selected = answers[idx] || [];
-  const answeredCount = answers.filter((a) => a.length > 0).length;
+
+  const completedCount = questions.filter(
+    (q, qi) => (answers[qi] || []).length === q.ans.length
+  ).length;
+  const incompleteCount = questions.length - completedCount;
 
   const toggleOpt = (optIndex: number) => {
+    setConfirmIncomplete(false);
     setAnswers((prev) =>
       prev.map((curr, qIdx) => {
         if (qIdx !== idx) return curr;
         if (isMulti) {
-          return curr.includes(optIndex)
-            ? curr.filter((x) => x !== optIndex)
-            : [...curr, optIndex];
+          if (curr.includes(optIndex)) {
+            return curr.filter((x) => x !== optIndex);
+          }
+          if (curr.length >= requiredCount) {
+            return curr;
+          }
+          return [...curr, optIndex];
         }
         return [optIndex];
       })
@@ -75,18 +77,22 @@ export function DiagnosticModal({
     let max = 0;
     const missedSet = new Set<SyllabusArea>();
 
-    questions.forEach((q, qi) => {
+    const items = questions.map((q, qi) => {
       const m = q.marks ?? 2;
       max += m;
       areaDeltas[q.area].total += m;
-      const u = [...(answers[qi] || [])].sort((a, b) => a - b).join(',');
-      const a = [...q.ans].sort((x, y) => x - y).join(',');
-      if (u === a) {
+      const userSorted = [...(answers[qi] || [])].sort((a, b) => a - b);
+      const ansSorted = [...q.ans].sort((x, y) => x - y);
+      const isCorrect =
+        userSorted.length === ansSorted.length &&
+        userSorted.every((val, i) => val === ansSorted[i]);
+      if (isCorrect) {
         earned += m;
         areaDeltas[q.area].right += m;
       } else {
         missedSet.add(q.area);
       }
+      return { q, qi, userSorted, ansSorted, isCorrect, marks: m };
     });
 
     return {
@@ -94,18 +100,32 @@ export function DiagnosticModal({
       max,
       areaDeltas,
       missedAreas: Array.from(missedSet),
+      items,
     };
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (force = false) => {
+    if (!force && incompleteCount > 0) {
+      setConfirmIncomplete(true);
+      return;
+    }
     const outcome = computeOutcome();
-    onComplete(outcome);
+    onComplete({
+      earned: outcome.earned,
+      max: outcome.max,
+      areaDeltas: outcome.areaDeltas,
+      missedAreas: outcome.missedAreas,
+    });
+    setConfirmIncomplete(false);
+    setReviewFilter('all');
     setFinished(true);
   };
 
   const handleRestart = () => {
     setIdx(0);
     setAnswers(questions.map(() => []));
+    setConfirmIncomplete(false);
+    setReviewFilter('all');
     setFinished(false);
   };
 
@@ -119,9 +139,16 @@ export function DiagnosticModal({
       )[0]
     : 'C';
 
+  const missedItemsCount = summary ? summary.items.filter((it) => !it.isCorrect).length : 0;
+  const reviewItems = summary
+    ? reviewFilter === 'missed'
+      ? summary.items.filter((it) => !it.isCorrect)
+      : summary.items
+    : [];
+
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div className="bg-white rounded-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-900 text-white shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -131,7 +158,7 @@ export function DiagnosticModal({
                 ACCA MA (F2) 12-Question Baseline Diagnostic
               </div>
               <div className="text-[11px] text-slate-300">
-                2 questions per Syllabus Area A–F · Updates your Readiness Gauge &amp; Study Plan
+                2 syllabus-verified questions per Area A–F · Updates your Readiness Gauge &amp; Study Plan
               </div>
             </div>
           </div>
@@ -149,14 +176,14 @@ export function DiagnosticModal({
         <div className="flex-1 overflow-y-auto custom-scroll p-5 sm:p-6">
           {!finished && current ? (
             <div className="space-y-5">
-              {/* Progress Bar */}
-              <div className="space-y-1.5">
+              {/* Progress Bar & Question Navigator */}
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs tabular-nums">
                   <span className="font-semibold text-slate-900">
                     Question {idx + 1} of {questions.length} · Area {current.area}
                   </span>
-                  <span className="text-slate-500">
-                    {answeredCount}/{questions.length} answered
+                  <span className="text-slate-500 font-mono">
+                    {completedCount}/{questions.length} complete
                   </span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -165,12 +192,57 @@ export function DiagnosticModal({
                     style={{ width: `${((idx + 1) / questions.length) * 100}%` }}
                   />
                 </div>
+                <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 pt-0.5">
+                  {questions.map((q, qi) => {
+                    const ansLen = (answers[qi] || []).length;
+                    const isCurr = qi === idx;
+                    const isDone = ansLen === q.ans.length;
+                    const isPartial = ansLen > 0 && ansLen < q.ans.length;
+                    let pillCls =
+                      'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+                    if (isCurr) {
+                      pillCls = 'bg-[#C8102E] text-white border-[#C8102E] ring-2 ring-[#C8102E]/25';
+                    } else if (isDone) {
+                      pillCls = 'bg-slate-900 text-white border-slate-900';
+                    } else if (isPartial) {
+                      pillCls = 'bg-amber-100 text-amber-900 border-amber-300';
+                    }
+                    return (
+                      <button
+                        key={q.id ?? qi}
+                        type="button"
+                        onClick={() => {
+                          setIdx(qi);
+                          setConfirmIncomplete(false);
+                        }}
+                        title={`Q${qi + 1} · Area ${q.area}${isDone ? ' (Answered)' : isPartial ? ' (Select 2)' : ' (Unanswered)'}`}
+                        className={`h-7 rounded-md border font-mono text-[11px] font-bold tabular-nums transition-colors ${pillCls}`}
+                      >
+                        {qi + 1}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Question */}
-              <div className="space-y-1">
-                <div className="text-xs text-slate-500">
-                  {SYLLABUS_AREA_NAMES[current.area]} · {isMulti ? 'Select TWO' : 'Select ONE'}
+              {/* Question Header */}
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-500 font-medium">
+                    {SYLLABUS_AREA_NAMES[current.area]}
+                    {current.ref ? ` · ${current.ref}` : ''}
+                  </span>
+                  <span
+                    className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+                      isMulti
+                        ? 'bg-amber-50 text-amber-900 border border-amber-200'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}
+                  >
+                    {isMulti
+                      ? `Select TWO · ${selected.length}/${requiredCount} selected · Zero Partial Marking`
+                      : 'Select ONE · 2 marks'}
+                  </span>
                 </div>
                 <h4 className="font-display font-bold text-base text-slate-900 leading-snug">
                   {current.q}
@@ -181,6 +253,7 @@ export function DiagnosticModal({
               <div className="space-y-2">
                 {current.opts.map((opt, oi) => {
                   const chosen = selected.includes(oi);
+                  const limitReached = isMulti && !chosen && selected.length >= requiredCount;
                   return (
                     <button
                       key={oi}
@@ -189,12 +262,18 @@ export function DiagnosticModal({
                       className={`w-full text-left px-3.5 py-3 rounded-xl border text-sm font-medium flex items-center gap-3 transition-colors ${
                         chosen
                           ? 'border-[#C8102E] bg-[#FEF2F2] text-[#881337]'
-                          : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
+                          : limitReached
+                            ? 'border-slate-200 bg-slate-50/70 text-slate-400 cursor-not-allowed'
+                            : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
                       }`}
                     >
                       <span
                         className={`w-6 h-6 rounded-md font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
-                          chosen ? 'bg-[#C8102E] text-white' : 'bg-slate-100 text-slate-700'
+                          chosen
+                            ? 'bg-[#C8102E] text-white'
+                            : limitReached
+                              ? 'bg-slate-100 text-slate-400'
+                              : 'bg-slate-100 text-slate-700'
                         }`}
                       >
                         {LETTERS[oi]}
@@ -204,9 +283,39 @@ export function DiagnosticModal({
                   );
                 })}
               </div>
+
+              {isMulti && selected.length >= requiredCount && (
+                <p className="text-[11px] text-slate-500">
+                  2 options selected. Deselect an option first if you want to choose a different one.
+                </p>
+              )}
+
+              {/* Unanswered Guard Banner */}
+              {confirmIncomplete && incompleteCount > 0 && (
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                    <span>
+                      You still have{' '}
+                      <strong className="font-bold">
+                        {incompleteCount} unanswered or incomplete question{incompleteCount > 1 ? 's' : ''}
+                      </strong>
+                      . Use the question numbers above to complete them, or grade now (unanswered items score 0).
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSubmit(true)}
+                    className="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold shrink-0"
+                  >
+                    Grade Anyway
+                  </button>
+                </div>
+              )}
             </div>
           ) : summary ? (
             <div className="space-y-5 tabular-nums">
+              {/* Overall Score Summary */}
               <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div>
                   <div className="text-xs text-slate-500">Diagnostic Baseline Score</div>
@@ -276,12 +385,131 @@ export function DiagnosticModal({
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+              {/* Question-by-Question Answer Review */}
+              <div className="space-y-3 pt-2 border-t border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="font-display font-bold text-sm text-slate-900">
+                      Full Answer Review &amp; Worked Solutions
+                    </h4>
+                    <p className="text-[11px] text-slate-500">
+                      Verify every calculation and ACCA Examiner Trap below.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setReviewFilter('all')}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+                        reviewFilter === 'all'
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      All ({summary.items.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReviewFilter('missed')}
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+                        reviewFilter === 'missed'
+                          ? 'bg-[#C8102E] text-white border-[#C8102E]'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      Missed ({missedItemsCount})
+                    </button>
+                  </div>
+                </div>
+
+                {reviewItems.length === 0 ? (
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    Perfect 12/12 score — zero missed questions!
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {reviewItems.map(({ q, qi, userSorted, ansSorted, isCorrect, marks }) => (
+                      <div
+                        key={q.id ?? qi}
+                        className={`rounded-xl border p-4 space-y-2 ${
+                          isCorrect
+                            ? 'border-emerald-200 bg-emerald-50/20'
+                            : 'border-rose-200 bg-rose-50/20'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-1.5 font-semibold text-slate-900">
+                            {isCorrect ? (
+                              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                            ) : (
+                              <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                            )}
+                            <span>
+                              Q{qi + 1} · Area {q.area}
+                              {q.ref ? ` · ${q.ref}` : ''}
+                            </span>
+                          </div>
+                          <span
+                            className={`font-mono font-bold ${
+                              isCorrect ? 'text-emerald-700' : 'text-rose-700'
+                            }`}
+                          >
+                            {isCorrect ? `+${marks}/${marks}` : `0/${marks}`}
+                          </span>
+                        </div>
+
+                        <p className="text-sm font-semibold text-slate-900 leading-snug">{q.q}</p>
+
+                        <div className="grid sm:grid-cols-2 gap-2 text-xs">
+                          <div
+                            className={`px-3 py-2 rounded-lg border ${
+                              isCorrect
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                                : 'bg-rose-50 border-rose-200 text-rose-900'
+                            }`}
+                          >
+                            <span className="font-semibold">Your answer: </span>
+                            {userSorted.length > 0
+                              ? userSorted
+                                  .map((o) => `${LETTERS[o]} (${q.opts[o]})`)
+                                  .join(' & ')
+                              : 'No answer selected'}
+                          </div>
+                          <div className="px-3 py-2 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-950">
+                            <span className="font-semibold">Correct answer: </span>
+                            {ansSorted.map((o) => `${LETTERS[o]} (${q.opts[o]})`).join(' & ')}
+                          </div>
+                        </div>
+
+                        <p className="text-xs text-slate-700 leading-relaxed">
+                          <span className="font-semibold text-slate-900">Worked Solution: </span>
+                          {q.exp}
+                        </p>
+
+                        {q.trap && (
+                          <div className="text-xs text-amber-950 bg-amber-50 border border-amber-200/80 rounded-lg px-3 py-2 flex items-start gap-2">
+                            <AlertTriangle className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
+                            <span>
+                              <span className="font-semibold">ACCA Examiner Trap: </span>
+                              {q.trap}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Action Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="text-xs font-semibold text-slate-600 hover:text-slate-900"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
                 >
+                  <RotateCcw className="w-3.5 h-3.5" />
                   Retake Diagnostic
                 </button>
                 <div className="flex items-center gap-2">
@@ -315,32 +543,40 @@ export function DiagnosticModal({
             <button
               type="button"
               disabled={idx === 0}
-              onClick={() => setIdx((i) => Math.max(0, i - 1))}
+              onClick={() => {
+                setIdx((i) => Math.max(0, i - 1));
+                setConfirmIncomplete(false);
+              }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 text-xs font-semibold text-slate-800"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Previous
             </button>
 
-            {idx < questions.length - 1 ? (
-              <button
-                type="button"
-                onClick={() => setIdx((i) => Math.min(questions.length - 1, i + 1))}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-[#C8102E] text-white text-xs font-semibold transition-colors"
-              >
-                Next Question
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleSubmit}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
-              >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Grade Baseline Diagnostic
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              {idx < questions.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIdx((i) => Math.min(questions.length - 1, i + 1));
+                    setConfirmIncomplete(false);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-[#C8102E] text-white text-xs font-semibold transition-colors"
+                >
+                  Next Question
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleSubmit(false)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Grade Baseline Diagnostic
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>

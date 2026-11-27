@@ -152,6 +152,30 @@ export interface ChatImageAttachment {
   previewUrl: string;
 }
 
+export type DiagramKey =
+  | 'anthony_hierarchy'
+  | 'data_classification'
+  | 'cost_behaviour'
+  | 'sampling_methods'
+  | 'high_low_regression'
+  | 'normal_curve'
+  | 'eoq_sawtooth'
+  | 'ac_vs_mc'
+  | 'process_costing'
+  | 'budget_master_flow'
+  | 'npv_irr_curve'
+  | 'variance_tree'
+  | 'roi_ri_bsc'
+  | 'vfm_3es';
+
+export interface CustomDiagramSpec {
+  type: 'flow' | 'compare';
+  title: string;
+  caption?: string;
+  steps?: Array<{ label: string; detail: string }>;
+  columns?: Array<{ heading: string; points: string[] }>;
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'ai';
@@ -161,6 +185,8 @@ export interface ChatMessage {
   aiMark?: AiMarkResult | null;
   scenarioCallout?: string;
   showCostBehaviourDiagram?: boolean;
+  diagramKey?: DiagramKey | null;
+  customDiagram?: CustomDiagramSpec | null;
   isStreaming?: boolean;
   isError?: boolean;
 }

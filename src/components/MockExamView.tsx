@@ -36,13 +36,19 @@ interface MockExamViewProps {
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 function buildMockPaper(): MockItem[] {
-  const secA: MockItem[] = EXAM_KIT_BANK.slice(0, 10).map((q) => ({
-    ...q,
-    section: 'Section A · Objective Test (2 Marks)',
-    marks: 2,
-    area: q.area || 'A',
-    scenario: '',
-  }));
+  const secAIds = ['kA1', 'kA3', 'kB2', 'kB3', 'kC2', 'kC5', 'kD1', 'kD2', 'kE1', 'kF1'];
+  const pickedSecA = secAIds
+    .map((id) => EXAM_KIT_BANK.find((q) => q.id === id))
+    .filter((q): q is QuizQuestion => Boolean(q));
+  const secA: MockItem[] = (pickedSecA.length === 10 ? pickedSecA : EXAM_KIT_BANK.slice(0, 10)).map(
+    (q) => ({
+      ...q,
+      section: 'Section A · Objective Test (2 Marks)',
+      marks: 2,
+      area: q.area || 'A',
+      scenario: '',
+    })
+  );
 
   const mtqKeys = ['horizon', 'apex', 'nfs'] as const;
   const secB: MockItem[] = [];
@@ -156,14 +162,15 @@ export function MockExamView({
 
   const toggleAnswer = (optIdx: number) => {
     const q = questions[currentIdx];
-    const isMulti = q.type === 'multi' || q.ans.length > 1;
+    const required = q.ans.length;
+    const isMulti = q.type === 'multi' || required > 1;
     setAnswers((prev) =>
       prev.map((curr, idx) => {
         if (idx !== currentIdx) return curr;
         if (isMulti) {
-          return curr.includes(optIdx)
-            ? curr.filter((x) => x !== optIdx)
-            : [...curr, optIdx];
+          if (curr.includes(optIdx)) return curr.filter((x) => x !== optIdx);
+          if (curr.length >= required) return curr;
+          return [...curr, optIdx];
         }
         return [optIdx];
       })

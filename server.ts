@@ -118,8 +118,10 @@ async function startServer() {
     res.flushHeaders?.();
 
     let closed = false;
-    req.on('close', () => {
-      closed = true;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        closed = true;
+      }
     });
 
     const writeEvent = (event: string, data: unknown) => {
