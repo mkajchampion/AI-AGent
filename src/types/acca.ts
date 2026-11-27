@@ -187,6 +187,7 @@ export interface ChatMessage {
   showCostBehaviourDiagram?: boolean;
   diagramKey?: DiagramKey | null;
   customDiagram?: CustomDiagramSpec | null;
+  isDeepDive?: boolean;
   isStreaming?: boolean;
   isError?: boolean;
 }

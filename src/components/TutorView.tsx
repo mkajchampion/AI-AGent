@@ -18,6 +18,7 @@ import {
   PenTool,
   CheckCircle2,
   AlertTriangle,
+  Sigma,
 } from 'lucide-react';
 import {
   ESSENTIAL_READING_BANK,
@@ -90,6 +91,7 @@ export function TutorView({
   pendingAction,
 }: TutorViewProps) {
   const [mode, setMode] = useState<TutorMode>('explain');
+  const [deepDive, setDeepDive] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MSG]);
   const [inputValue, setInputValue] = useState('');
   const [attachment, setAttachment] = useState<ChatImageAttachment | null>(null);
@@ -265,7 +267,12 @@ export function TutorView({
 
   const sendPrompt = async (
     customText?: string,
-    options?: { areaOverride?: SyllabusArea; modeOverride?: TutorMode; drillId?: string }
+    options?: {
+      areaOverride?: SyllabusArea;
+      modeOverride?: TutorMode;
+      drillId?: string;
+      deepDiveOverride?: boolean;
+    }
   ) => {
     const text = (customText ?? inputValue).trim();
     const imgCopy = customText ? null : attachment;
@@ -278,6 +285,7 @@ export function TutorView({
 
     const effectiveArea: SyllabusFilter = options?.areaOverride ?? selectedArea;
     const effectiveMode: TutorMode = options?.modeOverride ?? mode;
+    const effectiveDeepDive: boolean = options?.deepDiveOverride ?? deepDive;
     const userMsgId = `u-${Date.now()}`;
     const aiMsgId = `a-${Date.now() + 1}`;
     const inferredDiagram = inferDiagramKey(text, options?.drillId);
@@ -304,6 +312,7 @@ export function TutorView({
         role: 'ai',
         text: '',
         isStreaming: true,
+        isDeepDive: effectiveDeepDive,
         diagramKey: inferredDiagram,
       },
     ]);
@@ -326,6 +335,7 @@ export function TutorView({
             message: text,
             mode: 'mark',
             area: selectedArea,
+            deepDive: effectiveDeepDive,
             history: historyPayload,
             image: imgCopy
               ? { mimeType: imgCopy.mimeType, base64Data: imgCopy.base64Data }
@@ -364,6 +374,7 @@ export function TutorView({
         message: text,
         mode: effectiveMode,
         area: effectiveArea,
+        deepDive: effectiveDeepDive,
         history: historyPayload,
         image: imgCopy
           ? { mimeType: imgCopy.mimeType, base64Data: imgCopy.base64Data }
@@ -513,6 +524,55 @@ export function TutorView({
               {m.label}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* Deep Dive Mathematical Breakdown Toggle */}
+      <div className="pt-4 border-t border-slate-200">
+        <div
+          className={`p-3 rounded-xl border transition-colors ${
+            deepDive
+              ? 'bg-[#FEF2F2] border-[#C8102E]/40'
+              : 'bg-slate-50 border-slate-200'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <Sigma
+                className={`w-4 h-4 shrink-0 ${
+                  deepDive ? 'text-[#C8102E]' : 'text-slate-600'
+                }`}
+              />
+              <span className="text-xs font-bold text-slate-900">Deep Dive Math</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={deepDive}
+              aria-label="Toggle Deep Dive mathematical breakdowns"
+              onClick={() => {
+                const next = !deepDive;
+                setDeepDive(next);
+                onToast(
+                  next
+                    ? 'Deep Dive ON — step-by-step costing & variance algebra enabled'
+                    : 'Deep Dive OFF — standard concise tutoring'
+                );
+              }}
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#C8102E]/30 ${
+                deepDive ? 'bg-[#C8102E]' : 'bg-slate-300'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-sm transition-transform ${
+                  deepDive ? 'translate-x-4.5' : 'translate-x-1'
+                }`}
+              />
+            </button>
+          </div>
+          <p className="mt-1.5 text-[11px] leading-snug text-slate-600">
+            Step-by-step costing &amp; variance formulas, intermediate anchor checks, and ACCA reconciliation proofs.
+          </p>
         </div>
       </div>
 
@@ -679,6 +739,36 @@ export function TutorView({
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              role="switch"
+              aria-checked={deepDive}
+              onClick={() => {
+                const next = !deepDive;
+                setDeepDive(next);
+                onToast(
+                  next
+                    ? 'Deep Dive ON — step-by-step costing & variance algebra enabled'
+                    : 'Deep Dive OFF — standard concise tutoring'
+                );
+              }}
+              title="Toggle step-by-step ACCA MA costing & variance mathematical breakdowns"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap ${
+                deepDive
+                  ? 'bg-[#C8102E] border-[#C8102E] text-white'
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
+              }`}
+            >
+              <Sigma className="w-3.5 h-3.5" />
+              <span>Deep Dive</span>
+              <span
+                className={`text-[10px] font-mono uppercase px-1 py-0.5 rounded ${
+                  deepDive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'
+                }`}
+              >
+                {deepDive ? 'ON' : 'OFF'}
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={() => setMobileControlsOpen((o) => !o)}
               className="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700"
             >
@@ -738,6 +828,13 @@ export function TutorView({
                 </div>
               ) : (
                 <div className="max-w-[94%] w-full bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-4 sm:p-5 space-y-3">
+                  {msg.isDeepDive && (
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FEF2F2] border border-[#C8102E]/25 text-[#9F1239] text-[11px] font-semibold">
+                      <Sigma className="w-3.5 h-3.5" />
+                      <span>Deep Dive · Step-by-Step ACCA MA Mathematical Breakdown</span>
+                    </div>
+                  )}
+
                   {msg.scenarioCallout && (
                     <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
                       <div className="font-semibold text-slate-900">Section B Case Scenario (10 Marks)</div>
@@ -763,7 +860,11 @@ export function TutorView({
                   ) : msg.isStreaming && !msg.text ? (
                     <div className="flex items-center gap-2 text-xs text-slate-500">
                       <Loader2 className="w-4 h-4 animate-spin text-[#C8102E]" />
-                      <span>Preparing ACCA MA Examiner explanation...</span>
+                      <span>
+                        {msg.isDeepDive
+                          ? 'Computing step-by-step ACCA MA mathematical breakdown & reconciliation proof...'
+                          : 'Preparing ACCA MA Examiner explanation...'}
+                      </span>
                     </div>
                   ) : (
                     <>
@@ -872,6 +973,21 @@ export function TutorView({
                       >
                         <Zap className="w-3.5 h-3.5" />
                         Quiz me on this
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isSending}
+                        onClick={() => {
+                          setDeepDive(true);
+                          void sendPrompt(
+                            'Give me a full Deep Dive step-by-step mathematical breakdown of the costing or variance calculations in your previous reply, showing every formula, intermediate anchor figure, calculation table, and reconciliation proof aligned strictly to the ACCA MA syllabus.',
+                            { deepDiveOverride: true, modeOverride: 'solver' }
+                          );
+                        }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#9F1239] hover:bg-rose-50 transition-colors"
+                      >
+                        <Sigma className="w-3.5 h-3.5" />
+                        Deep dive math
                       </button>
                       <button
                         type="button"

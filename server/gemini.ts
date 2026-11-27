@@ -30,6 +30,7 @@ export interface TutorRequestPayload {
   area: SyllabusArea;
   history: HistoryTurn[];
   image?: TutorImageInput | null;
+  deepDive?: boolean;
 }
 
 export interface QuestionLabRequestPayload {
@@ -171,12 +172,15 @@ export function validateTutorRequest(body: unknown): TutorRequestPayload {
     }
   }
 
+  const deepDive = raw.deepDive === true;
+
   return {
     message: rawMessage || 'Solve this ACCA MA question screenshot step-by-step and highlight any examiner trap.',
     mode,
     area,
     history,
     image,
+    deepDive,
   };
 }
 
@@ -198,17 +202,31 @@ const MODE_DIRECTIVES: Record<TutorMode, string> = {
 function buildSystemInstruction(
   mode: TutorMode,
   area: SyllabusArea,
-  userMessage = ''
+  userMessage = '',
+  deepDive = false
 ): string {
   const areaGrounding = getAreaGroundingBrief(area);
   const sqliteRag = userMessage ? getTutorRagContext(userMessage, area) : '';
+  const deepDiveDirective = deepDive
+    ? `
+DEEP DIVE MATHEMATICAL BREAKDOWN MODE (ACTIVE — STRICT ACCA MA SYLLABUS ALIGNMENT):
+The student toggled **Deep Dive** ON. Deliver an exhaustive, crystal-clear, step-by-step mathematical breakdown of every costing, budgeting, DCF, or variance calculation involved — skipping ZERO algebraic steps:
+- **Step 1 · Data Extraction & ACCA Rule Audit**: List every given figure with exact units and explicitly verify syllabus boundaries:
+  • Costing (Area C): Distinguish Prime Cost (DM + DL + Direct Exp) vs Production OH vs Non-Production OH; predetermined OAR = Budgeted Fixed OH ÷ Budgeted Activity; Over/Under Absorption = (Actual Activity × OAR) − Actual OH; AC vs MC Profit Difference = Δ Inventory Units × Fixed OAR; Process Costing Cost/Expected Unit = (Input Cost − Normal Loss Scrap) ÷ Expected Output (Abnormal Gain debited with lost scrap value); Joint Costs net of by-product revenue before apportionment; Mark-up on cost (× (1 + m)) vs Margin on selling price (÷ (1 − m)).
+  • Variances (Area E): Flex all variable standards strictly to ACTUAL production volume. Direct Material Price uses quantity PURCHASED (unless closing inventory is valued at actual); Material Usage uses quantity USED vs standard quantity for actual output. Direct Labour Rate uses Hours PAID; Idle Time = Idle Hours × Standard Rate (always Adverse); Labour Efficiency uses Hours WORKED vs standard hours for actual output. Under Standard Marginal Costing: Sales Volume Variance uses Standard CONTRIBUTION/unit and there is ONLY a Fixed OH Expenditure Variance (NO Fixed OH Volume/Capacity/Efficiency variances!). Under Standard Absorption Costing: Sales Volume Variance uses Standard PROFIT/unit and Fixed OH Volume = Capacity + Efficiency. Working backwards: Budgeted Profit = Actual Profit + Adverse Variances − Favourable Variances.
+  • Forecasting, DCF & Performance (Areas B, D, F): High-Low picks highest/lowest ACTIVITY (strip stepped fixed costs first); Normal Z uses σ = √Variance and Page 4 symmetry (0.5000); Cash Budgets & NPV exclude non-cash depreciation, profit/loss on disposal, sunk costs & apportioned fixed OH; IRR double-negative denominator NPV_a − (−NPV_b); ROI & RI use Controllable Profit (excluding uncontrollable head office apportionments).
+- **Step 2 · Intermediate Anchor Calculations**: Compute and clearly box/bold every intermediate anchor (OAR, FOAR, flexed standard kg/hrs, expected output, contribution/unit, notional interest) BEFORE plugging into final formulas.
+- **Step 3 · Line-by-Line Mathematical Derivation Table**: Show a clean markdown table with columns: \`| Step / Component | ACCA Formula | Substituted Numbers | Result & Sign (F/A) |\`.
+- **Step 4 · Algebraic Cross-Check / Reconciliation Proof**: Prove the numbers tie out (e.g., Price + Usage = Total Material Variance; Rate + Idle + Efficiency = Total Labour Variance; Capacity + Efficiency = Fixed OH Volume Variance; AC Profit − MC Profit = Δ Inventory × FOAR; Budgeted Profit + Fav − Adv = Actual Profit).
+- **Step 5 · Plain-English Intuition & ACCA Examiner Trap**: Explain in 2 simple sentences *why* the math behaves this way, flag the #1 exam trap in a > blockquote, include a visual [DIAGRAM: ...] tag, and end with 1–2 clickable verification MCQs in the fenced json block.
+`
+    : '';
   return `You are a friendly, world-class Senior ACCA MA (F2) Examiner & Tutor who excels at explaining accounting concepts so simply that ANYONE can understand them on the first read.
-Active Coaching Mode: ${mode.toUpperCase()} — ${MODE_DIRECTIVES[mode]}
+Active Coaching Mode: ${mode.toUpperCase()}${deepDive ? ' + DEEP DIVE MATH' : ''} — ${MODE_DIRECTIVES[mode]}
 Syllabus Focus: ${area === 'ALL' ? 'All Areas (A to F)' : `Area ${area}`}
 
 ${areaGrounding}
-${sqliteRag ? `\n${sqliteRag}\n` : ''}
-
+${sqliteRag ? `\n${sqliteRag}\n` : ''}${deepDiveDirective}
 STRICT ACCA MA PEDAGOGICAL, SIMPLICITY & VISUAL DIAGRAM RULES:
 1. SIMPLE, BEGINNER-FIRST EXPLANATION:
    - Never jump straight into dry textbook jargon. Start every explanation with a relatable 1–2 sentence everyday analogy (like running a bakery, driving a car, or managing a coffee shop).
@@ -263,7 +281,8 @@ function buildContents(payload: TutorRequestPayload): Content[] {
   return contents;
 }
 
-function pickThinkingLevel(mode: TutorMode): ThinkingLevel {
+function pickThinkingLevel(mode: TutorMode, deepDive = false): ThinkingLevel {
+  if (deepDive) return ThinkingLevel.HIGH;
   return mode === 'solver' || mode === 'diagnostic' || mode === 'mark'
     ? ThinkingLevel.MEDIUM
     : ThinkingLevel.LOW;
@@ -272,10 +291,11 @@ function pickThinkingLevel(mode: TutorMode): ThinkingLevel {
 function getCacheKey(payload: TutorRequestPayload): string | null {
   if (payload.image || payload.history.length > 0) return null;
   return LruTtlCache.makeKey({
-    kbVersion: 'acca-master-sqlite-v3-visual',
+    kbVersion: 'acca-master-sqlite-v4-deepdive',
     model: MODEL_NAME,
     mode: payload.mode,
     area: payload.area,
+    deepDive: payload.deepDive === true,
     message: payload.message.toLowerCase(),
   });
 }
@@ -360,8 +380,13 @@ export async function generateTutorReply(
         model,
         contents: buildContents(payload),
         config: {
-          systemInstruction: buildSystemInstruction(payload.mode, payload.area, payload.message),
-          thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode) },
+          systemInstruction: buildSystemInstruction(
+            payload.mode,
+            payload.area,
+            payload.message,
+            payload.deepDive === true
+          ),
+          thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode, payload.deepDive === true) },
         },
       })
     );
@@ -412,8 +437,13 @@ export async function streamTutorReply(
         model,
         contents: buildContents(payload),
         config: {
-          systemInstruction: buildSystemInstruction(payload.mode, payload.area, payload.message),
-          thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode) },
+          systemInstruction: buildSystemInstruction(
+            payload.mode,
+            payload.area,
+            payload.message,
+            payload.deepDive === true
+          ),
+          thinkingConfig: { thinkingLevel: pickThinkingLevel(payload.mode, payload.deepDive === true) },
         },
       })
     );
