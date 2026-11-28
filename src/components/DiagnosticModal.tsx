@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   X,
   CheckCircle2,
@@ -8,13 +8,34 @@ import {
   AlertTriangle,
   SearchCheck,
   RotateCcw,
+  Shuffle,
+  Loader2,
+  Fingerprint,
 } from 'lucide-react';
 import { BASELINE_DIAGNOSTIC_BANK, SYLLABUS_AREA_NAMES } from '../data/accaData';
-import type { AreaStatsMap, SyllabusArea } from '../types/acca';
+import type { AreaStatsMap, QuizQuestion, SyllabusArea } from '../types/acca';
 import { createEmptyAreaStats, SYLLABUS_AREAS } from '../utils/progressMetrics';
+
+interface PersonalizedDiagnosticQuestion extends QuizQuestion {
+  id: string;
+  area: SyllabusArea;
+  templateId?: string;
+  source?: 'parametric' | 'sqlite_bank' | 'acca_conceptual';
+}
+
+interface DiagnosticApiResponse {
+  setCode: string;
+  attempt: number;
+  generatedFor: string;
+  generatedAtIso: string;
+  uniqueSeedHash: string;
+  questions: PersonalizedDiagnosticQuestion[];
+}
 
 interface DiagnosticModalProps {
   open: boolean;
+  userKey: string;
+  studentName?: string;
   onClose: () => void;
   onComplete: (result: {
     earned: number;
@@ -27,24 +48,145 @@ interface DiagnosticModalProps {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
+function getAttemptStorageKey(userKey: string): string {
+  return `acca_ma_diag_attempt_${userKey}`;
+}
+
+function getSeenStorageKey(userKey: string): string {
+  return `acca_ma_diag_seen_${userKey}`;
+}
+
+function readStoredAttempt(userKey: string): number {
+  try {
+    const raw = localStorage.getItem(getAttemptStorageKey(userKey));
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1;
+  } catch {
+    return 1;
+  }
+}
+
+function saveStoredAttempt(userKey: string, attempt: number): void {
+  try {
+    localStorage.setItem(getAttemptStorageKey(userKey), String(attempt));
+  } catch {
+    // ignore storage quota issues
+  }
+}
+
+function readSeenTemplateIds(userKey: string): string[] {
+  try {
+    const raw = localStorage.getItem(getSeenStorageKey(userKey));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((x): x is string => typeof x === 'string').slice(-36)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function appendSeenTemplateIds(userKey: string, ids: string[]): void {
+  try {
+    const existing = readSeenTemplateIds(userKey);
+    const merged = [...existing, ...ids.filter(Boolean)].slice(-36);
+    localStorage.setItem(getSeenStorageKey(userKey), JSON.stringify(merged));
+  } catch {
+    // ignore storage quota issues
+  }
+}
+
 export function DiagnosticModal({
   open,
+  userKey,
+  studentName,
   onClose,
   onComplete,
   onPracticeArea,
 }: DiagnosticModalProps) {
-  const questions = BASELINE_DIAGNOSTIC_BANK;
+  const [questions, setQuestions] = useState<PersonalizedDiagnosticQuestion[]>([]);
+  const [setCode, setSetCode] = useState<string>('');
+  const [attemptNum, setAttemptNum] = useState<number>(() => readStoredAttempt(userKey));
+  const [loadedForKey, setLoadedForKey] = useState<string>('');
+  const [loading, setLoading] = useState<boolean>(false);
+
   const [idx, setIdx] = useState(0);
-  const [answers, setAnswers] = useState<number[][]>(() => questions.map(() => []));
+  const [answers, setAnswers] = useState<number[][]>([]);
   const [finished, setFinished] = useState(false);
   const [confirmIncomplete, setConfirmIncomplete] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'missed'>('all');
+
+  const fetchPersonalizedSet = useCallback(
+    async (targetAttempt: number, extraExcludeIds: string[] = []) => {
+      setLoading(true);
+      try {
+        const seen = readSeenTemplateIds(userKey);
+        const excludeIds = Array.from(new Set([...seen, ...extraExcludeIds])).slice(-48);
+        const resp = await fetch('/api/diagnostic/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userKey,
+            studentName: studentName || 'ACCA Candidate',
+            attempt: targetAttempt,
+            excludeIds,
+          }),
+        });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const data = (await resp.json()) as DiagnosticApiResponse;
+        if (!Array.isArray(data.questions) || data.questions.length === 0) {
+          throw new Error('Empty question set');
+        }
+        setQuestions(data.questions);
+        setSetCode(data.setCode);
+        setAttemptNum(data.attempt);
+        setLoadedForKey(`${userKey}::${data.attempt}`);
+        saveStoredAttempt(userKey, data.attempt);
+        setAnswers(data.questions.map(() => []));
+        setIdx(0);
+        setConfirmIncomplete(false);
+        setReviewFilter('all');
+        setFinished(false);
+      } catch {
+        // Resilient offline fallback so the diagnostic always works
+        const fallback = BASELINE_DIAGNOSTIC_BANK.map((q, i) => ({
+          ...q,
+          id: q.id || `fallback_${i}`,
+        }));
+        setQuestions(fallback);
+        setSetCode(`DIAG-LOCAL-${String(targetAttempt).padStart(2, '0')}`);
+        setAttemptNum(targetAttempt);
+        setLoadedForKey(`${userKey}::${targetAttempt}`);
+        setAnswers(fallback.map(() => []));
+        setIdx(0);
+        setConfirmIncomplete(false);
+        setReviewFilter('all');
+        setFinished(false);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [studentName, userKey]
+  );
+
+  // Load a personalized set when the modal opens or when the signed-in user changes
+  useEffect(() => {
+    if (!open) return;
+    const savedAttempt = readStoredAttempt(userKey);
+    const expectedKey = `${userKey}::${savedAttempt}`;
+    if (loadedForKey !== expectedKey || questions.length === 0) {
+      void fetchPersonalizedSet(savedAttempt);
+    }
+  }, [open, userKey, loadedForKey, questions.length, fetchPersonalizedSet]);
 
   if (!open) return null;
 
   const current = questions[idx];
   const requiredCount = current ? current.ans.length : 1;
-  const isMulti = current && (current.type === 'multi' || requiredCount > 1);
+  const isMulti = Boolean(current && (current.type === 'multi' || requiredCount > 1));
   const selected = answers[idx] || [];
 
   const completedCount = questions.filter(
@@ -110,6 +252,12 @@ export function DiagnosticModal({
       return;
     }
     const outcome = computeOutcome();
+    // Remember seen template IDs so the student's next retake receives unseen questions
+    const completedTemplateIds = questions
+      .map((q) => q.templateId || q.id)
+      .filter((id): id is string => Boolean(id));
+    appendSeenTemplateIds(userKey, completedTemplateIds);
+
     onComplete({
       earned: outcome.earned,
       max: outcome.max,
@@ -121,12 +269,13 @@ export function DiagnosticModal({
     setFinished(true);
   };
 
-  const handleRestart = () => {
-    setIdx(0);
-    setAnswers(questions.map(() => []));
-    setConfirmIncomplete(false);
-    setReviewFilter('all');
-    setFinished(false);
+  const handleGenerateFreshSet = () => {
+    const currentTemplateIds = questions
+      .map((q) => q.templateId || q.id)
+      .filter((id): id is string => Boolean(id));
+    appendSeenTemplateIds(userKey, currentTemplateIds);
+    const nextAttempt = attemptNum + 1;
+    void fetchPersonalizedSet(nextAttempt, currentTemplateIds);
   };
 
   const summary = finished ? computeOutcome() : null;
@@ -154,27 +303,61 @@ export function DiagnosticModal({
           <div className="flex items-center gap-2.5 min-w-0">
             <SearchCheck className="w-5 h-5 text-[#FB7185] shrink-0" />
             <div className="min-w-0">
-              <div className="font-display font-bold text-sm truncate">
-                ACCA MA (F2) 12-Question Baseline Diagnostic
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display font-bold text-sm truncate">
+                  ACCA MA (F2) 12-Question Baseline Diagnostic
+                </span>
+                {setCode && (
+                  <span
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] font-semibold text-rose-200"
+                    title="Unique personalized question set generated for your profile"
+                  >
+                    <Fingerprint className="w-3 h-3 text-[#FB7185]" />
+                    {setCode}
+                  </span>
+                )}
               </div>
-              <div className="text-[11px] text-slate-300">
-                2 syllabus-verified questions per Area A–F · Updates your Readiness Gauge &amp; Study Plan
+              <div className="text-[11px] text-slate-300 truncate">
+                Unique set for {studentName || 'Candidate'} · 2 syllabus-verified questions per Area A–F
               </div>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
-            aria-label="Close diagnostic"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {!finished && !loading && (
+              <button
+                type="button"
+                onClick={handleGenerateFreshSet}
+                title="Generate a fresh unique set of 12 ACCA MA questions"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-[11px] font-semibold transition-colors"
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">New Set</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+              aria-label="Close diagnostic"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto custom-scroll p-5 sm:p-6">
-          {!finished && current ? (
+          {loading ? (
+            <div className="py-16 flex flex-col items-center justify-center gap-3 text-slate-600">
+              <Loader2 className="w-6 h-6 animate-spin text-[#C8102E]" />
+              <div className="text-sm font-semibold text-slate-800">
+                Building your personalized 12-question ACCA MA diagnostic...
+              </div>
+              <p className="text-xs text-slate-500">
+                Generating unique scenarios, numbers, and verified syllabus checks for Areas A–F.
+              </p>
+            </div>
+          ) : !finished && current ? (
             <div className="space-y-5">
               {/* Progress Bar & Question Navigator */}
               <div className="space-y-2.5">
@@ -318,7 +501,9 @@ export function DiagnosticModal({
               {/* Overall Score Summary */}
               <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div>
-                  <div className="text-xs text-slate-500">Diagnostic Baseline Score</div>
+                  <div className="text-xs text-slate-500">
+                    Diagnostic Baseline Score {setCode ? `· ${setCode}` : ''}
+                  </div>
                   <div className="font-display text-3xl font-extrabold text-slate-900">
                     {pct}%{' '}
                     <span className="text-sm font-mono font-semibold text-slate-500">
@@ -506,11 +691,11 @@ export function DiagnosticModal({
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
                 <button
                   type="button"
-                  onClick={handleRestart}
+                  onClick={handleGenerateFreshSet}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Retake Diagnostic
+                  Retake with Fresh Questions
                 </button>
                 <div className="flex items-center gap-2">
                   <button
@@ -538,7 +723,7 @@ export function DiagnosticModal({
         </div>
 
         {/* Footer Navigation (only during quiz) */}
-        {!finished && (
+        {!finished && !loading && questions.length > 0 && (
           <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
             <button
               type="button"

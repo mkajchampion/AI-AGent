@@ -25,6 +25,7 @@ import {
   lookupOfficialMathTables,
   searchKnowledgeBase,
 } from './server/knowledgeDb.ts';
+import { generatePersonalizedDiagnostic } from './server/diagnosticEngine.ts';
 import {
   addStoredUserAttempt,
   ADMIN_EMAIL,
@@ -337,6 +338,42 @@ async function startServer() {
       });
       res.setHeader('Cache-Control', 'no-store');
       res.json(pack);
+    } catch (err) {
+      const mapped = mapUpstreamError(err);
+      res.status(mapped.status).json({ error: mapped.message });
+    }
+  });
+
+  // Personalized per-user 12-question Baseline Diagnostic generator (2 unique questions per Area A–F)
+  app.post('/api/diagnostic/generate', (req, res) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const userKey =
+        typeof body.userKey === 'string' && body.userKey.trim().length > 0
+          ? body.userKey.trim().slice(0, 128)
+          : `guest-${req.ip || 'local'}-${Date.now()}`;
+      const studentName =
+        typeof body.studentName === 'string' ? body.studentName.trim().slice(0, 60) : undefined;
+      const rawAttempt = Number(body.attempt);
+      const attempt =
+        Number.isFinite(rawAttempt) && rawAttempt >= 1 && rawAttempt <= 9999
+          ? Math.floor(rawAttempt)
+          : 1;
+      const excludeIds = Array.isArray(body.excludeIds)
+        ? body.excludeIds
+            .filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 100)
+            .slice(0, 80)
+        : [];
+
+      const diagnostic = generatePersonalizedDiagnostic({
+        userKey,
+        studentName,
+        attempt,
+        excludeIds,
+      });
+
+      res.setHeader('Cache-Control', 'private, no-store');
+      res.json(diagnostic);
     } catch (err) {
       const mapped = mapUpstreamError(err);
       res.status(mapped.status).json({ error: mapped.message });

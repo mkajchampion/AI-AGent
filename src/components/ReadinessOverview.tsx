@@ -6,6 +6,8 @@ import {
   Flame,
   TrendingUp,
   SearchCheck,
+  AlertTriangle,
+  PenTool,
 } from 'lucide-react';
 import { SYLLABUS_AREA_NAMES } from '../data/accaData';
 import type { StudyProgressState, SyllabusArea } from '../types/acca';
@@ -23,8 +25,27 @@ interface ReadinessOverviewProps {
   onPracticeArea: (area: SyllabusArea) => void;
   onStartDiagnostic: () => void;
   onUpdateExamDate: (isoDate: string) => void;
+  onStartAiMarking?: (area: SyllabusArea) => void;
   compact?: boolean;
 }
+
+const AREA_SHORT_LABELS: Record<SyllabusArea, string> = {
+  A: 'Costing',
+  B: 'Stats',
+  C: 'Techniques',
+  D: 'Budgeting',
+  E: 'Variances',
+  F: 'Performance',
+};
+
+const AREA_EXAM_WEIGHTS: Record<SyllabusArea, number> = {
+  A: 10,
+  B: 15,
+  C: 25,
+  D: 20,
+  E: 15,
+  F: 15,
+};
 
 function getGreeting(): string {
   const hr = new Date().getHours();
@@ -39,20 +60,29 @@ export function ReadinessOverview({
   onPracticeArea,
   onStartDiagnostic,
   onUpdateExamDate,
+  onStartAiMarking,
   compact = false,
 }: ReadinessOverviewProps) {
   const [editingDate, setEditingDate] = useState(false);
   const readiness = computeReadinessScore(progress);
   const weeklyDelta = readiness - progress.weekStartReadiness;
   const priority = findPriorityArea(progress);
+  const [inspectedArea, setInspectedArea] = useState<SyllabusArea | null>(null);
   const daysLeft = getDaysUntilExam(progress.examDate);
   const abovePass = readiness >= 50;
+  const ptsToPass = Math.max(0, 50 - readiness);
 
-  // SVG semi-open circular gauge geometry (260° sweep centered so 50% sits cleanly at 12 o'clock)
-  const radius = 68;
-  const cx = 90;
-  const cy = 90;
-  const totalSweep = 260;
+  const activeArea = inspectedArea ?? priority.area;
+  const activePct = getAreaPercentage(progress.areaStats, activeArea);
+  const activeStat = progress.areaStats[activeArea];
+
+  // Precision 220° arc gauge centered cleanly with zero text-to-arc overlap
+  // Angle 0° = 12 o'clock (exact 50% pass line); sweep from -110° (0%) to +110° (100%)
+  const cx = 110;
+  const cy = 108;
+  const radius = 76;
+  const startAngle = -110;
+  const totalSweep = 220;
 
   const polarToCartesian = (angleDeg: number, r = radius) => {
     const rad = ((angleDeg - 90) * Math.PI) / 180;
@@ -66,12 +96,11 @@ export function ReadinessOverview({
     return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
   };
 
-  const centeredStart = -130;
-  const centeredTrack = describeArc(centeredStart, centeredStart + totalSweep);
-  const centeredValEnd = centeredStart + (Math.max(2, readiness) / 100) * totalSweep;
-  const centeredValPath = describeArc(centeredStart, centeredValEnd);
-  const passOuter = polarToCartesian(0, radius + 9);
-  const passInner = polarToCartesian(0, radius - 9);
+  const trackPath = describeArc(startAngle, startAngle + totalSweep);
+  const valAngleEnd = startAngle + (Math.max(1.5, readiness) / 100) * totalSweep;
+  const valuePath = describeArc(startAngle, valAngleEnd);
+  const passOuter = polarToCartesian(0, radius + 10);
+  const passInner = polarToCartesian(0, radius - 10);
 
   const gaugeColor = abovePass ? '#059669' : readiness >= 30 ? '#D97706' : '#C8102E';
 
@@ -107,11 +136,10 @@ export function ReadinessOverview({
             </div>
           </div>
 
-          {/* Mini A-F Bar Strip */}
+          {/* Truthful Mini A-F Bar Strip */}
           <div className="hidden md:flex items-end gap-1.5 h-9 px-3 border-l border-slate-200">
             {SYLLABUS_AREAS.map((area) => {
               const pct = getAreaPercentage(progress.areaStats, area);
-              const heightPct = pct !== null ? Math.max(18, pct) : 14;
               const isFocus = priority.area === area;
               return (
                 <button
@@ -129,9 +157,11 @@ export function ReadinessOverview({
                           ? 'bg-slate-300'
                           : pct >= 50
                             ? 'bg-emerald-500 group-hover:bg-emerald-600'
-                            : 'bg-amber-500 group-hover:bg-amber-600'
+                            : pct > 0
+                              ? 'bg-amber-500 group-hover:bg-amber-600'
+                              : 'bg-rose-500'
                       }`}
-                      style={{ height: `${heightPct}%` }}
+                      style={{ height: pct === null ? '2px' : pct === 0 ? '3px' : `${pct}%` }}
                     />
                   </div>
                   <span
@@ -161,7 +191,7 @@ export function ReadinessOverview({
             <button
               type="button"
               onClick={() => onPracticeArea(priority.area)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-[#C8102E] text-white text-xs font-semibold transition-colors whitespace-nowrap"
             >
               <span>
                 Focus: Area {priority.area}
@@ -176,26 +206,29 @@ export function ReadinessOverview({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
-      {/* Top Greeting + Streak + Exam Countdown Row */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-        <div>
-          <h3 className="font-display text-xl font-bold text-slate-900 tracking-tight">
+    <section className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+      {/* Top Identity & Metadata Header Bar (Clean unboxed typography, zero pills) */}
+      <div className="px-6 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
             {getGreeting()}, {studentName}
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            One readiness score, one 50% ACCA pass line, and your highest-impact next action.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-semibold text-slate-800 tabular-nums">
-            <Flame className="w-3.5 h-3.5 text-amber-500" />
-            <span>{progress.streakDays}-day streak</span>
-          </div>
-
-          {editingDate ? (
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-300">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 tabular-nums">
+            <span className="inline-flex items-center gap-1 text-slate-700 font-medium">
+              <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              {progress.streakDays}-day streak
+            </span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            <span
+              className={`inline-flex items-center gap-1 font-mono font-medium ${
+                weeklyDelta >= 0 ? 'text-emerald-700' : 'text-rose-700'
+              }`}
+            >
+              <TrendingUp className="w-3.5 h-3.5 shrink-0" />
+              {weeklyDelta >= 0 ? `+${weeklyDelta}` : weeklyDelta} pts this week
+            </span>
+            <span aria-hidden="true" className="text-slate-300">·</span>
+            {editingDate ? (
               <input
                 type="date"
                 value={progress.examDate}
@@ -205,215 +238,396 @@ export function ReadinessOverview({
                 }}
                 onBlur={() => setEditingDate(false)}
                 autoFocus
-                className="font-mono text-xs text-slate-900 focus:outline-none"
+                className="font-mono text-xs text-slate-900 border border-slate-300 rounded px-1.5 py-0.5 focus:outline-none focus:border-[#C8102E]"
               />
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setEditingDate(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 font-semibold text-slate-700 transition-colors tabular-nums"
-              title="Click to change your target ACCA MA sitting date"
-            >
-              <Calendar className="w-3.5 h-3.5 text-[#C8102E]" />
-              <span>
-                MA Sitting ·{' '}
-                {daysLeft !== null
-                  ? daysLeft >= 0
-                    ? `${daysLeft} days`
-                    : 'Exam passed'
-                  : 'Set date'}
-              </span>
-            </button>
-          )}
+            ) : (
+              <button
+                type="button"
+                onClick={() => setEditingDate(true)}
+                className="inline-flex items-center gap-1 text-slate-700 hover:text-[#C8102E] font-medium transition-colors"
+                title="Click to update your target ACCA MA sitting date"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
+                <span>
+                  MA Sitting:{' '}
+                  {daysLeft !== null
+                    ? daysLeft >= 0
+                      ? `${daysLeft} days left`
+                      : 'Sitting passed'
+                    : 'Set target date'}
+                </span>
+              </button>
+            )}
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={onStartDiagnostic}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 hover:border-slate-900 bg-white text-slate-900 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+        >
+          <SearchCheck className="w-3.5 h-3.5 text-[#C8102E]" />
+          <span>{progress.diagnosticDone ? 'Retake Unique 12-Q Diagnostic' : 'Take Unique 12-Q Diagnostic'}</span>
+        </button>
       </div>
 
-      {/* Main Split: Readiness Gauge (Left) + Sections A-F Pass-Line Bar Chart (Right) */}
-      <div className="grid lg:grid-cols-12 gap-6 items-center">
-        {/* Left: Circular Readiness Gauge */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center py-2 space-y-3">
-          <div className="relative w-48 h-44 flex items-center justify-center">
-            <svg viewBox="0 0 180 175" className="w-full h-full overflow-visible">
-              {/* Background Track */}
+      {/* Main Split Analytics Canvas */}
+      <div className="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80">
+        {/* Left 5 cols: Precision Readiness Gauge */}
+        <div className="lg:col-span-5 p-6 flex flex-col items-center justify-between gap-4">
+          <div className="w-full flex items-center justify-between text-xs">
+            <span className="font-semibold text-slate-900">Overall Readiness</span>
+            <span className="text-slate-500 tabular-nums">Pass mark: 50%</span>
+          </div>
+
+          <div className="flex flex-col items-center w-full max-w-[260px]">
+            {/* Gauge SVG — strictly arc + center percentage + top pass tick (ZERO lower-arc text collision) */}
+            <svg
+              viewBox="0 0 220 154"
+              className="w-full h-auto overflow-visible"
+              role="img"
+              aria-label={`Exam readiness ${readiness} percent against 50 percent ACCA pass line`}
+            >
+              {/* Track */}
               <path
-                d={centeredTrack}
+                d={trackPath}
                 fill="none"
                 stroke="#E2E8F0"
                 strokeWidth="14"
                 strokeLinecap="round"
               />
               {/* Progress Arc */}
-              <path
-                d={centeredValPath}
-                fill="none"
-                stroke={gaugeColor}
-                strokeWidth="14"
-                strokeLinecap="round"
-              />
-              {/* 50% Pass Line Tick */}
+              {readiness > 0 && (
+                <path
+                  d={valuePath}
+                  fill="none"
+                  stroke={gaugeColor}
+                  strokeWidth="14"
+                  strokeLinecap="round"
+                />
+              )}
+              {/* Exact 50% Pass Line Tick */}
               <line
                 x1={passOuter.x}
                 y1={passOuter.y}
                 x2={passInner.x}
                 y2={passInner.y}
                 stroke="#0F172A"
-                strokeWidth="2.2"
+                strokeWidth="2.4"
                 strokeLinecap="round"
               />
               <text
-                x="90"
-                y="8"
+                x={cx}
+                y="14"
                 textAnchor="middle"
-                fontSize="9.5"
+                fontSize="10.5"
                 fontWeight="700"
                 fill="#475569"
-                letterSpacing="0.06em"
               >
-                PASS 50%
+                50% Pass
+              </text>
+
+              {/* Center Readout — safely positioned inside r=76 cavity */}
+              <text
+                x={cx}
+                y="102"
+                textAnchor="middle"
+                fontSize="40"
+                fontWeight="800"
+                fill="#0F172A"
+                className="font-display tabular-nums"
+              >
+                {readiness}%
+              </text>
+              <text
+                x={cx}
+                y="122"
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="600"
+                fill="#64748B"
+              >
+                {abovePass ? 'Pass-ready pace' : 'Exam readiness'}
+              </text>
+
+              {/* 0% and 100% Scale Anchors */}
+              <text x="26" y="148" textAnchor="middle" fontSize="10" fill="#94A3B8" className="font-mono">
+                0%
+              </text>
+              <text x="194" y="148" textAnchor="middle" fontSize="10" fill="#94A3B8" className="font-mono">
+                100%
               </text>
             </svg>
 
-            <div className="absolute inset-0 flex flex-col items-center justify-center pt-3">
-              <div className="font-display text-4xl font-extrabold text-slate-900 tabular-nums tracking-tight leading-none">
-                {readiness}
-                <span className="text-xl font-bold text-slate-500">%</span>
-              </div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-1">
-                {abovePass ? 'Ready to Pass' : 'Exam Readiness'}
-              </div>
-              <div
-                className={`mt-1.5 inline-flex items-center gap-1 text-xs font-semibold ${
-                  abovePass ? 'text-emerald-700' : 'text-amber-700'
-                }`}
-              >
-                {abovePass && <CheckCircle2 className="w-3.5 h-3.5" />}
-                <span>{abovePass ? 'Above the pass line' : 'Target: 50% CBE pass'}</span>
-              </div>
+            {/* Explicit Semantic Status Line cleanly BELOW the arc */}
+            <div
+              className={`mt-2 inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums ${
+                abovePass ? 'text-emerald-700' : 'text-amber-800'
+              }`}
+            >
+              {abovePass ? (
+                <>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>+{readiness - 50} pts above ACCA pass mark</span>
+                </>
+              ) : (
+                <>
+                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>{ptsToPass} pts needed to reach 50% pass line</span>
+                </>
+              )}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
-            <span
-              className={`inline-flex items-center gap-1 font-mono font-semibold tabular-nums ${
-                weeklyDelta >= 0 ? 'text-emerald-700' : 'text-rose-700'
-              }`}
-            >
-              <TrendingUp className="w-3.5 h-3.5" />
-              {weeklyDelta >= 0 ? `+${weeklyDelta}` : weeklyDelta} pts this week
-            </span>
-            <span className="text-slate-300">|</span>
-            <button
-              type="button"
-              onClick={onStartDiagnostic}
-              className="font-semibold text-[#C8102E] hover:text-[#9F1239] transition-colors"
-            >
-              {progress.diagnosticDone ? 'Retake 12-Q Diagnostic' : 'Take 12-Q Diagnostic →'}
-            </button>
+          {/* Transparent Readiness Formula Breakdown */}
+          <div className="w-full pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center text-[11px] tabular-nums">
+            <div>
+              <div className="text-slate-400">Tested Areas</div>
+              <div className="font-mono font-bold text-slate-900 mt-0.5">
+                {SYLLABUS_AREAS.filter((a) => progress.areaStats[a].total > 0).length} / 6
+              </div>
+            </div>
+            <div>
+              <div className="text-slate-400">Passing Areas</div>
+              <div className="font-mono font-bold text-emerald-700 mt-0.5">
+                {SYLLABUS_AREAS.filter((a) => {
+                  const p = getAreaPercentage(progress.areaStats, a);
+                  return p !== null && p >= 50;
+                }).length}{' '}
+                / 6
+              </div>
+            </div>
+            <div>
+              <div className="text-slate-400">CBE Marks</div>
+              <div className="font-mono font-bold text-slate-900 mt-0.5">
+                {progress.sessionRight}/{progress.sessionTotal}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Right: Sections A-F Pass-Line Chart */}
-        <div className="lg:col-span-7 space-y-3">
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-semibold uppercase tracking-wider text-slate-500">
-              Sections A–F · Latest Mastery Check
-            </span>
-            <span className="font-mono text-slate-500">— — pass line 50%</span>
+        {/* Right 7 cols: Mathematically-Exact Sections A-F Pass-Line Bar Chart */}
+        <div className="lg:col-span-7 p-6 flex flex-col justify-between gap-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span className="font-semibold text-slate-900">Syllabus Mastery (Sections A–F)</span>
+              <span className="text-slate-400 mx-2">·</span>
+              <span className="text-slate-500">Click any section to inspect</span>
+            </div>
+            <div className="flex items-center gap-3 text-[11px] text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3 border-t border-dashed border-slate-600" />
+                50% pass line
+              </span>
+            </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 pt-5">
-            <div className="relative h-44 flex items-end justify-between gap-2 sm:gap-4 px-1 sm:px-3">
-              {/* 50% Dashed Pass Line */}
-              <div
-                className="absolute inset-x-0 border-t border-dashed border-slate-400 pointer-events-none z-10"
-                style={{ bottom: '50%' }}
-              />
+          {/* Plot Canvas: Strict 0%–100% coordinate box separated from X-axis labels */}
+          <div className="pt-4">
+            <div className="flex items-stretch gap-3">
+              {/* Y-Axis Scale */}
+              <div className="w-8 h-44 flex flex-col justify-between items-end pr-1 font-mono text-[10px] text-slate-400 tabular-nums select-none shrink-0">
+                <span className="-mt-1.5">100%</span>
+                <span className="font-bold text-slate-700">50%</span>
+                <span className="-mb-1.5">0%</span>
+              </div>
 
-              {SYLLABUS_AREAS.map((area) => {
-                const pct = getAreaPercentage(progress.areaStats, area);
-                const isPriority = priority.area === area;
-                const barHeight = pct !== null ? Math.max(10, pct) : 8;
-                const barColor =
-                  pct === null
-                    ? 'bg-slate-200'
-                    : pct >= 50
-                      ? 'bg-emerald-500 group-hover:bg-emerald-600'
-                      : 'bg-amber-500 group-hover:bg-amber-600';
+              {/* Dedicated 0–100% Plotting Field */}
+              <div className="relative flex-1 h-44 border-b border-slate-300">
+                {/* Subtle Pass-Zone Tint (50% to 100%) */}
+                <div
+                  className="absolute inset-x-0 top-0 bg-emerald-50/40 pointer-events-none"
+                  style={{ height: '50%' }}
+                />
 
-                return (
-                  <button
-                    key={area}
-                    type="button"
-                    onClick={() => onPracticeArea(area)}
-                    className="group flex-1 h-full flex flex-col items-center justify-end gap-1.5 focus:outline-none"
-                    title={`${SYLLABUS_AREA_NAMES[area]} — Click to practice`}
-                  >
-                    <span
-                      className={`font-mono text-xs font-bold tabular-nums ${
-                        pct === null
-                          ? 'text-slate-400'
-                          : pct >= 50
-                            ? 'text-emerald-700'
-                            : 'text-amber-700'
-                      }`}
-                    >
-                      {pct !== null ? `${pct}%` : '—'}
-                    </span>
+                {/* Gridlines at 100%, 75%, 25% */}
+                <div className="absolute inset-x-0 top-0 border-t border-slate-200/70 pointer-events-none" />
+                <div className="absolute inset-x-0 top-1/4 border-t border-slate-200/50 pointer-events-none" />
+                <div className="absolute inset-x-0 top-3/4 border-t border-slate-200/50 pointer-events-none" />
 
-                    <div className="w-full max-w-[44px] flex-1 flex items-end">
-                      <div
-                        className={`w-full rounded-t-md transition-all duration-300 ${barColor} ${
-                          isPriority ? 'ring-2 ring-offset-2 ring-amber-500/80' : ''
+                {/* Exact 50% Pass Line */}
+                <div
+                  className="absolute inset-x-0 border-t border-dashed border-slate-500 pointer-events-none z-10"
+                  style={{ bottom: '50%' }}
+                />
+
+                {/* 6 Interactive Bar Columns */}
+                <div className="relative z-20 h-full grid grid-cols-6 gap-2 sm:gap-4 px-1 sm:px-3">
+                  {SYLLABUS_AREAS.map((area) => {
+                    const pct = getAreaPercentage(progress.areaStats, area);
+                    const isSelected = activeArea === area;
+                    const isPriority = priority.area === area;
+                    const isPass = pct !== null && pct >= 50;
+                    const isZero = pct === 0;
+                    const isUntested = pct === null;
+
+                    const barBg = isUntested
+                      ? 'bg-slate-300'
+                      : isPass
+                        ? 'bg-emerald-600 group-hover:bg-emerald-700'
+                        : pct >= 30
+                          ? 'bg-amber-500 group-hover:bg-amber-600'
+                          : 'bg-[#C8102E] group-hover:bg-[#9F1239]';
+
+                    const labelColor = isUntested
+                      ? 'text-slate-400'
+                      : isPass
+                        ? 'text-emerald-700'
+                        : pct >= 30
+                          ? 'text-amber-700'
+                          : 'text-[#C8102E]';
+
+                    // Sit cleanly just above the top of each bar (overflow-visible lets 100% sit above the 100% line)
+                    const labelBottomStyle =
+                      isUntested || isZero ? '6px' : `calc(${pct}% + 5px)`;
+
+                    return (
+                      <button
+                        key={area}
+                        type="button"
+                        onClick={() => setInspectedArea(area)}
+                        title={`${SYLLABUS_AREA_NAMES[area]} (${AREA_EXAM_WEIGHTS[area]}% exam weight) — ${pct !== null ? `${pct}%` : 'Not tested yet'}`}
+                        className={`group relative h-full flex flex-col items-center justify-end rounded-t-lg transition-colors focus-visible:outline-2 focus-visible:outline-[#C8102E] ${
+                          isSelected ? 'bg-slate-900/[0.04]' : 'hover:bg-slate-900/[0.025]'
                         }`}
-                        style={{ height: `${barHeight}%` }}
-                      />
-                    </div>
+                      >
+                        {/* Exact Percentage Readout perched directly above bar */}
+                        <span
+                          className={`absolute left-1/2 -translate-x-1/2 font-mono text-[11px] font-bold tabular-nums whitespace-nowrap px-1 rounded bg-white/85 ${labelColor}`}
+                          style={{ bottom: labelBottomStyle }}
+                        >
+                          {pct !== null ? `${pct}%` : '—'}
+                        </span>
 
-                    <span
-                      className={`w-7 h-7 rounded-lg font-mono text-xs font-bold flex items-center justify-center transition-colors ${
-                        isPriority
-                          ? 'bg-amber-500 text-white'
-                          : 'bg-white border border-slate-200 text-slate-700 group-hover:border-slate-400'
-                      }`}
+                        {/* Proportional Bar (Truthful Height!) */}
+                        {isUntested ? (
+                          <div className="w-full max-w-[38px] border-t-2 border-dashed border-slate-300 mb-[1px]" />
+                        ) : isZero ? (
+                          <div className="w-full max-w-[38px] h-[3px] rounded-t-sm bg-[#C8102E]" />
+                        ) : (
+                          <div
+                            className={`w-full max-w-[38px] rounded-t-md transition-all duration-300 ${barBg}`}
+                            style={{ height: `${pct}%`, minHeight: '4px' }}
+                          />
+                        )}
+
+                        {/* Subtle focus indicator dot ONLY under selected/priority baseline */}
+                        {isPriority && (
+                          <span className="sr-only">Priority focus area</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Separate X-Axis Row cleanly below the 0% baseline */}
+            <div className="flex items-start gap-3 mt-2.5">
+              <div className="w-8 shrink-0" aria-hidden="true" />
+              <div className="flex-1 grid grid-cols-6 gap-2 sm:gap-4 px-1 sm:px-3">
+                {SYLLABUS_AREAS.map((area) => {
+                  const isSelected = activeArea === area;
+                  const isPriority = priority.area === area;
+                  return (
+                    <button
+                      key={area}
+                      type="button"
+                      onClick={() => setInspectedArea(area)}
+                      className="flex flex-col items-center text-center group focus:outline-none"
                     >
-                      {area}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span
+                        className={`font-mono text-xs font-bold px-2 py-0.5 rounded transition-colors ${
+                          isSelected
+                            ? 'bg-slate-900 text-white'
+                            : isPriority
+                              ? 'text-[#C8102E]'
+                              : 'text-slate-700 group-hover:text-slate-900'
+                        }`}
+                      >
+                        {area}
+                      </span>
+                      <span className="text-[11px] text-slate-500 mt-0.5 truncate max-w-full">
+                        {AREA_SHORT_LABELS[area]}
+                      </span>
+                      <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                        {AREA_EXAM_WEIGHTS[area]}% wt
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          {/* Priority Focus Action Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex items-center gap-2.5 text-xs min-w-0">
-              <span className="font-mono font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-950 shrink-0 tabular-nums">
-                Area {priority.area}
-                {priority.pct !== null ? ` · ${priority.pct}%` : ''}
-              </span>
-              <span className="text-slate-700 font-medium truncate">{priority.reason}</span>
+          {/* Inline Inspected / Priority Action Footer (Hairline separated, no nested card) */}
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                <span className="font-display font-bold text-slate-900">
+                  {SYLLABUS_AREA_NAMES[activeArea]}
+                </span>
+                <span className="text-slate-300" aria-hidden="true">·</span>
+                <span
+                  className={`font-mono font-bold tabular-nums ${
+                    activePct === null
+                      ? 'text-slate-500'
+                      : activePct >= 50
+                        ? 'text-emerald-700'
+                        : 'text-[#C8102E]'
+                  }`}
+                >
+                  {activePct !== null
+                    ? `${activePct}% (${activeStat.right}/${activeStat.total} marks)`
+                    : 'Not tested yet'}
+                </span>
+                <span className="text-slate-300" aria-hidden="true">·</span>
+                <span className="text-slate-500 tabular-nums">
+                  {AREA_EXAM_WEIGHTS[activeArea]}% exam weight
+                </span>
+              </div>
+              <p className="text-xs text-slate-500">
+                {activeArea === priority.area
+                  ? priority.reason
+                  : activePct === null
+                    ? 'Take the diagnostic or start a drill to benchmark this section.'
+                    : activePct >= 50
+                      ? 'Above the 50% pass line — keep fresh with timed mock questions.'
+                      : 'Below the 50% ACCA pass line — drill key concepts and exam traps.'}
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                !progress.diagnosticDone
-                  ? onStartDiagnostic()
-                  : onPracticeArea(priority.area)
-              }
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-[#C8102E] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>
-                {!progress.diagnosticDone
-                  ? 'Start Baseline Diagnostic'
-                  : `Drill Area ${priority.area}`}
-              </span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {onStartAiMarking && (
+                <button
+                  type="button"
+                  onClick={() => onStartAiMarking(activeArea)}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs font-semibold transition-colors whitespace-nowrap"
+                >
+                  <PenTool className="w-3.5 h-3.5" />
+                  <span>AI Mark</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  !progress.diagnosticDone && activePct === null
+                    ? onStartDiagnostic()
+                    : onPracticeArea(activeArea)
+                }
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C8102E] hover:bg-[#9F1239] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>
+                  {!progress.diagnosticDone && activePct === null
+                    ? 'Start Baseline Diagnostic'
+                    : `Drill Area ${activeArea}`}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

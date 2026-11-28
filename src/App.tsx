@@ -68,6 +68,22 @@ import {
 } from './components/WeakAreaReminderCenter';
 
 const STORAGE_KEY = 'acca_ma_cmd_v6';
+const GUEST_UID_KEY = 'acca_ma_guest_uid_v1';
+
+function getOrCreateGuestUid(): string {
+  try {
+    const existing = localStorage.getItem(GUEST_UID_KEY);
+    if (existing && existing.length >= 8) return existing;
+    const generated =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? `guest-${crypto.randomUUID()}`
+        : `guest-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem(GUEST_UID_KEY, generated);
+    return generated;
+  } catch {
+    return `guest-${Date.now().toString(36)}`;
+  }
+}
 
 function loadLocalProgress(): StudyProgressState {
   try {
@@ -125,6 +141,7 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; breadcrumb: string; icon: ty
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('tutor');
   const [progress, setProgress] = useState<StudyProgressState>(loadLocalProgress);
+  const [guestUid] = useState<string>(getOrCreateGuestUid);
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [cloudLoaded, setCloudLoaded] = useState(false);
@@ -950,9 +967,11 @@ export default function App() {
         onToast={showToast}
       />
 
-      {/* 12-Question Baseline Diagnostic Modal */}
+      {/* 12-Question Personalized Baseline Diagnostic Modal */}
       <DiagnosticModal
         open={diagnosticOpen}
+        userKey={user?.uid || guestUid}
+        studentName={studentName}
         onClose={() => setDiagnosticOpen(false)}
         onComplete={handleCompleteDiagnostic}
         onPracticeArea={handlePracticeArea}
