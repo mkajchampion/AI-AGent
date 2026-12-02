@@ -1,0 +1,3449 @@
+sheet_name,row_num,row_content
+19.09,3,[A]: Introduction session
+19.09,5,[B]: ACCA | [C]: Association of Chartered Certified Accountants
+19.09,6,[A]: Member: | [B]: Current | [C]: till june 2027 | [E]: New | [F]: 2027 June
+19.09,7,[A]: 1 | [B]: 13 exams | [E]: 11 exams
+19.09,8,[A]: 2 | [B]: Ethics module EPSM | [E]: Ethics and employability for after every paper | [I]: Zell Essentials
+19.09,9,[A]: 3 | [B]: PER -36 months of work experience | [E]: PER
+19.09,12,[B]: Knowledge
+19.09,13,[C]: BT | [D]: Business and Technology - Foundation -theory | [H]: Removed
+19.09,14,[C]: MA | [D]: Management Accounting (some new additions) | [I]: Techniques
+19.09,15,[C]: FA | [D]: Financial accounting
+19.09,16,[C]: LW | [D]: Global Law
+19.09,17,[B]: Skill
+19.09,19,"[C]: PM | [D]: Performance Management | [I]: Using techniques - decision making skill, budgeting"
+19.09,20,[C]: TX | [D]: UK Taxation
+19.09,21,[C]: FR | [D]: Financial Reporting
+19.09,22,[C]: AA | [D]: Audit and Assurance | [I]: 6 papers -between now and june 2027
+19.09,23,[C]: FM | [D]: Financial Management
+19.09,24,[B]: Professional
+19.09,25,[B]: Compulsory | [C]: SBR | [D]: Strategic Business Reporting
+19.09,26,[B]: Compulsory | [C]: SBL | [D]: Strategic Business Leadership
+19.09,28,[B]: Optional (One) | [C]: APM | [D]: Advanced Performance Management | [I]: Help management formulate right strategies and manage and improve business performance (Business consultant)
+19.09,29,[C]: AFM | [D]: Advanced Financial Management
+19.09,30,[C]: ATX | [D]: Advanced Taxation
+19.09,31,[C]: AAA | [D]: Advanced Audit and Assurance
+19.09,32,[D]: Data science
+19.09,36,[D]: Can you skip BT? | [F]: Take employability module - Responsible Business Management and Employability module
+19.09,37,[G]: (60 hours)
+19.09,38,[G]: Payment-Don't know the amount yet? It is charged though
+19.09,40,[D]: If you complete BT now | [G]: You get automatic credit for this module
+19.09,42,[D]: Crux: Do not skip BT now!
+19.09,46,[C]: Accounting
+19.09,47,"[D]: Collecting, recording, analysing, and summarising the transactions"
+19.09,50,[C]: Accounting
+19.09,51,[D]: Data | [E]: --------processing ------- | [G]: Information
+19.09,53,[D]: Raw list of items | [G]: Processed data
+19.09,54,[D]: Unprocessed | [G]: Meaniningful to the user
+19.09,55,[D]: Meaningless -just a list
+19.09,57,[D]: Data | [H]: Information
+19.09,58,[D]: List of Participants in the session | [H]: The total number of participants is 74
+19.09,59,[C]: 1 | [H]: Average no of attendees in avery session is about 70
+19.09,60,[C]: 2
+19.09,61,[C]: 3
+19.09,62,[C]: .
+19.09,63,[C]: .
+19.09,64,[C]: .
+19.09,65,[C]: Three Branches of Accounting
+19.09,66,[D]: Financial accounting
+19.09,67,[D]: Management accounting
+19.09,68,[D]: Cost accounting
+19.09,70,[C]: Financial accounting
+19.09,72,[D]: Data | [E]: --------processing ------- | [G]: Information
+19.09,73,[C]: Financial transactions | [G]: Financial statements (Financial reports) | [K]: Financial reporting | [M]: Communicating the financial information to the external people
+19.09,74,[D]: Incomes | [F]: Manadate: Statutory requirement
+19.09,75,[D]: Expenses | [F]: 1 | [G]: Income statement -Profit or loss statement | [K]: Financial performance during the year (Jan 26 to Dec 26)
+19.09,76,"[D]: Purchases | [F]: 2 | [G]: Statement of financial position -Balance sheet -Assets, equities (capital) and liabilities (long term loans) | [O]: Financial position as on a date (31st Decmber 2026)"
+19.09,77,[D]: Sales | [F]: 3 | [G]: Statement of cashflow - Cash receipts and cash payments -Cash surplus or cash deficit | [O]: Liquidity position -access to cash
+19.09,78,[D]: Payments | [F]: 4 | [G]: Statement of changes to equity - list all changes to the equity
+19.09,79,[D]: Receipts | [F]: 5 | [G]: Notes to accounts -Breakdown of key figures in the above 4 statements
+19.09,82,[H]: Assets
+19.09,83,[C]: Journal | [H]: Note 4 | [I]: Non current assets | [K]: 5m | [L]: $
+19.09,84,[C]: Ledger
+19.09,85,[C]: Books of prime entry
+19.09,86,[C]: Trail balance
+19.09,87,[H]: Notes to accounts
+19.09,88,[H]: Note 4 | [J]: NCA | [K]: 5m | [L]: $
+19.09,90,[J]: Properties | [K]: 3m | [L]: $
+19.09,91,[J]: Plant & equipment | [K]: 2m | [L]: $
+19.09,93,[C]: Management Accounting | [E]: Purpose : to help management in making effective decisions | [K]: Objective - Profit maximisation!
+19.09,94,[K]: Profit = Revenue - Costs
+19.09,95,[D]: Data | [E]: --------processing ------- | [H]: Information | [K]: Revenue - increase? | [M]: Not guaranteed
+19.09,96,[C]: Monetary terms | [D]: Financial data | [H]: (internal purpose) | [K]: Controlling costs ? | [M]: Certain!
+19.09,97,"[C]: Non monetary | [D]: Non financial data | [I]: No statute | [K]: To control costs - understand and identity costs types, cost behave, classsify, record"
+19.09,98,[G]: Reports | [H]: Cost cards  -cost per unit details | [L]: Estimate the cost per unit
+19.09,99,[H]: Budgets | [M]: Cost Accounting
+19.09,100,[H]: Variance analysis - Budget Vs Actual
+19.09,101,[H]: Aged receivables -oustanding dues for more than 6 months
+19.09,103,[E]: Customer satisfaction | [I]: Anything that is deemed relevant for management decision making is produced
+19.09,104,[E]: Employee survey results
+19.09,105,[E]: No of kgs of raw material consumed
+19.09,106,[E]: No of idle time
+19.09,107,[E]: No of meals served in the canteen
+19.09,108,[E]: No of on time deliveries
+19.09,109,[E]: % of carbon emission
+19.09,112,"[C]: Cost  Accounting is a part of management accounting | [H]: To control costs - understand and identity costs types, cost behave, classsify, record"
+19.09,113,[D]: Costing methods | [I]: Estimate the cost per unit
+19.09,115,[D]: Oil refining ---- | [F]: Petrol
+19.09,116,[D]: common costs | [F]: Diesal
+19.09,117,[F]: Natural gases
+19.09,118,[F]: Lubricants
+19.09,119,[F]: Kerosene
+19.09,122,[B]: 2 | [C]: Management Accounting | [E]: Decision making -short term | [H]: Voluntary
+19.09,123,[B]: 9 | [C]: Financial Management | [E]: Decision making -long term | [H]: Voluntary
+19.09,124,[C]: Financial Accounting | [H]: Mandatory
+19.09,126,[D]: Financial Management | [F]: Long term decisions
+19.09,127,[E]: Financing decision -loan or issue equity(shares)  or denture (bonds or loan notes)
+19.09,128,[E]: Investing decision
+19.09,129,[E]: Dividend decision
+19.09,130,[E]: Working capital management
+19.09,131,[E]: Risk management
+19.09,132,[C]: Management accounting decisions? | [F]: Short term decisions
+19.09,133,[D]: What is the cost per unit?
+19.09,134,[D]: What should be the selling price?
+19.09,135,[D]: Whether to launch?
+19.09,136,[D]: Whether to purchase a machine or lease it?
+19.09,137,[D]: Whether to make it inhouse or outsource?
+19.09,138,[D]: With one machinery - in what combination to produce various products?
+19.09,139,[D]: Department - continue or shut down?
+19.09,140,[D]: Further processing or not?
+19.09,143,[E]: Pattern
+19.09,144,[D]: All chapters | [F]: Sec A | [G]: MCQ | [H]: Multiple Choice Question
+19.09,146,"[D]: (Budgeting, | [F]: Sec B | [G]: MTQ | [H]: Multiple Task Question | [J]: One common scenario"
+19.09,147,"[D]: Variance | [J]: multiple sub sub-questions of 2 marks each or 4 marks/ 1 mark etc.,each coming from common scenario"
+19.09,148,[D]: Performance measurement | [F]: Duration -2 hours
+19.09,149,[F]: All questions are compulsory
+19.09,150,[F]: No negative marking
+19.09,151,[F]: No partial marking
+19.09,152,[I]: Partial marking
+19.09,153,[H]: Example: | [I]: Choose TWO correct options from below | [L]: 2 marks
+19.09,154,[J]: One is correct
+19.09,155,[J]: Another chosen is incorrect
+19.09,157,[J]: Your score : 0
+19.09,160,[D]: Syllabus
+19.09,161,[E]: Introduction to MA
+19.09,162,"[E]: Costing -fundamentals | [G]: Types of costs, cost coding, cost behavior, cost analysis etc"
+19.09,163,[E]: Costing techniques | [G]: How to estimate the cost per unit?
+19.09,164,[E]: Statistics | [G]: Analyse the past data and predict the future results
+19.09,165,[E]: Budgeting
+19.09,166,[D]: PART B | [E]: Variance analysis | [G]: Budget Vs Actual =Variance
+19.09,167,[E]: Investment appraisal techniques | [G]: Feasibility analysis
+19.09,168,[E]: Performance measurement | [G]: Measurement of performance in every area f business
+19.09,173,[F]: BPP eBook | [G]: Bookshelf.vitalsource.com | [J]: For soft copy download
+19.09,175,[F]: Call/whatsapp | [G]: 7026261490
+19.09,176,[F]: (Support number)
+19.09,178,[F]: Mentor: Muskan Jain
+19.09,181,[G]: $
+19.09,182,[D]: Total variable production costs | [G]: 42000
+19.09,184,[D]: Material costs -20% of $42000 | [G]: 8400
+19.09,186,[D]: Material split
+19.09,187,[D]: Stainless steel | [G]: -2000
+19.09,188,[D]: Remaining materials | [G]: -6400
+19.09,190,[D]: New cost
+19.09,191,[D]: Alternative material costing 25% less | [G]: 1500 | [H]: (2000*75%)
+19.09,192,[D]: Remainder materials at 15% discount | [G]: 5440 | [H]: (6400*85%)
+20.09,5,[G]: 1000 units
+20.09,6,[G]: Cost of making one unit
+20.09,7,[C]: Purpose of management accounting
+20.09,8,[D]: Planning
+20.09,9,[D]: Control
+20.09,10,[D]: Decision making
+20.09,11,"[C]: R&D phase | [D]: Costing | [E]: the process of estimating the cost per unit of a product, a service , a job"
+20.09,12,"[C]: Research & | [D]: Performance measurement | [G]: Employee satisfaction - ratings, staff turnover rate"
+20.09,13,"[C]: Development | [G]: Customer satisfaction - ratings, % of customer complaints, No of repeat customers etc"
+20.09,15,[E]: Planning
+20.09,16,[E]: Decision | [F]: Setting objectives | [H]: Goal Vs Objective
+20.09,17,"[F]: Environmental analysis -SWOT, PEST | [H]: Goal | [I]: generalised | [K]: Improve productivity"
+20.09,18,[F]: Alternative course of action - Strategies | [H]: Objective | [I]: Precise | [K]: Improve productivity by 5% in the next one year
+20.09,19,"[F]: Evaluate the strategies for pros and cons | [K]: Specific, Measurable, Time bound, Attainable"
+20.09,20,[E]: Decision | [F]: Choose the most appropriate strategy
+20.09,21,[F]: Implement the strategy - by creating a budget
+20.09,22,[E]: Control
+20.09,23,[F]: Monitor actual results
+20.09,24,[F]: Compare against the budgets
+20.09,25,[E]: Decision | [F]: Take corrective action wherever required
+20.09,29,[D]: Cost per unit
+20.09,30,[E]: Direct material cost per unit
+20.09,31,[E]: Direct labor cost per unit
+20.09,32,[E]: Direct expenses per unit
+20.09,33,[E]: Production overheads per unit | [G]: Overheads - Indirect costs
+20.09,34,[E]: Total production cost per unit
+20.09,38,[G]: Also called as | [H]: Examples:
+20.09,39,[D]: Overall org | [E]: Corporate plan | [G]: Strategic plan | [H]: To launch a new product
+20.09,40,[D]: Departments | [E]: Tactical/ functional plans | [G]: Business Plan | [H]: Marketing strategy for the new launch
+20.09,41,[D]: Operations | [E]: Operational plans | [G]: Day to day plans | [H]: Factory layout for the new product
+20.09,44,[D]: Anthony's pyramid -Planning hierarchy
+20.09,46,[E]: Top level - Board of directors -Strategic planning | [H]: To launch a new product
+20.09,47,"[G]: Long term plans, affect every part of organisation, Example: building a competitive advantage, becoming a leader etc.,"
+20.09,48,[G]: Internal and mostly external information
+20.09,49,[E]: Middle level - Tactical planning - Middle level managers | [H]: Production manager/Sales manager/ Marketing manager | [M]: Marketing strategy for the new launch
+20.09,50,[G]: Departments/ Divisions/ Branches/ Outlets/ SBU's (Strategic Business Units)
+20.09,51,[G]: Division specific plans are called tactical plans
+20.09,52,[G]: Tactical plans help achieve the strategic plans
+20.09,53,[G]: Medium to long term nature
+20.09,54,[G]: Internal information
+20.09,55,[G]: Example: Allocating the available resources in the best possible way to achieve the corporate plan
+20.09,56,[E]: Operational planning - Lower level - Supervisors/ Front line managers | [K]: Factory layout for the new product
+20.09,57,[G]: Short to very short term plans
+20.09,58,[G]: Day to day activities
+20.09,59,"[G]: Example:Daily sales targets, Weekly production quota/ Productivity levels"
+20.09,60,[G]: Detailed plans
+20.09,63,[H]: FA | [I]: MA
+20.09,64,[G]: Statutory requirement (Law) | [H]: Yes | [I]: No
+20.09,65,[G]: Format | [H]: Yes | [I]: No
+20.09,66,[G]: Orientation | [H]: Historic | [I]: Historic as well as futuristic
+20.09,67,[G]: Information | [H]: Financial info | [I]: Financial and non financial data
+20.09,68,[G]: Users | [H]: External | [I]: Internal
+20.09,69,[G]: Purpose | [H]: Report on the fin. Perf and | [I]: Help in management decision making
+20.09,70,[H]: fin. Position to external users
+20.09,72,[H]: External users | [I]: Internal users
+20.09,73,"[H]: Shareholders, | [I]: Management"
+20.09,74,[H]: Customers | [I]: Employees
+20.09,75,[H]: Suppliers
+20.09,76,[H]: Potential investors
+20.09,77,[H]: Government
+20.09,78,[H]: Finance providers
+20.09,79,[H]: Bankers
+20.09,80,[H]: Media
+20.09,82,[G]: Qualities of good information
+20.09,83,[G]: ACCURATE
+20.09,84,"[F]: A | [G]: Accuracy | [H]: Error free. Pointless accuracy not needed, accurate enough to serve the purpose"
+20.09,85,[F]: C | [G]: Cost beneficial | [H]: Cost < Benefits
+20.09,86,[F]: C | [G]: Completeness | [H]: Include all data
+20.09,87,[F]: U | [G]: User targeted | [H]: Address the requirements of the users
+20.09,88,[F]: R | [G]: Relevance | [H]: Relevant to the org objectives
+20.09,89,[F]: A | [G]: Authoritative | [H]: Should be sourced from authorised sources
+20.09,90,[F]: T | [G]: Timeliness | [H]: Should be produced at the right time without any delay
+20.09,91,[F]: E | [G]: Easy to use | [H]: Avoid fancy terms or jargons. Keep it simple
+20.09,94,[F]: 2 | [G]: Data and Presenting Information
+20.09,96,[G]: Types of Data
+20.09,98,[F]: 1 | [G]: Qualitative data | [H]: Uncountable - feedback
+20.09,99,[G]: Quantitative data | [H]: Countable - Attendance
+20.09,101,[F]: 2 | [G]: Primary data | [H]: Data collected from the origin
+20.09,102,[G]: Secondary data | [H]: Data already collected and available in the internet
+20.09,104,[F]: 3 | [G]: Discrete data | [H]: expressed in whole numbers or integers | [J]: Attendance
+20.09,105,[G]: Continuous data | [H]: expressed in decimals or fractions | [J]: Weights of individuals
+20.09,107,[F]: 4 | [G]: Numeric | [H]: expressed in numbers - discrete and continous data
+20.09,108,[G]: Categorical | [H]: expressed descriptively
+20.09,109,[G]: Nominal | [H]: Name or label
+20.09,110,[G]: Ordinal | [H]: Has an order. Eg: customer ratings on a scale of 5
+20.09,112,[F]: 5 | [G]: Population data | [H]: All items relevant to the research
+20.09,113,[G]: Sample data | [H]: A selection of items from the population
+20.09,116,[F]: 1 | [G]: Sources of data
+20.09,117,[H]: Machine data | [I]: generated from machines
+20.09,118,[H]: Transactional Data | [I]: all transactions
+20.09,119,[H]: Human/Social Data | [I]: coming from a human beings
+20.09,122,[F]: 2 | [G]: Sources of data
+20.09,123,[H]: Internal sources
+20.09,124,[H]: External sources
+20.09,126,[G]: Information costs
+20.09,127,[H]: Data capture costs
+20.09,128,[H]: Storage and processing costs
+20.09,129,[H]: Indirect costs of information
+20.09,133,[G]: Sampling methods
+20.09,134,[H]: Random sampling | [I]: Sampling frame  is required- list of all items in the population serially numbered
+20.09,135,[H]: Non random sampling
+20.09,136,[I]: Quota sampling
+20.09,137,[I]: Cluster sampling
+20.09,138,[H]: Quasi random sampling
+20.09,139,[I]: Systemmetic sampling | [K]: A random start followed byb systemmetic interval
+20.09,140,[I]: Stratified sampling | [K]: The word 'strata' means category
+20.09,141,[I]: Multistage sampling | [K]: Multi-level categorisation
+20.09,143,[K]: 5 states 5 districts 5 households | [N]: 125 | [O]: samples
+20.09,146,[H]: 60% are school goers | [I]: 60
+20.09,147,[H]: 30% are college goers | [I]: 30
+20.09,148,[H]: 8% are full timers | [I]: 8
+20.09,149,[H]: 2% are working | [I]: 2
+20.09,150,[I]: 100
+20.09,153,[I]: 1250 | [J]: North
+20.09,154,[I]: 608.3333333333334
+20.09,156,[G]: Homework
+20.09,157,[H]: Read chapter and First part of ch 2 thoroughly
+20.09,158,[H]: Practice BPP questions for the same
+20.09,159,[H]: Create a short one page summary or mindmap
+26.09,3,[B]: Deciding the business idea
+26.09,4,[B]: Plan the table of contents
+26.09,5,"[C]: Cover page | [D]: Title of the report, date, presenter, name of the org and contact details"
+26.09,6,[C]: Disclaimer or scope document
+26.09,7,[C]: Table of contents
+26.09,8,[D]: Executive summary
+26.09,9,[D]: Background
+26.09,10,[D]: Org structure
+26.09,11,[D]: Industry -market research
+26.09,12,"[D]: Competitive analysis - SWOT, PEST"
+26.09,13,[D]: Operations
+26.09,14,[D]: Supply chain
+26.09,15,[D]: Products and services
+26.09,16,[D]: Roadmap
+26.09,17,[D]: Financial modelling
+26.09,18,[D]: Sales
+26.09,19,[D]: Customer segments
+26.09,20,[D]: marketing strategy
+26.09,21,[D]: Conclusion
+26.09,23,[C]: Rough draft of BP
+26.09,24,[C]: Format it
+26.09,25,[C]: Proof read it -Review
+26.09,26,[C]: Final report is issued
+26.09,30,[D]: Scatter diagram | [F]: The line of best fit or trend line
+26.09,31,[F]: Shows the long term pattern of the variables
+26.09,36,[D]: y= a+ bx
+26.09,38,[D]: x | [E]: independent variable
+26.09,39,[D]: y | [E]: Dependent variable
+26.09,40,[D]: a | [E]: Intercept - the value of y when x is zero
+26.09,41,[D]: b | [E]: Gradient or the slope - the rate at which the line moves upwards or downwards
+26.09,43,[D]: Total cost | [E]: = | [F]: 75 | [G]: + | [H]: 5 q
+26.09,44,[D]: y | [E]: = | [F]: a | [G]: + | [H]: bq
+26.09,45,[D]: Total cost | [E]: = | [F]: Fixed cost | [G]: + | [H]: VC per unit * no of units
+26.09,46,[F]: 75 | [G]: + | [H]: 5q
+26.09,48,[D]: 100 units | [E]: = | [F]: TC | [G]: = | [H]: 575
+26.09,49,[D]: 75 units | [E]: = | [F]: TC | [G]: = | [H]: 450
+26.09,52,[C]: Activity 4 | [D]: Pie chart
+26.09,53,[D]: 720 | [E]: = | [F]: 360 | [G]: degree
+26.09,54,[D]: 120 | [E]: = | [F]: ??
+26.09,56,[D]: x | [E]: = | [F]: 60 | [G]: degrees
+26.09,58,[D]: Q1 | [E]: Q2 | [F]: Q3 | [G]: Q4
+26.09,59,[C]: Units | [D]: 10 | [E]: 20 | [F]: 30 | [G]: 40
+26.09,60,[C]: Cost per unit | [D]: 1 | [E]: 1.6 | [F]: 1.2 | [G]: 1
+26.09,62,[C]: Total cost | [E]: 32 | [F]: 36 | [G]: 40
+26.09,63,[D]: D59*D60 | [E]: E59*E60 | [F]: F59*F60 | [G]: G59*G60
+26.09,65,[D]: 10 | [E]: 10 | [F]: 10 | [G]: 10
+26.09,66,[C]: Absolute cell referencing | [D]: D59*D60 | [E]: D59*D60 | [F]: D59*D60 | [G]: D59*D60
+26.09,68,[F]: 20 sample
+26.09,69,[C]: Partnership | [E]: 500 | [F]: 4
+26.09,70,[C]: Private companies | [E]: 500 | [F]: 4
+26.09,71,[C]: Public companies | [E]: 700 | [F]: 5.6000000000000005
+26.09,72,[C]: Public practice | [E]: 800 | [F]: 6.4
+26.09,73,[E]: 2500 | [F]: 20
+26.09,76,[C]: Cost classification and cost behavior
+26.09,78,"[C]: Classification by nature | [E]: Direct costs | [G]: all costs that form part of the product | [I]: Raw materials, direct labor, direct expenses"
+26.09,79,[G]: Traceable back to the product
+26.09,80,"[G]: Direct material per unit (No of grams per unit * cost per gram),  Direct labor cost per unit (No of hours * Rate per hour)"
+26.09,81,[E]: Indirect costs | [G]: Support expenses incurred. Not traceable back to the product
+26.09,82,[E]: (overheads)
+26.09,83,"[F]: Production OH | [G]: Support expenses in the factory. Electricity, rent, supervisor's salary, depreciation"
+26.09,84,[F]: Admin OH
+26.09,85,[F]: Sales OH
+26.09,86,[C]: Classification by element
+26.09,87,[D]: Materials | [E]: DM+ IDM
+26.09,88,[D]: Labor | [E]: DL + IDL
+26.09,89,[D]: Overheads | [E]: Indirect costs
+26.09,90,[C]: Classification by function
+26.09,91,[D]: Production costs | [F]: D+ID
+26.09,92,[D]: Admin costs | [F]: ID
+26.09,93,[D]: HR | [F]: ID
+26.09,94,[D]: IT | [F]: ID
+26.09,96,[C]: Classification by behavior
+26.09,97,"[C]: DM, DL + Variable OH | [D]: Variable | [E]: changes with the change in volume of output"
+26.09,98,"[C]: Rent, insurance | [D]: Fixed | [E]: Does't change for the change on output"
+26.09,99,"[C]: Telephone bill | [D]: Semi variable | [E]: Partly variable | [G]: Fixed line rentals, call costs per call"
+26.09,100,[C]: Sales managers pay | [E]: Partly fixed (salaries). PRP - (variable)
+26.09,101,[D]: Step up FC
+26.09,102,[E]: SP | [F]: = | [G]: Cost | [H]: + | [I]: Profit
+26.09,103,[G]: Production cost
+26.09,104,[G]: Direct pdn + Indirect pdn cost
+26.09,107,[E]: Revenue | [H]: xxx
+26.09,108,[E]: Less; Cost of goods sold - all the production costs | [H]: (xxx)
+26.09,109,[E]: Gross profit | [H]: xxx
+26.09,110,"[E]: Less: admin, sales, marketing exp | [H]: (xxx)"
+26.09,111,[E]: Net profit | [H]: xxx
+26.09,114,[E]: Cost card | [F]: Cost details per unit of a product
+26.09,115,[J]: Raw materials
+26.09,116,[F]: Direct materials per unit | [J]: Laborers working on the product
+26.09,117,[F]: Direct labor cost per unit | [H]: Conversion costs
+26.09,118,[F]: Direct expenses per unit
+26.09,119,[F]: Prime costs
+26.09,120,[F]: Production overheads per unit
+26.09,121,[F]: Total production costs per unit | [H]: Inventory valuation uses total pdn cost per unit
+26.09,122,[F]: Non production overheads per unit
+26.09,123,[F]: Total costs per unit
+26.09,125,[F]: Production overheads per unit
+26.09,126,[G]: Indirect material cost in factory | [H]: Packaging materials
+26.09,127,"[G]: Indirect labor cost in factory | [H]: Factory cleaning staff, workers who are helping loading and unloading of goods from the truck"
+26.09,128,[G]: Factory supervisor's salary
+26.09,129,[G]: Factory rent
+26.09,130,[G]: Machinery Depreciation
+26.09,132,[F]: Stores (warehouse) | [G]: Warehousing costs | [H]: Support expenses
+26.09,133,[F]: Maintenance | [G]: Maintenance costs | [H]: Support expenses
+26.09,136,[D]: Cost Behavior
+26.09,137,[E]: $
+26.09,138,[D]: 1000 | [E]: - | [F]: Total fixed costs
+26.09,140,[F]: Outputs
+26.09,141,[E]: 100 | [F]: 200
+26.09,144,[E]: FC per unit
+26.09,145,[E]: y
+26.09,148,[F]: x
+26.09,150,[E]: TFC | [F]: 1000 | [H]: FC per unit
+26.09,151,[E]: No of units | [F]: 50 | [G]: units | [H]: 20
+26.09,152,[E]: No of units | [F]: 100 | [G]: units | [H]: 10
+26.09,153,[E]: No of units | [F]: 200 | [G]: units | [H]: 5
+26.09,156,[E]: Total variable cost | [H]: Outputs | [I]: TVC | [J]: Per unit VC is $5
+26.09,157,[H]: 100 | [I]: 500 | [J]: 5
+26.09,158,[H]: 200 | [I]: 1000 | [J]: 5
+26.09,159,[H]: 300 | [I]: 1500 | [J]: 5
+26.09,162,[E]: VC per unit
+26.09,164,[E]: $5
+26.09,168,[E]: Step up costs -FC
+26.09,169,[G]: Rent (1000 sq.ft) -$1000 | [H]: 2000 | [I]: units
+26.09,170,[G]: Rent (1500 sq.ft)-$1500 | [H]: 3500 | [I]: units
+26.09,171,[E]: 1000
+26.09,172,[G]: 0-2000 | [H]: $1000
+26.09,173,[G]: 2001-3500 | [H]: $1500
+26.09,174,[G]: Above 3500 | [H]: $2000
+26.09,175,[E]: Semi variable costs
+26.09,177,[G]: FC =1000
+26.09,178,[G]: VC per unit =$2
+26.09,181,[F]: Electricity
+26.09,182,[F]: Sales people salary
+26.09,183,[F]: Telephone
+26.09,185,[F]: Telephone | [G]: Minimum rentals - connection | [K]: FC
+26.09,186,[G]: Usage charges - anythiong above 25 calls - charge of $0.5 per minute | [K]: VC
+26.09,188,[E]: Supplier offer:
+26.09,189,[F]: Price per unit | [G]: $5 | [H]: per unit | [I]: If your purchase upto 100 units | [L]: 0 - 100 units
+26.09,190,[F]: purchases above 100 units - 10% discount | [H]: $4.5 per unit | [L]: above 200 units - all units get 10% discount
+26.09,208,[I]: Restrospective discount is denoted by the new line
+26.09,215,[H]: Retrospective - applies to the previous units
+26.09,216,[H]: Prospectively -applies only to the additional units
+26.09,219,"[G]: Cost object | [H]: object that is being costed, eg: vehicle, pen etc"
+26.09,220,"[G]: Cost units | [H]: unit in relation to which you are ascertaining the cost | [M]: Eg: cost per hour, cost per kg, cost per unit"
+26.09,221,[G]: Cost centres | [H]: place where costs are collected | [K]: Eg: cost of a department
+26.09,223,[H]: A cost centre can be a cost object
+26.09,225,[G]: Cost centres | [H]: Production cost centre | [K]: Production departments
+26.09,226,"[H]: Service cost centres | [K]: Service departments - stores, maintenance, canteen etc"
+26.09,228,[G]: Production cost centres
+26.09,229,[H]: Weaving
+26.09,230,[H]: Cutting
+26.09,231,[H]: Sewing
+26.09,232,[H]: Embroidery
+26.09,233,[G]: Service cost centres
+26.09,234,[H]: stores
+26.09,235,[H]: canteen
+26.09,236,[H]: maintenance
+26.09,237,[H]: quality control
+26.09,240,[G]: Big data | [H]: 5 Vs | [I]: Large amount of data collected by the org via internet
+26.09,241,[H]: volume
+26.09,242,[H]: velocity
+26.09,243,[H]: variety
+26.09,244,[H]: value
+26.09,245,[H]: varacity | [I]: truthfulness?
+27.09,3,[D]: Cost Estimation
+27.09,5,[D]: High low method
+27.09,6,[D]: x | [E]: y
+27.09,7,[D]: Outputs (units) | [E]: Total costs ($'000)
+27.09,8,[D]: 500 | [E]: 70
+27.09,9,[C]: Low | [D]: 200 | [E]: 30
+27.09,10,[D]: 300 | [E]: 50
+27.09,11,[D]: 800 | [E]: 90
+27.09,12,[C]: High | [D]: 1000 | [E]: 110
+27.09,14,[E]: Units | [F]: $
+27.09,15,[D]: High | [E]: 1000 | [F]: 110000
+27.09,16,[D]: Low | [E]: 200 | [F]: 30000
+27.09,17,[E]: 800 | [F]: 80000 | [G]: $
+27.09,18,[F]: VC
+27.09,20,[D]: VC per unit | [E]: = | [F]: 100 | [G]: $ per unit | [H]: 80000/800 | [I]: Difference in costs between the highest and lowest levels
+27.09,21,[I]: Difference in units between the highest and lowest levels of activity
+27.09,23,[C]: At 200 units
+27.09,24,[D]: y | [E]: = | [F]: a | [G]: + | [H]: bx
+27.09,25,[D]: 30000 | [E]: = | [F]: a | [G]: + | [H]: 100*200
+27.09,26,[D]: a | [E]: = | [F]: 10000 | [G]: $
+27.09,29,[D]: Total costs at 1000 units | [F]: = | [G]: 110000 | [H]: $
+27.09,30,[D]: Less: Total variable cost | [F]: = | [G]: 100000 | [H]: $
+27.09,31,[D]: Total fixed costs | [F]: = | [G]: 10000 | [H]: $
+27.09,34,[D]: Linear equation
+27.09,35,[E]: y | [F]: = | [G]: 10000 | [H]: + | [I]: 100x
+27.09,36,[C]: Estimated costs for 1200 units | [E]: 130000 | [F]: = | [G]: 10000 | [H]: + | [I]: 120000
+27.09,38,"[G]: When you clean more than 14000 sq.m, FC steps up by $4700"
+27.09,39,[C]: Illustration 3 | [E]: sq.m | [F]: $
+27.09,40,[D]: High | [E]: 15100 | [F]: 83585
+27.09,41,[D]: Low | [E]: 12750 | [F]: 73950
+27.09,42,[E]: 2350 | [F]: 9635 | [G]: ($4700 of FC is in it)
+27.09,43,[F]: -4700
+27.09,44,[E]: 2350 | [F]: 4935 | [G]: (variable cost relating to the additional sq.m cleaned)
+27.09,46,[D]: VC per unit | [E]: = | [F]: 2.1 | [G]: $ per sq.m
+27.09,48,[D]: TC at 12750 sq.m | [E]: = | [F]: 73950
+27.09,49,[D]: Less: TVC | [E]: = | [F]: 26775
+27.09,50,[D]: TFC | [E]: = | [F]: 47175 | [G]: FC below 14000 sq.m
+27.09,52,[D]: TC at 15100 sq.m | [E]: = | [F]: 83585
+27.09,53,[D]: TVC | [E]: = | [F]: 31710
+27.09,54,[D]: TFC | [F]: 51875 | [G]: FC above 14000 sq.m
+27.09,56,[D]: Difference in FC | [E]: = | [F]: 4700 | [G]: $ | [H]: Step up
+27.09,58,[C]: Estimation for 14500 sq.m | [E]: VC | [F]: = | [G]: 30450
+27.09,59,[E]: FC | [F]: = | [G]: 51875
+27.09,60,[E]: TC | [F]: = | [G]: 82325
+27.09,62,[D]: We do not take into account all the data points for analysis
+27.09,63,[D]: It is reasonably reliable for interpolation | [G]: Interpolation - estimation within the given range
+27.09,64,[D]: It is not reliable for extrapolation | [G]: Extrapolation - estimation outside of the range
+27.09,66,[C]: Estimate for 18000 sq.m?
+27.09,67,[E]: 37800
+27.09,68,[E]: 51875
+27.09,69,[E]: 89675
+27.09,71,[C]: Activity 7 | [D]: High | [E]: 1 | [F]: 378000
+27.09,72,[D]: Low | [E]: 0.65 | [F]: 290500
+27.09,73,[E]: 0.35 | [F]: 87500
+27.09,75,[D]: VC per 1% | [E]: = | [F]: 2500 | [G]: $
+27.09,77,[D]: TC at 65% capacity | [E]: = | [F]: 290500
+27.09,78,[D]: VC | [E]: = | [F]: 162500
+27.09,79,[D]: FC | [E]: = | [F]: 128000
+27.09,81,[D]: Estimation for 80% capacity
+27.09,83,[D]: VC | [E]: = | [F]: 200000
+27.09,84,[D]: FC | [E]: = | [F]: 128000
+27.09,85,[D]: TC | [E]: = | [F]: 328000
+27.09,89,[D]: High | [E]: 10000 | [F]: 90000
+27.09,90,[D]: Low | [E]: 7500 | [F]: 76500
+27.09,91,[D]: Diff | [E]: 2500 | [F]: 13500 | [G]: (only the VC)
+27.09,93,[D]: VC per unit | [E]: = | [F]: 5.4 | [G]: $ per unit
+27.09,95,[D]: TC at 7500 units | [E]: = | [F]: 76500
+27.09,96,[D]: VC | [E]: = | [F]: 40500
+27.09,97,[D]: FC above 7000 | [E]: = | [F]: 36000
+27.09,99,[D]: TC at 5000 units | [E]: = | [F]: 54500
+27.09,100,[D]: Less: VC | [E]: = | [F]: 27000
+27.09,101,[D]: FC below 7000 | [E]: = | [F]: 27500
+27.09,103,[D]: Step up in FC | [E]: = | [F]: 8500
+27.09,106,[D]: Piece rate system of wages
+27.09,107,[D]: Pay per piece
+27.09,109,[B]: More than proportionate pay | [D]: 0-50 units | [E]: $2 per unit
+27.09,110,[D]: 51-100 | [E]: $2.2 per unit
+27.09,111,[D]: Above 100 units | [E]: $2.5 per unit
+27.09,114,[C]: $5 per unit for all units upto 200 units
+27.09,115,[C]: Above 200 units - $1000
+27.09,117,[B]: Cost coding
+27.09,118,[B]: Types of codes
+27.09,119,[C]: Sequence or progressive codes | [F]: List the costs and sequentially number it
+27.09,123,[C]: Block codes (combined with faceted codes)
+27.09,124,[C]: 2000 | [D]: Revenue
+27.09,125,[C]: 2100 | [D]: Revenue -india
+27.09,126,[D]: 2101 | [E]: Revenue-India_product A | [G]: 211
+27.09,127,[D]: 2102 | [E]: Revenue-India_Product B | [G]: 212
+27.09,129,[C]: 2200 | [D]: Revenue - US
+27.09,130,[C]: 2300 | [D]: Revenue - Middle East
+27.09,131,[G]: 2101
+27.09,132,[G]: 2 | [H]: Type of transaction -Revenue
+27.09,133,[C]: 3000 | [D]: Assets | [G]: 1 | [H]: Geographical market
+27.09,134,[G]: 01 | [H]: Product
+27.09,135,[C]: 4000 | [D]: Liabilities
+27.09,137,[C]: 5000 | [D]: Expenses
+27.09,141,[C]: Sequencial codes | [E]: according to chronological order
+27.09,142,"[C]: Block codes | [E]: 2000- incomes, 3000- all expenses etc"
+27.09,143,[C]: Significant digit codes | [E]: Signify or denote some feature about the item being coded
+27.09,144,[C]: Faceted codes | [E]: Contains many facets - a code is formed in any combination of different facets
+27.09,145,[C]: Hierarchical code | [E]: Each further facet is a subset if the previous fecet. There is hierarchy
+27.09,147,[E]: 2111 | [F]: Revenue india - Product 11
+27.09,148,[E]: 2112 | [F]: Revenue india -Product 12
+27.09,150,[E]: 2222 | [F]: Revenue-US -Product 22
+27.09,152,[E]: 2122?
+27.09,154,[C]: Forecasting
+27.09,156,[C]: High -low method | [E]: A technique of forecasting costs
+27.09,157,[D]: Extrapolation - unreliable
+27.09,158,[D]: Doesn't take into account all data sets
+27.09,159,[D]: Historic data
+27.09,161,[C]: Correlation
+27.09,162,[D]: Relationship between two variables
+27.09,164,[D]: Cost Vs volume of output
+27.09,165,[D]: Revenue Vs marketing expenses
+27.09,166,[D]: Useful life of asset Vs maintenance costs
+27.09,167,[D]: Performance Vs pay
+27.09,170,[B]: Directly proportional | [D]: Positively correlated | [F]: x and y increases | [I]: Total cost and output
+27.09,171,"[B]: Inversely proportional | [D]: Negatively correlated | [F]: when x increases y decreases | [I]: When price increases, demand decreases"
+27.09,173,[D]: Partial correlation | [F]: y is only 70% dependent on x. Remaining 30% os inflenced by other variables
+27.09,174,[D]: Perfect correlation | [F]: y is 100% dependent on x
+27.09,176,[D]: Perfectly positive correlation
+27.09,177,[D]: Perfectly negative correlation
+27.09,178,[D]: Partially positive correlation
+27.09,179,[D]: Partially negative correlation
+27.09,180,[D]: No correlation
+27.09,183,[D]: Correlation coefficient -r | [F]: = | [G]: Formula | [H]: (Given)
+27.09,185,[D]: n | [E]: no of data sets
+27.09,186,[D]: Summation | [E]: sum of
+27.09,188,[F]: x | [G]: y | [H]: xy
+27.09,191,[F]: Total of x | [G]: Total of y | [H]: Total of xy
+27.09,193,[D]: r | [E]: = | [F]: 1 | [H]: Perfectly positive
+27.09,194,[D]: r | [E]: = | [F]: -1 | [H]: Perfectly negative
+27.09,195,[D]: r | [E]: = | [F]: 0 | [H]: No correlation
+27.09,196,[D]: r | [E]: = | [F]: 0.7 | [H]: Partially positve correlated
+27.09,197,[D]: r | [E]: = | [F]: -0.4 | [H]: Partially negative
+27.09,199,[E]: The value of r can be only in the range of -1 to +1
+27.09,202,[D]: Illustration2
+27.09,204,[E]: x | [F]: y | [G]: xy | [H]: x^2 | [I]: y^2
+27.09,205,[E]: 2000 | [F]: 9000 | [G]: 18000000 | [H]: 4000000 | [I]: 81000000
+27.09,206,[E]: 3000 | [F]: 11000 | [G]: 33000000 | [H]: 9000000 | [I]: 121000000
+27.09,207,[E]: 1000 | [F]: 7000 | [G]: 7000000 | [H]: 1000000 | [I]: 49000000
+27.09,208,[E]: 4000 | [F]: 13000 | [G]: 52000000 | [H]: 16000000 | [I]: 169000000
+27.09,209,[E]: 3000 | [F]: 11000 | [G]: 33000000 | [H]: 9000000 | [I]: 121000000
+27.09,210,[E]: 5000 | [F]: 15000 | [G]: 75000000 | [H]: 25000000 | [I]: 225000000
+27.09,211,[D]: Total | [E]: 18000 | [F]: 66000 | [G]: 218000000 | [H]: 64000000 | [I]: 766000000
+27.09,212,[E]: n=6
+27.09,214,[D]: Correct the formula for the revised values | [F]: r | [G]: = | [H]: (6*72000)-(21*18000)
+27.09,215,[H]: SQRT ((6*91)-(21^2))*((6*64000000)-(18000^2))
+27.09,217,[H]: 54000
+27.09,218,[H]: 6300000000
+27.09,220,[H]: 54000
+27.09,221,[H]: 79372.53933193772
+27.09,224,[H]: 0.680336051416609
+27.09,226,[E]: Degree of correlation | [G]: = | [H]: r^2
+27.09,228,[F]: If r=0.9 | [G]: = | [H]: r^2 | [I]: = | [J]: 0.81 | [K]: Coefficient of determination
+27.09,229,[K]: (tells us the degree of correlation
+27.09,232,[F]: 125 units | [G]: 180 units
+27.09,233,[F]: VC per unit | [G]: VC per unit
+27.09,234,[E]: T1 | [F]: 8 | [G]: 7
+27.09,235,[E]: T2 | [F]: 14 | [G]: 14 | [H]: variable
+27.09,236,[E]: T3 | [F]: 19.8 | [G]: 15.7
+27.09,237,[E]: T4 | [F]: 25.8 | [G]: 25.8 | [H]: variable
+27.09,240,[E]: Homework
+27.09,241,"[F]: Read chapters 1,2,3 and correlation in ch 4"
+27.09,242,[F]: Do BPP questions for the chapters done
+27.09,243,[F]: Prepare a mindmap or short summary of each chapter in your own words
+27.09,244,[E]: Optional | [F]: Skim read the corresponding topics in study hub doing the illustrations and activities
+27.09,245,[E]: Optional | [F]: Essential reading
+3.10,3,[B]: Homework
+3.10,4,[C]: Activity 4 of forecasting
+3.10,9,[A]: 3 | [B]: Linear Regression | [D]: Equation of a straight line
+3.10,11,[C]: y | [D]: = | [E]: a + bx
+3.10,13,[C]: a | [D]: = | [E]: Intercept | [F]: the point on y axis when x is zero
+3.10,14,[C]: b | [D]: = | [E]: Slope or gradient | [G]: the rate of increase of the line
+3.10,15,[C]: x | [D]: = | [E]: independent variable
+3.10,16,[C]: y | [D]: = | [E]: dependent variable
+3.10,19,[C]: Linear regression | [E]: - | [F]: Forecasting
+3.10,20,"[C]: y= 10 + 2x | [E]: - | [F]: When x is 100, y will be forecasted to be $210"
+3.10,22,[C]: How do we find the value of a and b?
+3.10,23,"[C]: Statistically,"
+3.10,25,[C]: a | [D]: = | [E]: formula (given)
+3.10,27,[C]: b | [D]: = | [E]: formula (given)
+3.10,29,[C]: Illustration 1
+3.10,31,[B]: S.No | [C]: x | [D]: y | [E]: xy | [F]: x^2
+3.10,32,[B]: 1 | [C]: 20 | [D]: 82 | [E]: 1640 | [F]: 400
+3.10,33,[B]: 2 | [C]: 16 | [D]: 70 | [E]: 1120 | [F]: 256
+3.10,34,[B]: 3 | [C]: 24 | [D]: 90 | [E]: 2160 | [F]: 576
+3.10,35,[B]: 4 | [C]: 22 | [D]: 85 | [E]: 1870 | [F]: 484 | [H]: n is the no of items in the table
+3.10,36,[B]: 5 | [C]: 18 | [D]: 73 | [E]: 1314 | [F]: 324
+3.10,37,[B]: n=5 | [C]: 100 | [D]: 400 | [E]: 8104 | [F]: 2040
+3.10,39,[D]: b | [E]: = | [F]: (5*8104)-(100*400)
+3.10,40,[F]: (5*2040)-(100^2) | [I]: Sum of y
+3.10,42,[F]: 520
+3.10,43,[F]: 200
+3.10,45,[D]: b | [E]: = | [F]: 2.6 | [G]: slope | [H]: Variable costs per unit
+3.10,47,[D]: a | [E]: = | [F]: 400 | [G]: - | [H]: 2.6*100
+3.10,48,[F]: 5 | [H]: 5
+3.10,50,[F]: 28
+3.10,52,[D]: y | [E]: = | [F]: 28 | [G]: + | [H]: 2.6 | [I]: x | [J]: in '000
+3.10,53,[D]: TC | [E]: = | [F]: FC | [G]: + | [H]: VC per unit | [I]: No of units
+3.10,54,[F]: 28000 | [G]: + | [H]: 2.6 | [I]: x
+3.10,56,[D]: y | [E]: = | [F]: 28 | [G]: + | [H]: 2.6 | [I]: * 22
+3.10,57,[D]: Forecast for 22000 units | [F]: y | [G]: = | [H]: 85.2 | [I]: $ | [J]: 000
+3.10,58,[E]: Estimated costs | [G]: = | [H]: 85200 | [I]: $
+3.10,62,[E]: Activity 1
+3.10,63,[F]: Output (x) | [G]: Total cost (y) | [H]: xy | [I]: x^2
+3.10,64,[F]: 280 | [G]: 46500 | [H]: 13020000 | [I]: 78400
+3.10,65,[F]: 350 | [G]: 49100 | [H]: 17185000 | [I]: 122500
+3.10,66,[F]: 200 | [G]: 36700 | [H]: 7340000 | [I]: 40000
+3.10,67,[F]: 160 | [G]: 32000 | [H]: 5120000 | [I]: 25600
+3.10,68,[F]: 240 | [G]: 44500 | [H]: 10680000 | [I]: 57600
+3.10,69,[F]: 1230 | [G]: 208800 | [H]: 53345000 | [I]: 324100
+3.10,71,[F]: b | [G]: = | [H]: (5*53345000)-(1230*208800)
+3.10,72,[H]: (5*324100)-(1230^2)
+3.10,74,[H]: 9901000
+3.10,75,[H]: 107600
+3.10,77,[F]: b | [G]: = | [H]: 92.01672862453532 | [I]: $ per unit
+3.10,79,[F]: a | [G]: = | [H]: 208800 | [I]: - | [J]: (92.02*1230)
+3.10,80,[H]: 5 | [J]: 5
+3.10,82,[H]: 95619.459
+3.10,83,[H]: 5
+3.10,85,[F]: a | [G]: = | [H]: 19123.8918
+3.10,87,[F]: y | [G]: = | [H]: 19123.8918 | [I]: + | [J]: 92.02 | [K]: x
+3.10,89,[F]: Forecasted costs
+3.10,90,[F]: Interpolation | [G]: 240 | [H]: units | [I]: 41207.90666988848 | [J]: $ | [K]: 19124+(92.02*240)
+3.10,91,[F]: Extrapolation | [G]: 700 | [H]: units | [I]: 83535.60183717472 | [J]: $ | [K]: 19124+(92.02*700)
+3.10,94,[D]: Time series
+3.10,95,[E]: Data collected over time
+3.10,96,"[E]: Eg: monthly sales, yearly outputs, weekly demand"
+3.10,98,"[E]: Units of time will be in years, months, weeks, days, hours, minutes, seconds"
+3.10,100,[E]: x (Time) | [F]: y (dependent on time)
+3.10,102,[E]: Time series is analysed to help forecasting
+3.10,104,[E]: Components of time series
+3.10,105,[D]: Line of best fit | [F]: Trend | [G]: - | [H]: Long run average
+3.10,106,[F]: Variation | [G]: - | [H]: Difference between actual data and trend (average data)
+3.10,108,[F]: Actual | [G]: - | [H]: Trend -+ variation
+3.10,118,[G]: x - sales units
+3.10,122,[F]: The average score is 35 marks
+3.10,124,[H]: Average sales units
+3.10,125,[G]: Month 1 | [I]: sum of 30 days sales/30 | [K]: average sales - 50 units | [N]: Day 5 Actual | [O]: 45 units
+3.10,126,[G]: Month 2 | [N]: Variation | [O]: units
+3.10,127,[G]: Month 3
+3.10,129,[F]: Types of variations
+3.10,130,[G]: Seasonal variation | [I]: caused by seasonal factors
+3.10,131,[F]: assume 0 | [G]: Cyclical variation | [I]: caused by economic cycles
+3.10,132,"[F]: assume 0 | [G]: Random variation | [I]: caused by unexpected factors like pandemic, flood, natural calamities, wars"
+3.10,134,[F]: Phases of economic cycles
+3.10,135,[G]: Recession
+3.10,136,[G]: Depression
+3.10,137,[G]: Recovery
+3.10,138,[G]: Boom
+3.10,140,[G]: Total variation | [H]: = | [I]: SV + CV + RV
+3.10,141,[H]: = | [I]: SV + 0 + 0
+3.10,143,[G]: Time series data | [H]: = | [I]: Trend | [J]: + SV + CV + RV
+3.10,144,[I]: Trend + SV + 0
+3.10,145,[F]: Additive method | [G]: Time series data | [H]: = | [I]: Trend +- SV | [J]: $
+3.10,146,[F]: Multiplicative method | [G]: Time series data | [H]: = | [I]: Trend * SV | [J]: %
+3.10,149,[G]: Forecasting steps | [I]: Sales revenue forecast for the next year
+3.10,151,[I]: Take the past 10 years
+3.10,152,[I]: Find the trend - long term average  - moving averages
+3.10,153,[I]: Calculate the SV
+3.10,154,[I]: Extrapolate the trend into the future year
+3.10,155,[I]: Trend sales for next year
+3.10,156,[I]: Adjust the trend for the forecasted SV for next year
+3.10,157,[I]: Usually we assume constant SV
+3.10,158,[I]: You get forecasted figure for the future period
+3.10,161,[I]: Trend - average movement in the long term
+3.10,163,[H]: Avg = | [I]: Sum of items | [K]: one value
+3.10,164,[I]: no of items
+3.10,166,"[I]: With one value we can only plot a point on the graph, we cannot draw a line"
+3.10,168,[H]: Trend line is drawn using multiple average values
+3.10,169,[H]: We use moving average method to get multiple averages
+3.10,171,[H]: Illustration 3 | [I]: Three MAV sum
+3.10,172,[K]: Trend line
+3.10,173,[I]: Years | [J]: Sales units | [K]: 3 years MAV | [L]: SV
+3.10,174,[H]: 1 | [I]: 20X0 | [J]: 390
+3.10,175,[H]: 2 | [I]: 20X1 | [J]: 380 | [K]: 410 | [L]: -30
+3.10,176,[H]: 3 | [I]: 20X2 | [J]: 460 | [K]: 430 | [L]: 30 | [N]: 20
+3.10,177,[H]: 4 | [I]: 20X3 | [J]: 450 | [K]: 460 | [L]: -10 | [N]: 30
+3.10,178,[H]: 5 | [I]: 20X4 | [J]: 470 | [K]: 453.3333333333333 | [L]: 16.666666666666686 | [N]: -6.666666666666686
+3.10,179,[H]: 6 | [I]: 20X5 | [J]: 440 | [K]: 470 | [L]: -30 | [N]: 16.666666666666686
+3.10,180,[H]: 7 | [I]: 20X6 | [J]: 500 | [L]: 500
+3.10,181,[H]: n=odd | [I]: Take 3 MAV or 5 MAV or 7 MAV | [N]: 60
+3.10,182,[H]: n=even | [I]: Take 2 MAV or 4 MAV | [N]: 4
+3.10,183,[K]: Example of trend calculations
+3.10,184,[H]: Week 1 | [I]: day 1 | [K]: y | [L]: = | [M]: a+bx | [N]: 15
+3.10,185,[I]: day 2 | [K]: y | [L]: = | [M]: 5+2x where x=1 is Q1
+3.10,186,[I]: day 3
+3.10,187,[I]: day 4
+3.10,188,[I]: day 5
+3.10,189,[I]: day 6
+3.10,190,[I]: day 7
+3.10,191,[H]: week 2 | [I]: day 1
+3.10,192,[I]: day 2
+3.10,193,[I]: day 3
+3.10,194,[I]: day 4
+3.10,195,[I]: day 5
+3.10,196,[I]: day 6
+3.10,197,[I]: day 7
+3.10,200,[I]: Illustration 8 | [L]: Trend line
+3.10,201,[H]: Year | [I]: Quarter | [J]: Volume of sales '000 | [K]: 4 MAV | [L]: Midpoint (add 2 values/2) | [N]: SV (additive) | [O]: SV (multiplicative)
+3.10,202,[H]: 20X5 | [I]: 1 | [J]: 600 | [N]: Actual - Trend | [O]: Actual/Trend | [Q]: SV/Trend
+3.10,203,[I]: 2 | [J]: 840 | [Q]: Trend=100%
+3.10,204,[K]: 645
+3.10,205,[I]: 3 | [J]: 420 | [L]: 650 | [N]: -230 | [O]: 0.6461538461538462 | [P]: 420/650 | [Q]: -0.35384615384615387 | [R]: SV
+3.10,206,[K]: 655
+3.10,207,[I]: 4 | [J]: 720 | [L]: 657.5 | [N]: 62.5 | [O]: 1.0950570342205324 | [Q]: 0.09505703422053231
+3.10,208,[K]: 660
+3.10,209,[H]: 20X6 | [I]: 1 | [J]: 640 | [L]: 660 | [N]: -20 | [O]: 0.9696969696969697 | [Q]: -0.030303030303030304
+3.10,210,[K]: 660
+3.10,211,[I]: 2 | [J]: 860 | [L]: 662.5 | [N]: 197.5 | [O]: 1.2981132075471697 | [Q]: 0.2981132075471698
+3.10,212,[K]: 665
+3.10,213,[I]: 3 | [J]: 420 | [L]: 668.75 | [N]: -248.75 | [O]: 0.6280373831775701 | [Q]: -0.3719626168224299
+3.10,214,[K]: 672.5
+3.10,215,[I]: 4 | [J]: 740 | [L]: 677.5 | [N]: 62.5 | [O]: 1.0922509225092252 | [Q]: 0.09225092250922509
+3.10,216,[K]: 682.5
+3.10,217,[H]: 20X7 | [I]: 1 | [J]: 670 | [L]: 683.75 | [N]: -13.75 | [O]: 0.979890310786106 | [Q]: -0.02010968921389397
+3.10,218,[K]: 685
+3.10,219,[I]: 2 | [J]: 900 | [L]: 687.5 | [N]: 212.5 | [O]: 1.309090909090909 | [Q]: 0.3090909090909091
+3.10,220,[K]: 690
+3.10,221,[I]: 3 | [J]: 430
+3.10,223,[I]: 4 | [J]: 760
+3.10,227,[I]: Adjusted average SV for forecasting purposes
+3.10,229,[I]: Multiplicative method | [K]: The sum of average SV should be equal to the number of columns in consideration
+3.10,230,"[K]: If theres any difference, adjust it equally across all columns"
+3.10,231,[K]: 1 | [L]: 1 | [M]: 1 | [N]: 1 | [P]: 4
+3.10,232,[K]: Q1 | [L]: Q2 | [M]: Q3 | [N]: Q4
+3.10,233,[J]: 20X5 | [M]: 0.646 | [N]: 1.095
+3.10,234,[J]: 20X6 | [K]: 0.97 | [L]: 1.298 | [M]: 0.628 | [N]: 1.092
+3.10,235,[J]: 20X7 | [K]: 0.98 | [L]: 1.309
+3.10,236,[J]: Average SV each quarter | [K]: 0.975 | [L]: 1.3035 | [M]: 0.637 | [N]: 1.0935000000000001 | [Q]: 4.009
+3.10,237,[K]: -0.00225 | [L]: -0.00225 | [M]: -0.00225 | [N]: -0.00225 | [Q]: -0.009 | [R]: -0.00225
+3.10,238,[H]: Used for forecasting | [J]: Adjusted average SV | [K]: 0.97275 | [L]: 1.30125 | [M]: 0.63475 | [N]: 1.09125 | [Q]: 4
+3.10,240,[J]: Rule | [K]: 1 | [L]: 1 | [M]: 1 | [N]: 1 | [P]: 4
+3.10,242,[J]: In additive method | [K]: The sum of seasonal variations should be zero
+3.10,243,"[K]: If its not zero, adjust the difference equally across the columns"
+3.10,247,[J]: Activity  6
+3.10,248,[J]: Sum of SV | [K]: = | [L]: 2
+3.10,249,[L]: -2
+3.10,250,[J]: Required difference | [L]: 0
+3.10,253,[J]: Year 1 | [K]: Q1 | [L]: x=1
+3.10,254,[K]: Q2 | [L]: x=2
+3.10,255,[K]: Q3 | [L]: 3
+3.10,256,[K]: Q4 | [L]: 4
+3.10,257,[J]: Year 2 | [K]: Q1 | [L]: 5
+3.10,258,[K]: Q2 | [L]: 6
+3.10,259,[K]: Q3 | [L]: 7
+3.10,260,[K]: Q4 | [L]: 8
+3.10,261,[J]: Year 3 | [K]: Q1 | [L]: 9
+3.10,262,[K]: Q2 | [L]: 10
+3.10,263,[K]: Q3 | [L]: 11
+3.10,264,[K]: Q4 | [L]: 12
+3.10,265,[J]: Year 4 | [K]: Q1 | [L]: 13
+3.10,266,[K]: Q2 | [L]: 14
+3.10,267,[K]: Q3 | [L]: 15
+3.10,268,[K]: Q4 | [L]: 16
+3.10,269,[J]: Yr 5 | [K]: Q1 | [L]: 17
+3.10,270,[K]: Q2 | [L]: 18
+3.10,271,[K]: Q3 | [L]: 19 | [P]: SV/Trend*100 | [S]: Actual/Trend*100
+3.10,272,[K]: Q4 | [L]: 20 | [N]: Trend (y=400+20x) | [P]: SV | [Q]: Forecast
+3.10,273,[J]: Yr 6 | [K]: Q1 | [L]: 21 | [N]: 820 | [P]: -0.05 | [Q]: 779 | [S]: 0.95
+3.10,274,[K]: Q2 | [L]: 22 | [N]: 840 | [P]: 0.1 | [Q]: 924.0000000000001 | [S]: 1.1
+3.10,275,[K]: Q3 | [L]: 23 | [N]: 860 | [P]: 0.2 | [Q]: 1032 | [S]: 1.2
+3.10,276,[K]: Q4 | [L]: 24 | [N]: 880 | [P]: -0.25 | [Q]: 660 | [S]: 0.75
+3.10,280,[Q]: (350-400) | [R]: (50/3 qtrs)
+3.10,281,[N]: Q1 | [O]: 400
+3.10,282,[N]: Q2 | [O]: 415
+3.10,283,[N]: Q3 | [O]: 420
+3.10,284,[N]: Q4 | [O]: 450 | [Q]: 50 | [R]: 16.666666666666668
+3.10,285,[M]: Yr 2 | [N]: Q1 | [O]: 467
+3.10,286,[N]: Q2 | [O]: 484
+3.10,426,[H]: Doubts'
+3.10,427,[H]: Kit-3.18 | [J]: Difference in revenue | [K]: 100000
+3.10,428,[J]: Difference in ad exp | [K]: 4000
+3.10,430,[K]: 25 | [L]: $ per $ of ad exp
+3.10,432,[J]: Total revenue at 2 | [K]: 125000
+3.10,433,[J]: Ad exp related reve | [K]: 62500
+3.10,434,[K]: 62500
+3.10,438,[J]: 4950
+3.10,439,[J]: 3000
+3.10,441,[J]: 1.65
+4.10,2,[B]: Homework
+4.10,3,"[C]: Activity 10, 11 of chapter forecasting"
+4.10,4,[C]: Activity 3 of summarising and analysing data
+4.10,5,[C]: Read and do all activities and illustrations in forecasting and summarising and analysing data
+4.10,7,[B]: Time Series
+4.10,8,[B]: Linear Regression | [H]: Study plan for each chapter
+4.10,9,[D]: r^2 | [E]: Coefficient of determination | [H]: Recordings
+4.10,10,[C]: A | [D]: 1 | [H]: Read the chpater
+4.10,11,[C]: B | [D]: 0.16000000000000003 | [E]: 0.4 | [H]: Prepare flowchart
+4.10,12,[C]: C | [D]: 0.36 | [H]: Take a break for 6 hours
+4.10,13,[C]: D | [D]: 1 | [H]: Do 10 MCQs
+4.10,15,[B]: Total cost of production  (y) | [D]: Vs | [E]: Volume of output(x)
+4.10,16,[D]: 100%?
+4.10,17,[C]: Labor efficiency?
+4.10,18,[C]: Idle time? | [F]: 80% of total cost is affected by output
+4.10,19,[C]: Machine breakdowns? | [F]: 20% is influenced by factors such as these listed here
+4.10,20,[C]: Wastage in pdn?
+4.10,21,[C]: Quality of raw materials?
+4.10,22,[C]: Automation of production?
+4.10,23,[C]: Prices of input resources?
+4.10,26,[C]: SP | [D]: 15 | [F]: MC + Profit mark up (80% on VC)
+4.10,28,[C]: Full cost | [D]: ? | [F]: Fixed pdn cost is 50% of VC
+4.10,31,[C]: SP | [D]: 15 | [E]: 1.8 | [G]: Mark up | [H]: profit as a % on cost
+4.10,32,[C]: MC | [D]: 8.333333333333332 | [E]: 1 | [G]: Margin | [H]: profit as a % on SP
+4.10,33,[C]: Profit | [D]: 6.666666666666666 | [E]: 0.8
+4.10,34,[G]: cost -100% | [I]: Cost-80%
+4.10,35,[C]: Fixed OH | [D]: 4.166666666666666 | [E]: (50% of MC is FC) | [G]: Profit -20% of cost | [I]: Profit -20% of SP
+4.10,36,[G]: SP-120% | [I]: SP-100%
+4.10,37,[C]: Full cost | [D]: 12.499999999999998 | [G]: Mark up | [I]: Margin
+4.10,41,[D]: y | [E]: = | [F]: 97000 | [G]: Trend
+4.10,42,[D]: SV | [E]: = | [F]: -1500 | [G]: SV
+4.10,43,[F]: 95500 | [G]: Forecast
+4.10,46,[D]: Trend | [E]: = | [F]: 470
+4.10,47,[D]: SV | [E]: = | [F]: 517
+4.10,49,[C]: 4 moving avg | [D]: 2250
+4.10,50,[C]: 4 moving avg | [D]: 2750
+4.10,52,[C]: Midpoint | [D]: 2500
+4.10,55,[C]: Year 1 Q1 | [D]: Trend | [E]: 41000
+4.10,56,[D]: Actual | [E]: 47560
+4.10,57,[D]: SV | [E]: 6560 | [F]: 0.16
+4.10,59,[C]: Yr 2 Q1 | [D]: Trend | [E]: 45000
+4.10,60,[D]: SV | [E]: 7200 | [F]: (16% of 45000)
+4.10,61,[D]: Forecast | [E]: 52200
+4.10,64,[C]: NSE | [D]: NIFTY50 | [E]: 50 bluechip
+4.10,65,[C]: BSE | [D]: SENSEX
+4.10,67,[D]: Index | [E]: Indices
+4.10,68,[D]: Measures the change in the variable over time
+4.10,70,[D]: Cost of living index | [F]: CPI | [G]: Consumer Price Index | [I]: Basket full of items that are required for a basic life in the country
+4.10,71,[F]: RPI | [G]: Retail Price Index
+4.10,73,[D]: Single index
+4.10,74,[E]: Price index | [F]: = | [G]: p1 | [H]: Current year price
+4.10,75,[G]: p0 | [H]: Base year price
+4.10,77,[E]: Qty index | [F]: = | [G]: q1 | [H]: Current yr qty
+4.10,78,[G]: q0 | [H]: Base yr qty
+4.10,80,[C]: Illustration 1 | [E]: 0.5 | [F]: * 100 | [G]: = | [H]: 125 | [I]: points
+4.10,81,[E]: 0.4
+4.10,82,[C]: Multi item price index | [G]: Multi item qty index
+4.10,83,[E]: Sum of p1 | [H]: Sum of q1
+4.10,84,[E]: Sum of p0 | [H]: Sum of q0
+4.10,86,[E]: p0 | [F]: p1
+4.10,87,[D]: A | [E]: x | [F]: x
+4.10,88,[D]: B | [E]: x | [F]: x
+4.10,89,[D]: C | [E]: x | [F]: x
+4.10,90,[D]: D | [E]: x | [F]: x
+4.10,91,[E]: Sum of p0 | [F]: Sum of p1
+4.10,93,[C]: Activity 9 | [E]: Base yr | [F]: Current yr
+4.10,94,[D]: Fizzy drink | [E]: 2 | [F]: 2.1
+4.10,95,[D]: Pizza | [E]: 3.5 | [F]: 3.55
+4.10,96,[D]: Choc | [E]: 0.55 | [F]: 0.6
+4.10,97,[E]: 6.05 | [F]: 6.25
+4.10,99,[F]: 1.0330578512396695 | [G]: (6.25/6.05)
+4.10,100,[C]: Weighted indices
+4.10,102,[C]: Laaspeyre's model | [F]: Base year weights
+4.10,104,[D]: Weighted price index | [F]: = | [G]: Sum of p1q0
+4.10,105,[G]: Sum of p0q0
+4.10,107,[D]: Weighted qty index | [F]: = | [G]: Sum of q1p0
+4.10,108,[G]: Sum of q0p0
+4.10,110,[C]: Illustration 5
+4.10,111,[E]: q0 | [F]: p0 | [G]: pn or p1
+4.10,112,[D]: Bread | [E]: 6 | [F]: 20 | [G]: 40
+4.10,113,[D]: Tea | [E]: 2 | [F]: 25 | [G]: 30
+4.10,114,[D]: Caviar | [E]: 0.067 | [F]: 450 | [G]: 405
+4.10,117,[E]: pnq0 | [F]: p0q0
+4.10,118,[D]: Bread | [E]: 240 | [F]: 120
+4.10,119,[D]: Tea | [E]: 60 | [F]: 50
+4.10,120,[D]: Caviar | [E]: 27.135 | [F]: 30.150000000000002
+4.10,121,[D]: Sum | [E]: 327.135 | [F]: 200.15
+4.10,123,[D]: Weighted price index | [F]: 1.634449163127654
+4.10,124,[D]: Using base yr weight
+4.10,126,[E]: p1*q0
+4.10,127,[E]: p0*q0
+4.10,129,[C]: Paasche's Index | [D]: (Current year weights)
+4.10,131,[C]: Weighted Price index | [D]: = | [E]: sum of p1q1
+4.10,132,[E]: sum of p0q1
+4.10,134,[C]: Weighted qty index | [D]: = | [E]: sum of q1p1
+4.10,135,[E]: sum of q0p1
+4.10,137,[C]: Illustration 6 | [D]: p1q1 | [E]: p0q1
+4.10,138,[C]: Bread | [D]: 200 | [E]: 100
+4.10,139,[C]: Tea | [D]: 45 | [E]: 37.5
+4.10,140,[C]: Caviar | [D]: 48.6 | [E]: 54
+4.10,141,[C]: Total | [D]: 293.6 | [E]: 191.5
+4.10,143,[C]: Weighted price index | [D]: = | [E]: 1.533159268929504
+4.10,145,[C]: Illustration 7
+4.10,146,[D]: Sum of q1p00
+4.10,147,[D]: Sum of q0p0 | [E]: 300 | [F]: m
+4.10,149,[C]: Sum of q1p0
+4.10,150,[C]: A | [D]: 30
+4.10,151,[C]: B | [D]: 60
+4.10,152,[C]: C | [D]: 108
+4.10,153,[C]: D | [D]: 150
+4.10,154,[D]: 348
+4.10,156,[C]: Weighted qty index | [D]: 1.16
+4.10,160,[C]: Activity 12
+4.10,161,[C]: SQRT of | [D]: Laaspeyre * Paasche
+4.10,162,[C]: SQRT of | [D]: 18508.28
+4.10,163,[C]: Fisher's ideal index | [D]: 136.04513956771848
+4.10,166,[C]: Current yr | [D]: p1 or pn | [F]: q1
+4.10,167,[C]: Base yr | [D]: p0 | [F]: q0
+4.10,169,[A]: Laaspeyre | [C]: weighted price index | [D]: p1q0 | [E]: $11 for 1 kg
+4.10,170,[D]: p0q0 | [E]: $10 for 1 kg
+4.10,172,[A]: Paasche | [C]: Weighted price index | [D]: p1q1 | [E]: $11 for 0.75 kg | [G]: q1p1 | [H]: weighted qty index
+4.10,173,[D]: p0q1 | [E]: $10 * 0.75 kg | [G]: q0p1
+4.10,176,[C]: Product's life cycle
+4.10,177,[D]: R&D | [E]: cost is incurred | [G]: loss making
+4.10,178,[D]: Introduction | [E]: Initial mrkg is very high | [G]: loss making
+4.10,179,[E]: Revenue slowly occurs
+4.10,180,[D]: Growth | [E]: Revenues steeply increase
+4.10,181,[E]: Breakeven occurs
+4.10,182,[D]: Maturity | [E]: Sales and profits are at the peak
+4.10,183,[E]: Maximum demand
+4.10,184,[D]: Decline | [E]: Sales and profits fall
+4.10,187,[G]: $ | [I]: Units
+4.10,188,[G]: 165000 | [I]: 17000
+4.10,189,[G]: 140000 | [I]: 22000
+4.10,190,[E]: Diff in costs/units | [G]: 25000 | [H]: VC | [I]: 5000 | [J]: units
+4.10,192,[F]: VC per unit | [G]: = | [H]: 25000/5000 | [I]: $5 per unit
+4.10,195,[F]: TC | [G]: 140000
+4.10,196,[F]: VC | [G]: 85000
+4.10,197,[G]: 55000 | [H]: below 18000 units
+4.10,198,[G]: 60000 | [H]: Above 18000 units
+4.10,200,[D]: Summarising and analysing data
+4.10,201,[F]: Big data
+4.10,203,[F]: Characteristics of big data
+4.10,204,[G]: Volume | [H]: Trillions and trillions
+4.10,205,[G]: Velocity | [H]: Speed of collection
+4.10,206,"[G]: Variety | [H]: Text, structured, images, pictures, videos, voice notes etc"
+4.10,207,[G]: Verocity | [H]: Truthfulness ?
+4.10,208,[G]: Value | [H]: value derived by the org. Building competitive edge
+4.10,210,[G]: Descriptive analytics | [I]: what has happened?
+4.10,211,[G]: Diagnostic analytics | [I]: why has it happened?
+4.10,212,[G]: Predictive analytics | [I]: what will happen?
+4.10,213,[G]: Prescriptive analytics | [I]: What to do to deal with it?
+4.10,215,[G]: Inferential analysis
+4.10,216,[G]: Analysing sample to understand or predict the population
+4.10,218,[G]: Frequency distribution
+4.10,219,[H]: List of items along with the no of occurrences
+4.10,221,[G]: Grouped frequency distribution
+4.10,223,[G]: Mean | [H]: = | [I]: Sum of x | [K]: 1393
+4.10,224,[I]: n | [K]: 20
+4.10,226,[K]: 69.65
+4.10,228,[G]: Mean | [H]: = | [I]: Sum of fx
+4.10,229,[I]: Sum of f
+4.10,230,[H]: x | [I]: f | [J]: fx
+4.10,231,[H]: 65 | [I]: 1 | [J]: 65 | [M]: 9347.5
+4.10,232,[H]: 66 | [I]: 0 | [J]: 0
+4.10,233,[H]: 67 | [I]: 2 | [J]: 134
+4.10,234,[H]: 68 | [I]: 2 | [J]: 136
+4.10,235,[H]: 69 | [I]: 4 | [J]: 276
+4.10,236,[H]: 70 | [I]: 5 | [J]: 350
+4.10,237,[H]: 71 | [I]: 3 | [J]: 213
+4.10,238,[H]: 72 | [I]: 1 | [J]: 72
+4.10,239,[H]: 73 | [I]: 1 | [J]: 73
+4.10,240,[H]: 74 | [I]: 1 | [J]: 74
+4.10,241,[I]: 20 | [J]: 1393
+4.10,244,[G]: Mode or modal value
+4.10,245,[H]: The item with the highest frequency
+4.10,247,[G]: Median
+4.10,248,[H]: The middle value in an array
+4.10,249,[H]: Make sure to arrange the array in either ascending or descending order
+4.10,250,[H]: n=odd - n+1/2
+4.10,251,[H]: n=even - two middle values/2
+4.10,253,[G]: Measures of dispersion
+4.10,254,[H]: Standard deviation | [J]: average deviation from the mean
+4.10,255,[H]: Variance
+4.10,256,[H]: Coefficient of variation
+4.10,258,[H]: x | [I]: Mean | [J]: (x-Mean) | [K]: (x-mean)^2
+4.10,259,[G]: 1 | [H]: 2 | [I]: 7 | [J]: -5 | [K]: 25
+4.10,260,[G]: 2 | [H]: 4 | [I]: 7 | [J]: -3 | [K]: 9
+4.10,261,[H]: 6 | [I]: 7 | [J]: -1 | [K]: 1
+4.10,262,[H]: 8 | [I]: 7 | [J]: 1 | [K]: 1
+4.10,263,[H]: 10 | [I]: 7 | [J]: 3 | [K]: 9
+4.10,264,[H]: 12 | [I]: 7 | [J]: 5 | [K]: 25
+4.10,265,[J]: sum | [K]: 70
+4.10,266,[J]: n | [K]: 6
+4.10,268,[J]: Variance | [K]: 11.666666666666666 | [M]: SD | [N]: = | [O]: SQRT | [P]: of (x-mean)^2
+4.10,269,[P]: n
+4.10,270,[J]: Std deviation | [K]: SQRT (11.67)
+4.10,271,[J]: Std deviation | [K]: 3.415650255319866
+4.10,273,[J]: Variance | [K]: = | [L]: std deviation^2
+4.10,274,[J]: Std deviation | [K]: = | [L]: SQRT of variance
+4.10,276,[H]: Cofficient of variation
+4.10,277,[J]: Std deviation as a % of mean
+4.10,279,[I]: Country A | [K]: Country B
+4.10,280,[H]: Mean wage | [I]: 100 | [K]: 100
+4.10,281,[H]: Std deviation | [I]: 60 | [K]: 75
+4.10,282,[G]: Coefficient of variation | [I]: 0.6 | [K]: 0.75
+4.10,283,[I]: Safer
+4.10,285,[I]: Whichever option has less spread or dispersion is safe!
+4.10,287,[I]: Average deviation -actual wage below the mean
+4.10,289,[H]: Actual wage | [I]: 40 | [K]: 25
+10.10,3,[D]: Chapter 5 - Summarising and analysing data
+10.10,4,[D]: Activity 4
+10.10,5,[E]: x | [F]: f | [G]: fx | [H]: x^2 | [I]: fx^2 | [K]: fx^2 | [L]: (fx)^2
+10.10,6,[E]: 1 | [F]: 10 | [G]: 10 | [H]: 1 | [I]: 10 | [K]: f * x^2 | [L]: fx * fx
+10.10,7,[E]: 3 | [F]: 14 | [G]: 42 | [H]: 9 | [I]: 126
+10.10,8,[E]: 5 | [F]: 154 | [G]: 770 | [H]: 25 | [I]: 3850
+10.10,9,[E]: 7 | [F]: 292 | [G]: 2044 | [H]: 49 | [I]: 14308
+10.10,10,[E]: 9 | [F]: 493 | [G]: 4437 | [H]: 81 | [I]: 39933
+10.10,11,[E]: 11 | [F]: 404 | [G]: 4444 | [H]: 121 | [I]: 48884
+10.10,12,[E]: 13 | [F]: 164 | [G]: 2132 | [H]: 169 | [I]: 27716
+10.10,13,[E]: 15 | [F]: 48 | [G]: 720 | [H]: 225 | [I]: 10800
+10.10,14,[E]: 17 | [F]: 21 | [G]: 357 | [H]: 289 | [I]: 6069
+10.10,15,[F]: 1600 | [G]: 14956 | [H]: 969 | [I]: 151696
+10.10,19,[G]: SQRT | [H]: of | [I]: 151696 | [J]: - | [K]: (14956/1600)^2
+10.10,20,[I]: 1600
+10.10,22,[K]: 9.3475
+10.10,23,[I]: 94.81 | [J]: - | [K]: 87.37575625000001
+10.10,25,[G]: SQRT | [H]: of | [I]: 7.434243749999993
+10.10,27,[G]: 2.7265809634045333
+10.10,29,[G]: 2726.580963404533 | [H]: miles
+10.10,32,[E]: Median
+10.10,33,[F]: Median | [H]: n= odd number | [J]: (n+1)/2
+10.10,34,[F]: Median | [H]: n = even number | [J]: (add two middle values)/2
+10.10,38,[E]: Coefficient of variation
+10.10,39,[G]: Standard deviation/ mean *100
+10.10,41,[G]: Mean score
+10.10,42,[E]: 1 | [F]: 20 | [G]: 60 | [H]: -40 | [I]: 1600
+10.10,43,[E]: 2 | [F]: 40 | [G]: 60 | [H]: -20 | [I]: 400
+10.10,44,[E]: 3 | [F]: 60 | [G]: 60 | [H]: 0 | [I]: 0
+10.10,45,[E]: 4 | [F]: 80 | [G]: 60 | [H]: 20 | [I]: 400
+10.10,46,[E]: 5 | [F]: 100 | [G]: 60 | [H]: 40 | [I]: 1600
+10.10,47,[I]: 4000
+10.10,48,[F]: 300 | [I]: 5
+10.10,50,[I]: 800
+10.10,52,[G]: Batch A | [I]: 28.284271247461902 | [J]: marks | [L]: 0.4666666666666667 | [M]: coefficient of variance
+10.10,53,[M]: (This s better )
+10.10,55,[F]: 100 | [G]: 60 | [H]: 40 | [I]: 1600
+10.10,56,[F]: 100 | [G]: 60 | [H]: 40 | [I]: 1600
+10.10,57,[F]: 20 | [G]: 60 | [H]: -40 | [I]: 1600
+10.10,58,[F]: 40 | [G]: 60 | [H]: -20 | [I]: 400
+10.10,59,[F]: 40 | [G]: 60 | [H]: -20 | [I]: 400
+10.10,61,[I]: 5600
+10.10,62,[I]: 5
+10.10,64,[I]: 1120
+10.10,66,[G]: Batch B | [I]: 33.46640106136302 | [L]: 0.5577733510227171 | [M]: coefficient of variance
+10.10,68,[E]: Standard normal distribution curve
+10.10,69,[F]: It is bell shaped
+10.10,70,"[F]: Mean is at the centre. Mean, median and mode are all same"
+10.10,71,[F]: Mean is 0 and standard deviation is 1
+10.10,72,[F]: The total area under the curve is 100
+10.10,73,[F]: 50% of items are distributed on each side of the mean
+10.10,74,[F]: It is symmetrical
+10.10,105,[E]: The row + column headings in the std normal distribution curve
+10.10,106,[E]: Indicates 'z' score.
+10.10,108,[E]: 0.6 + 0.05 = 0.65
+10.10,109,[E]: 1.5 + 0.04 = 1.54
+10.10,111,"[E]: For the data that is available, we have to calculate z score only then we can use std normal distr. Table"
+10.10,114,[E]: z score | [F]: = | [G]: x-miu | [H]: u like figure - miu (mean)
+10.10,115,[G]: Std deviation | [H]: zero like figure with a knot on top - sigma - std deviation
+10.10,117,[G]: x is the data item
+10.10,119,"[E]: say, z score of | [F]: = | [G]: 2.6"
+10.10,121,[E]: Illustration6
+10.10,122,[F]: 1 | [G]: z score | [H]: = | [I]: -2 | [J]: 0.4772 | [L]: Percentage of data lying between mean and 2 and between mean and -2
+10.10,123,[F]: 2 | [G]: z score | [H]: = | [I]: -1 | [J]: 0.3413
+10.10,124,[F]: 3 | [G]: z score | [H]: = | [I]: -0.8333333333333334 | [J]: 0.2967
+10.10,126,[F]: Illustration 7
+10.10,129,[G]: ??=50%-27.04%
+10.10,137,[I]: z score | [J]: = | [K]: (12000-14000)/2700
+10.10,138,[K]: -0.7407407407407407
+10.10,140,[K]: 0.2704 | [M]: % of item lay between mean and x
+10.10,141,[M]: between 12000 and 14000 -27.04%
+10.10,144,[N]: z score | [O]: % from table
+10.10,145,[N]: -1.1111111111111112 | [O]: 0.3665
+10.10,146,[N]: 1.8518518518518519 | [O]: 0.4678
+10.10,147,[O]: 0.8343
+10.10,155,[H]: Activity 6
+10.10,156,[I]: 1 | [N]: z score | [O]: % from table
+10.10,157,[N]: 2.2666666666666666 | [O]: 0.4884
+10.10,164,[I]: Activity 7
+10.10,165,[J]: 0.8 | [K]: = | [L]: 50% + 30%
+10.10,167,[J]: z score | [K]: = | [L]: (x-mean)/SD
+10.10,168,[J]: 0.84 | [K]: = | [L]: x-150
+10.10,169,[L]: 20
+10.10,171,[J]: 16.8 | [K]: = | [L]: x-150
+10.10,172,[J]: x | [K]: = | [L]: 166.8
+10.10,176,[I]: 80% = 0.80
+10.10,182,[G]: Exam kit | [H]: 5.22
+10.10,190,[J]: SD | [K]: = | [L]: SQRT of variance
+10.10,191,[L]: 83.33066662399864
+10.10,193,[J]: z score | [K]: = | [L]: 0.7200230411059789 | [M]: (210-150)/83.33
+10.10,195,[L]: 0.2642
+10.10,197,[J]: Total area below 210 is 76.42%
+10.10,199,[G]: Exam kit | [H]: 5.21
+10.10,212,[L]: Std deviation | [M]: = | [N]: 5
+10.10,215,[J]: z score | [K]: = | [L]: 2.4
+10.10,216,[L]: 0.4918
+10.10,217,[N]: 0.0082
+10.10,218,[H]: Exam kit | [I]: 5.23 | [N]: 0.0082
+10.10,233,[K]: 0.125 | [L]: = | [M]: 0.125
+10.10,235,[K]: The percentage 12.5% occurs at 0.32 z score on the table
+10.10,238,[K]: z score | [L]: 0.32 | [M]: splits the area into 8 equal parts
+10.10,241,[I]: Expected Values | [K]: EV | [L]: Decision making technique
+10.10,242,[G]: One off projects
+10.10,243,[G]: Option A | [H]: outcome | [I]: probability | [L]: Option B
+10.10,244,[H]: x | [I]: p | [J]: xp | [L]: x | [M]: p | [N]: xp
+10.10,245,[G]: profit/loss | [H]: 20000 | [I]: 0.5 | [J]: 10000 | [L]: 90000 | [M]: 0.1 | [N]: 9000
+10.10,246,[G]: profit/loss | [H]: -5000 | [I]: 0.2 | [J]: -1000 | [L]: -25000 | [M]: 0.4 | [N]: -10000
+10.10,247,[G]: profit/loss | [H]: 50000 | [I]: 0.3 | [J]: 15000 | [L]: 45000 | [M]: 0.5 | [N]: 22500
+10.10,248,[I]: EV | [J]: 24000 | [M]: EV | [N]: 21500
+10.10,251,[H]: EV is not useful for one off projects like the above ones
+10.10,252,[H]: EV is useful for repeatitive decisions
+10.10,253,"[H]: In that case, EV indicates the average of all the outcomes recorded from the project"
+10.10,256,[I]: Std order size ?? -decision | [K]: 20 | [L]: packets | [M]: Long run average daily demand
+10.10,257,[I]: Daily demand | [K]: 20 | [L]: packs | [M]: 0.4666666666666667 | [N]: 14 days in a month | [P]: 9.333333333333334
+10.10,258,[K]: 30 | [L]: packs | [M]: 0.16666666666666666 | [N]: 5 days in a month | [P]: 5
+10.10,259,[K]: 15 | [L]: packs | [M]: 0.36 | [N]: 11 days in a month | [P]: 5.3999999999999995
+10.10,260,[P]: 19.733333333333334
+10.10,261,[K]: Probabilities are subjective
+10.10,262,[K]: EV is accurate only if probabilities are accurate
+10.10,265,[K]: Option A | [N]: Option B
+10.10,266,[J]: Likely | [K]: 2000 | [M]: Likely | [N]: 2500
+10.10,267,[J]: worst | [K]: -10000 | [M]: worst | [N]: -500
+10.10,268,[J]: Best | [K]: 40000 | [M]: Best | [N]: 5000
+10.10,269,[I]: Assumed EV to explain | [K]: EV =3000 | [N]: EV=3000
+10.10,272,[K]: Spread is huge in A compared to B
+10.10,273,[K]: Option B will be preferred
+10.10,277,[K]: Correlation | [M]: Relationship between x and y
+10.10,278,[K]: Correlation coefficient | [M]: r | [N]: type of correlation
+10.10,279,[K]: Coefficient of determination | [M]: r^2 | [N]: degree of correlation
+10.10,282,[J]: Home work
+10.10,283,[J]: 1 hour | [K]: Practice session tomorrow | [N]: from chapter 1 to 5
+study plan -10.10,3,[B]: Study Plan
+study plan -10.10,4,[C]: Make a schedule based on your time availability during the weekdays and during weekeknds
+study plan -10.10,5,[C]: Attend all live session
+study plan -10.10,6,[C]: the chapters completed over the live sessions on the weekends - should be covered in following weekdays
+study plan -10.10,7,"[C]: Read the chapter thoroughly, doing all activities and illustrations manually"
+study plan -10.10,8,[C]: After completing the chapter-make a short summar of the chapter -one pager
+study plan -10.10,9,[C]: Take a break preferably 8 hours -Do 10 MCQs from the chapter
+study plan -10.10,10,"[C]: If you had missed any live session, please watch the recordings and on the same day-do the chapter reading"
+study plan -10.10,11,[C]: Use class notes on the side when you read the chapters
+study plan -10.10,13,[B]: Revision Plan
+study plan -10.10,14,[C]: Revise one -two chapters a day | [F]: depends on time available for you
+study plan -10.10,15,"[C]: Use chapter wise notes in the LMS, use your own notes and chapter summary at the end of chapter in BPP"
+study plan -10.10,16,[C]: Study hub - skim read the chapter from there
+study plan -10.10,17,[C]: Random illustrations and activities can be done from the study hub chapters
+study plan -10.10,19,"[C]: Cover the remaining practice for the chapter from BPP, study hub including MTQs"
+study plan -10.10,20,[C]: Do mixed bank after completing syllabus
+study plan -10.10,21,[C]: Take three mocks
+study plan -10.10,22,[C]: Clear doubts via ask a doubt feature
+study plan -10.10,23,[C]: If you have a pile of doubts -schedule SMEs
+study plan -10.10,24,[C]: If you need motivation -schedule SMEs
+study plan -10.10,27,[B]: Exam booking
+study plan -10.10,28,[C]: ACCA global website
+study plan -10.10,29,[C]: Search -on demand cbe centers
+study plan -10.10,30,[D]: Find an on demand cbe centre
+study plan -10.10,31,[D]: select the ountry
+study plan -10.10,32,[D]: List of centers opens -look for zell-contact number is found there
+11.10,3,[B]: Chapter 6 - Accounting for materials
+11.10,5,[B]: Accounting
+11.10,6,[C]: Costing is the first step before accounting
+11.10,7,[C]: The process of estimating the cost per unit of a product or service
+11.10,9,[C]: Cost sheet or cost card | [E]: Help us track the actual costs
+11.10,10,[C]: Direct material cost per unit | [E]: Accounting for materials | [G]: Total COGS/ No of units used in pdn | [H]: 120 kgs costing $30 each | [K]: 3600 | [L]: $
+11.10,11,[C]: Direct labor cost per unit | [E]: Accounting for labor | [G]: ??
+11.10,12,"[C]: Variable pdn OH per unit | [E]: Accounting for overheads | [G]: machine costs, fuel for selling and distribution, sales commission etc"
+11.10,13,[C]: Fixed  pdn OH per unit | [E]: Accounting for overheads
+11.10,14,[C]: Total pdn cost per unit | [E]: sum
+11.10,16,[D]: Cost per unit | [H]: Budgeted units -Total fixed OH | [K]: 10000
+11.10,17,[D]: Set appropriate SP | [H]: Budgeted units | [K]: 2000 | [L]: units
+11.10,18,[D]: Assess profitability
+11.10,19,[D]: Financial reporting
+11.10,20,[I]: Fixed OH share per unit | [K]: 5 | [L]: $ per unit
+11.10,21,[D]: P&L -cost of goods sold | [E]: Opening inventory + Cost of production/ purchases - closing inventory
+11.10,22,[D]: Assets - current assets -inventory
+11.10,24,[D]: Can we create a budget without knowing the cost per unit?
+11.10,25,[D]: Can we make operational decision - make or buy? Optimum production plan? Variances?
+11.10,29,[D]: IAS 2 -Inventories
+11.10,30,[D]: All inventories should be valued at cost or NRV whichever is lower
+11.10,31,[E]: NRV -Net Realisable Value
+11.10,32,[C]: 1 | [D]: Raw materials | [E]: Sale price - cost to sell
+11.10,33,[C]: 2 | [D]: Work in progress | [E]: 4750 | [F]: NRV
+11.10,34,[C]: 3 | [D]: Finished goods | [E]: 250 | [F]: sales commission
+11.10,35,[C]: 4 | [D]: Consumables | [E]: 5000 | [F]: sale proceeds
+11.10,42,[D]: Documentation process to control inventory
+11.10,44,[D]: Principal - Agent | [E]: Agents operate on behalf of principal
+11.10,45,[D]: Owners - Stewardship | [E]: Board of directors act as stewards
+11.10,46,[E]: They protect and safeguard the assets of the org/owner
+11.10,48,[D]: Inventory cause costs for the org
+11.10,49,[D]: warehousing
+11.10,50,[D]: Carriage inwards
+11.10,51,[D]: ordering costs
+11.10,52,[D]: Warehouse maintenance
+11.10,53,[D]: Insurance for the goods
+11.10,54,[D]: Deterioration or damage of goods
+11.10,55,[D]: Securit guard salary
+11.10,56,[D]: CCTV
+11.10,57,[D]: Information systems like softwares
+11.10,58,[D]: Supervisors
+11.10,59,[D]: Inventory physical count
+11.10,60,[D]: Opportunity cost of capital tied up in inventories
+11.10,61,[D]: Depreciation of warehouse
+11.10,62,[D]: Theft of inventories
+11.10,63,[D]: Rent for warehouse
+11.10,64,[D]: Obsolete inventories - out of date goods are removed
+11.10,65,"[D]: Stock run out costs | [E]: loss of customers, unfulfilled orders,"
+11.10,66,[E]: High cost emergency orders
+11.10,69,[D]: If inventories levels are very low | [E]: = | [F]: stock run out costs
+11.10,70,[D]: If inventories levels are very high | [E]: = | [F]: high storage costs
+11.10,73,[D]: Just In Time -JIT technology
+11.10,75,"[D]: Toyota, Apple | [E]: JIT philosophy"
+11.10,77,[D]: Production commences JIT when customer places the order
+11.10,78,[D]: Raw materials are delivered JIT when production commences
+11.10,80,[D]: Zero inventory
+11.10,81,[D]: Inventories are a waste
+11.10,83,[D]: Supplier arrangement - supplier bears the warehousing costs
+11.10,84,[D]: Apple's distributors places orders - by assessing future demand
+11.10,87,[D]: Fully automated
+11.10,88,[D]: No manula interventrion
+11.10,89,[D]: Except for material cost - all other costs in the factory are fixed costs
+11.10,93,[D]: 50% theory | [E]: Documentation
+11.10,94,[D]: 50% practical
+11.10,96,[D]: Documentation controls
+11.10,97,[D]: Inventory management
+11.10,99,[D]: Material Requisition Note | [E]: MRN
+11.10,100,[D]: Production manager raises MRN ----- sends it to warehousekeeper
+11.10,102,[D]: If the material is int stock MRN is processed and materials transferred to production
+11.10,103,"[D]: If its not in stock,"
+11.10,104,[D]: Warehousekeeper raises Purchase requisition Note (PRN) and send it to
+11.10,105,[D]: Purchase manager
+11.10,107,[D]: Purchase manager invotes quotations - proposed prices of suppliers are found in quotations
+11.10,108,[D]: Terms and conditions are investigated
+11.10,109,[D]: Selective no of suppliers are filtered
+11.10,110,"[D]: Talks with them -negotiations- discounts, price, delivery lead time, transportation cost, risk in transit, etc"
+11.10,111,[D]: A supplier is chosen and Purchase order is placed
+11.10,113,[D]: A copy of purchase order (PO) is sent to the warehouse
+11.10,114,[D]: delivery is at the warehouse
+11.10,115,[D]: At the time delivery - delivery agent gets delivery note signed by the warehousekeeper
+11.10,116,[D]: Warehousekeeper checks for the quality and quantity of goods
+11.10,117,[D]: and prepares GRN -Goods Received Note contains qty of received items with no of good ones and defective ones
+11.10,118,[D]: Defective ones will be returned to the seller -purchase return - Debit Note is issued by us or Credit note from the supplier is received
+11.10,120,[D]: A copy of GRN to the accounts dept | [F]: GRN Vs PO
+11.10,121,[D]: A copy of PO is also sent to the accounts dept | [F]: GRN Vs Invoice
+11.10,122,[D]: Supplier sends invoice to the accounts dept
+11.10,123,[D]: If everything tallies -payment is released
+11.10,125,[D]: If there is excess or unused raw materials in the factory
+11.10,126,[D]: Pdn manager can return it to the warehouse - Material Return Note (MRN)
+11.10,127,[D]: Or transfer it to another dept that requires it  -Material Transfer Note (MTN)
+11.10,130,[C]: Dr | [D]: Material inventory account | [F]: Cr | [J]: Debit | [K]: Credit
+11.10,131,[C]: Opening stock | [E]: Purchase returns | [H]: Assets and expenses | [J]: Increase | [K]: Decrease
+11.10,132,[C]: Purchase of raw material | [E]: Material issues to production  (WIP) | [H]: Liabilities and income | [J]: decrease | [K]: increase
+11.10,133,[C]: Material returns from production | [E]: Production overhead (indirect material issues)
+11.10,134,[E]: Closing balance
+11.10,136,[D]: Physical stocktaking
+11.10,137,[E]: Periodic stocktaking | [G]: Yearly
+11.10,138,[E]: Continuous stocktaking | [G]: On a continuous -items are counted
+11.10,139,[G]: each item is counted atleast once a year
+11.10,143,[E]: Free Inventory
+11.10,144,[F]: Inventory in hand | [H]: 200 | [I]: units
+11.10,145,[F]: Add: supplier order not yet received | [H]: 350 | [I]: units
+11.10,146,[F]: Less: requisitions not yet issued | [H]: -150 | [I]: units
+11.10,147,[F]: Units available for use | [H]: 400 | [I]: units
+11.10,150,[G]: Bracelet | [H]: 60 | [I]: pieces
+11.10,151,[G]: Order not yet received | [H]: 15 | [I]: pieces
+11.10,152,[G]: Less: yet to be despatched | [H]: -20 | [I]: pieces
+11.10,153,[G]: Free inventory | [H]: 55 | [I]: pieces
+11.10,155,[F]: Inventory levels
+11.10,157,[E]: 25 units | [F]: Minimum level | [H]: Dangerous
+11.10,158,[E]: 120 units | [F]: Maximum level | [H]: ceiling where you stop increasing inventories further
+11.10,159,[E]: 60 units | [F]: Reorder level | [H]: the level at which you place the next order with the supplier
+11.10,160,[G]: Reorder qty - 25 units
+11.10,162,[E]: Reorder level | [F]: = | [G]: maximum lead time * maximum demand
+11.10,164,[E]: 6 | [F]: Lead time = 5 to 7 days | [H]: time bwt placing an order and receiving it
+11.10,165,[E]: 11 | [F]: Demand = 7 to 15 units
+11.10,167,[F]: Max lead time | [G]: 7 days
+11.10,168,[F]: Daily demand | [G]: 15 units
+11.10,169,[G]: 105 | [H]: units | [I]: 7 *15
+11.10,171,[E]: Maximum level | [F]: = | [G]: Reorder level | [H]: + | [I]: Reorder qty | [J]: - | [K]: (min demand * min lead time)
+11.10,172,[G]: 105 units | [H]: + | [I]: 75 units (assumed)
+11.10,173,[G]: 180 units | [H]: - | [I]: (7 units * 5 days)
+11.10,174,[G]: 145 | [H]: units
+11.10,176,[E]: Minimum level | [F]: = | [G]: Reorder level | [H]: - | [I]: (avg lead time * avg demand)
+11.10,177,[G]: 105 units | [H]: - | [I]: (6 days * 11 units)
+11.10,178,[G]: 39 | [H]: units
+11.10,183,[F]: MCQ | [G]: 35 MCQs of 2 marks | [H]: = | [I]: 70 marks
+11.10,184,[F]: MTQs | [G]: 3 MTQs of 10 marks | [H]: = | [I]: 30 marks
+11.10,185,[I]: 100 marks
+11.10,188,[F]: Doubts
+11.10,190,[F]: x + 36 + y | [G]: = | [H]: 38
+11.10,191,[F]: 3
+11.10,194,[F]: 36+y+41 | [G]: = | [H]: 39
+11.10,195,[F]: 3
+11.10,197,[F]: 36 + y + 41 | [G]: = | [H]: 117
+11.10,198,[F]: 77 + y | [G]: = | [H]: 40
+11.10,200,[G]: A | [H]: B
+11.10,201,[G]: 1800 | [H]: 5120
+11.10,202,[G]: 1100 | [H]: -360
+11.10,203,[G]: 2900 | [H]: 4760
+11.10,206,[G]: 0.8 | [H]: = | [I]: 91
+11.10,207,[G]: ?? | [H]: = | [I]: 106
+11.10,209,[G]: 0.9318681318681319
+17.10,3,[B]: Accounting for materials
+17.10,5,[B]: Reorder quantity
+17.10,6,[C]: Small order size | [E]: Storage costs reduces
+17.10,7,[E]: Ordering costs increases
+17.10,8,[C]: Bigger order size | [E]: Storage costs increase
+17.10,9,[E]: Ordering costs reduces
+17.10,12,[C]: Total inventory costs
+17.10,13,[D]: Purchase costs of inventory - out of control
+17.10,14,[D]: Storage costs
+17.10,15,[D]: Ordering costs
+17.10,16,[D]: Total inventory costs | [F]: keep this at its lowest
+17.10,18,[C]: Economic Order Quantity (EOQ)
+17.10,20,[D]: EOQ | [E]: =
+17.10,24,[C]: Illustration: Own
+17.10,25,[D]: Annual demand | [F]: 1000 | [G]: units
+17.10,26,[D]: Cost per unit | [F]: 5 | [G]: $
+17.10,27,[D]: Storage costs | [F]: 1 | [G]: $ per unit
+17.10,28,[D]: Ordering costs | [F]: 25 | [G]: $ per order
+17.10,30,[D]: Reorder qty | [F]: 100 units | [G]: 200 units | [H]: 250 units | [I]: 500 units | [J]: 50 units | [K]: 150 units | [L]: 300 units
+17.10,31,[D]: Annual purchase costs | [F]: 5000 | [G]: 5000 | [H]: 5000 | [I]: 5000
+17.10,32,[D]: Storage costs | [F]: 50 | [G]: 100 | [H]: 125 | [I]: 250 | [J]: 25 | [K]: 75 | [L]: 150
+17.10,33,[D]: Ordering costs | [F]: 250 | [G]: 125 | [H]: 100 | [I]: 50 | [J]: 500 | [K]: 166.66666666666669 | [L]: 83.33333333333334
+17.10,34,[E]: Total | [F]: 300 | [G]: 225 | [H]: 225 | [I]: 300 | [J]: 525 | [K]: 241.66666666666669 | [L]: 233.33333333333334
+17.10,36,[F]: At EOQ | [G]: = | [H]: Total inventory costs is the lowest
+17.10,37,[H]: Storage and ordering costs will equal each other
+17.10,39,"[D]: In EOQ, we assume, there is zero buffer stock"
+17.10,40,[D]: Average inventory | [F]: 50 | [G]: 100 | [H]: 125 | [I]: 250 | [J]: 25 | [K]: 75 | [L]: 150
+17.10,41,[D]: 1/2* reorder qty + buffer inventory or minimum inventory
+17.10,43,[D]: No of orders | [E]: (Annual demand/order size) | [F]: 10 | [G]: 5 | [H]: 4 | [I]: 2 | [J]: 20 | [K]: 6.666666666666667 | [L]: 3.3333333333333335
+17.10,46,[E]: EOQ | [F]: = | [G]: SQRT of | [H]: 2*D*Co
+17.10,47,[H]: Ch
+17.10,49,[F]: D | [G]: Demand
+17.10,50,[F]: Co | [G]: Cost of ordering
+17.10,51,[F]: Ch | [G]: Cost of holding
+17.10,52,[I]: 1625 | [J]: units -avg demand
+17.10,53,[E]: Activity 2 | [I]: 12 | [J]: days -avg lead time
+17.10,54,[F]: Reorder level | [G]: = | [H]: max usage * max lead time
+17.10,55,[H]: 36000 | [I]: units
+17.10,56,[F]: Minimum | [G]: = | [H]: Reorder level - (avg usage * avg lead time)
+17.10,57,[H]: 36000 | [I]: - | [J]: 19500
+17.10,58,[H]: 16500 | [I]: units
+17.10,59,[F]: Maximum | [G]: = | [H]: reorder level + reorder qty-(min usage*min lead time)
+17.10,60,[H]: 42500 | [I]: units
+17.10,62,[E]: Illustration 2
+17.10,63,[F]: EOQ | [G]: = | [H]: SQRT of | [I]: 2*25000*32
+17.10,64,[I]: 6.4
+17.10,66,[I]: 1600000
+17.10,67,[I]: 6.4
+17.10,69,[I]: 250000
+17.10,71,[I]: 500 | [J]: units
+17.10,72,[J]: $
+17.10,73,[F]: Ordering costs | [H]: 50 | [I]: orders | [J]: 1600
+17.10,74,[F]: Storage costs | [H]: 250 | [I]: units | [J]: 1600
+17.10,77,[E]: Activity 3 | [F]: Basic EOQ
+17.10,79,[F]: EOQ | [G]: = | [H]: SQRT | [I]: 115200
+17.10,80,[I]: 4.5
+17.10,81,[L]: Ch
+17.10,82,[H]: SQRT | [I]: 25600
+17.10,84,[I]: 160 | [J]: units
+17.10,86,[F]: Total inventory costs for 160 units of order qty
+17.10,87,[G]: Purchase costs | [H]: = | [I]: 45000 | [J]: $
+17.10,88,[G]: Storage | [H]: = | [I]: 360
+17.10,89,[G]: Ordering | [H]: = | [I]: 360
+17.10,90,[I]: 45720 | [J]: $
+17.10,92,[F]: Total inventory costs for 200 units of order qty
+17.10,93,[G]: Purchase costs | [I]: 45000
+17.10,94,[G]: Storage | [I]: 450
+17.10,95,[G]: Ordering | [I]: 288
+17.10,96,[I]: 45738 | [J]: $
+17.10,97,[F]: Total inventory costs for 600 units of order qty
+17.10,98,[G]: Purchase costs | [I]: 45000
+17.10,99,[G]: Storage | [I]: 675
+17.10,100,[G]: Ordering | [I]: 96 | [K]: 1800
+17.10,101,[I]: 45771
+17.10,102,[F]: Total inventory costs for 1000 units of order qty
+17.10,103,[G]: Purchase costs | [I]: 45000
+17.10,104,[G]: Storage | [I]: 2250
+17.10,105,[G]: Ordering | [I]: 57.6
+17.10,106,[I]: 47307.6
+17.10,110,[F]: Illustration 3
+17.10,111,[G]: EOQ or discount order size. Which is better?
+17.10,113,[G]: EOQ | [H]: = | [I]: SQRT | [J]: 27000
+17.10,114,[J]: 30
+17.10,116,[J]: 900
+17.10,118,[J]: 30 | [K]: units
+17.10,120,[G]: Total inventory costs for | [J]: 30 units | [K]: 60 units | [L]: 90 units
+17.10,121,[H]: Purchase cost | [J]: 9000 | [K]: 8730 | [L]: 8550
+17.10,122,[K]: (45*200*97%)
+17.10,123,[H]: Holding costs | [J]: 450 | [K]: 872.9999999999999 | [L]: 1282.5
+17.10,124,[H]: Ordering costs | [J]: 450 | [K]: 225 | [L]: 150
+17.10,125,[J]: 9900 | [K]: 9828 | [L]: 9982.5 | [N]: 72 | [O]: $
+17.10,127,[H]: Avg inventory | [J]: 15 | [K]: 30 | [L]: 45
+17.10,128,[H]: Storage cost per unit | [J]: 30 | [K]: 29.099999999999998 | [L]: 28.5
+17.10,130,[H]: No of orders | [I]: (D/qty) | [J]: 1.5 | [K]: 0.75 | [L]: 0.5
+17.10,132,[H]: Accept the discount of 3% for 60 units or more as there is a saving of $72 in total inv costs compared to the EOQ level
+17.10,136,[G]: Activity 4 | [K]: $
+17.10,137,[H]: EOQ | [I]: 160 | [J]: units | [K]: 45720
+17.10,139,[H]: 1% discount | [I]: 150 or more units | [L]: Recalculate EOQ
+17.10,140,[H]: Purchase | [I]: 44550 | [J]: 24.75 | [K]: $ per unit
+17.10,141,[H]: Holding | [I]: 358.6275 | [L]: New EOQ=161 units
+17.10,142,[H]: ordering | [I]: 357.7639751552795
+17.10,143,[I]: 45266.39147515528
+17.10,145,[H]: 2% discount | [I]: 300 units
+17.10,146,[H]: Purchase | [I]: 44100 | [J]: 24.5 | [K]: $ per unit
+17.10,147,[H]: Holding | [I]: 661.5
+17.10,148,[H]: ordering | [I]: 192
+17.10,149,[I]: 44953.5
+17.10,151,[H]: 4% discount for 800 units
+17.10,152,[H]: Purchase | [I]: 43200 | [J]: 24 | [K]: $ per unit
+17.10,153,[H]: Holding | [I]: 1728
+17.10,154,[H]: ordering | [I]: 72
+17.10,155,[I]: 45000
+17.10,158,[H]: Economic Batch Quantity
+17.10,159,[H]: Applies when raw materials are produced in-house and
+17.10,160,[H]: There is gradual replenishment of stock
+17.10,161,"[H]: Instead of ordering costs, production set up costs or production run costs"
+17.10,163,[H]: Optimum batch size - EBQ!
+17.10,164,[I]: Maximum inventory | [J]: 100 | [K]: 20 | [L]: -demand during the period
+17.10,165,[J]: 80 | [K]: units
+17.10,167,[I]: EBQ | [J]: = | [K]: SQRT of | [L]: 2*D*Co
+17.10,168,[L]: Ch(1-D/R)
+17.10,169,[J]: Where R is the rate of production
+17.10,170,[J]: Co is the set up costs per batch
+17.10,172,[I]: Illustration 4
+17.10,173,[J]: EBQ | [K]: = | [L]: SQRT | [M]: 200000
+17.10,174,[M]: 0.0005
+17.10,176,[M]: 400000000
+17.10,178,[M]: 20000 | [N]: units
+17.10,180,[I]: Activity 5
+17.10,181,[J]: EBQ | [K]: = | [L]: SQRT | [M]: 6480
+17.10,182,[M]: 0.0125
+17.10,184,[M]: 518400
+17.10,186,[M]: 720 | [N]: units
+17.10,188,[J]: Set up costs | [K]: = | [L]: 4.500000000000001 | [M]: $ per week
+17.10,190,[J]: Holding costs | [K]: = | [L]: 90 | [M]: units
+17.10,191,[L]: 4.5 | [M]: $ per week
+17.10,193,[J]: Formula for holding costs - Please learn it | [N]: 1/2* Qty *(1-D/R) * Holding cost per unit
+17.10,196,[J]: Inventory Valuation Methods
+17.10,197,[K]: FIFO | [L]: First In First Out
+17.10,198,[K]: LIFO | [L]: Last In First Out
+17.10,199,[K]: AVCO | [L]: Average cost Method
+17.10,200,[M]: Continuous
+17.10,201,[M]: Periodic
+17.10,203,[K]: FIFO | [M]: Receipts | [P]: Issues | [S]: Balance
+17.10,204,[K]: Date | [L]: Particulars | [M]: Qty | [N]: $ per unit | [O]: Total $ | [P]: Qty | [Q]: $ per unit | [R]: Total $ | [S]: Qty | [T]: $ per unit | [U]: Total $
+17.10,205,[K]: Opening balance | [S]: 100 | [T]: 2 | [U]: 200
+17.10,206,[K]: 2003-05-01 00:00:00 | [L]: Receipts | [M]: 400 | [N]: 2.1 | [O]: 840 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,207,[S]: 400 | [T]: 2.1 | [U]: 840
+17.10,208,[K]: 2026-05-04 00:00:00 | [L]: Issues | [P]: 100 | [Q]: 2 | [R]: 200
+17.10,209,[P]: 100 | [Q]: 2.1 | [R]: 210 | [S]: 300 | [T]: 2.1 | [U]: 630
+17.10,210,[K]: 2026-05-09 00:00:00 | [L]: Receipts | [M]: 300 | [N]: 2.12 | [O]: 636 | [R]: 410 | [S]: 300 | [T]: 2.1 | [U]: 630
+17.10,211,[S]: 300 | [T]: 2.12 | [U]: 636
+17.10,212,[K]: 2026-05-11 00:00:00 | [L]: Issues | [P]: 300 | [Q]: 2.1 | [R]: 630
+17.10,213,[P]: 100 | [Q]: 2.12 | [R]: 212 | [S]: 200 | [T]: 2.12 | [U]: 424
+17.10,214,[R]: 842
+17.10,215,[K]: 2026-05-18 00:00:00 | [L]: Receipts | [M]: 100 | [N]: 2.4 | [O]: 240 | [S]: 200 | [T]: 2.12 | [U]: 424
+17.10,216,[S]: 100 | [T]: 2.4 | [U]: 240
+17.10,217,[K]: 2026-05-20 00:00:00 | [L]: Issues | [P]: 100 | [Q]: 2.12 | [R]: 212 | [S]: 100 | [T]: 2.12 | [U]: 212
+17.10,218,[S]: 100 | [T]: 2.4 | [U]: 240
+17.10,219,[K]: 2026-05-31 00:00:00 | [L]: Closing balance | [S]: 100 | [T]: 2.12 | [U]: 212
+17.10,220,[S]: 100 | [T]: 2.4 | [U]: 240
+17.10,221,[N]: Total | [R]: 1464 | [U]: 452
+17.10,222,[R]: issues | [U]: closing stock
+17.10,227,[K]: 1 | [L]: Issues | [M]: 410
+17.10,228,[K]: 2 | [L]: Issues | [M]: 842
+17.10,229,[K]: 3 | [L]: Issues | [M]: 212
+17.10,230,[K]: Cost of goods sold | [M]: 1464
+17.10,232,[K]: Closing balance | [M]: 100*2.1
+17.10,233,[M]: 100*2.12
+17.10,236,[K]: LIFO | [M]: Receipts | [P]: Issues | [S]: Balance
+17.10,237,[K]: Date | [L]: Particulars | [M]: Qty | [N]: $ per unit | [O]: Total $ | [P]: Qty | [Q]: $ per unit | [R]: Total $ | [S]: Qty | [T]: $ per unit | [U]: Total $
+17.10,238,[K]: Opening balance | [S]: 100 | [T]: 2 | [U]: 200
+17.10,239,[K]: 2003-05-01 00:00:00 | [L]: Receipts | [M]: 400 | [N]: 2.1 | [O]: 840 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,240,[S]: 400 | [T]: 2.1 | [U]: 840
+17.10,241,[K]: 2026-05-04 00:00:00 | [L]: Issues | [P]: 200 | [Q]: 2.1 | [R]: 420 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,242,[S]: 200 | [T]: 2.1 | [U]: 420
+17.10,243,[K]: 2026-05-09 00:00:00 | [L]: Receipts | [M]: 300 | [N]: 2.12 | [O]: 636 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,244,[S]: 200 | [T]: 2.1 | [U]: 420
+17.10,245,[S]: 300 | [T]: 2.12 | [U]: 636
+17.10,246,[K]: 2026-05-11 00:00:00 | [L]: Issues | [P]: 300 | [Q]: 2.12 | [R]: 636 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,247,[P]: 100 | [Q]: 2.1 | [R]: 210 | [S]: 100 | [T]: 2.1 | [U]: 420
+17.10,248,[K]: 2026-05-18 00:00:00 | [L]: Receipts | [M]: 100 | [N]: 2.4 | [O]: 240 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,249,[S]: 100 | [T]: 2.1 | [U]: 420
+17.10,250,[S]: 100 | [T]: 2.4 | [U]: 240
+17.10,251,[K]: 2026-05-20 00:00:00 | [L]: Issues | [P]: 100 | [Q]: 2.4 | [R]: 240 | [S]: 100 | [T]: 2 | [U]: 200
+17.10,252,[S]: 100 | [T]: 2.1 | [U]: 210
+17.10,253,[R]: 1506 | [U]: 410
+17.10,255,[M]: Comparision with FIFO | [P]: Closing stock is undervalued
+17.10,256,[P]: Though issues are close to the market prices
+18.10,5,[B]: Accounting for materials -Contd
+18.10,6,[C]: Cumulative weighted average pricing | [F]: AVCO | [G]: Average Cost
+18.10,8,[C]: AVCO | [E]: Receipts | [H]: Issues | [K]: Balance
+18.10,9,[C]: Date | [D]: Particulars | [E]: Qty | [F]: $ per unit | [G]: Total $ | [H]: Qty | [I]: $ per unit | [J]: Total $ | [K]: Qty | [L]: $ per unit | [M]: Total $
+18.10,10,[C]: Opening balance | [K]: 100 | [L]: 2 | [M]: 200
+18.10,11,[C]: 2026-05-03 00:00:00 | [E]: 400 | [F]: 2.1 | [G]: 840 | [K]: 100 | [L]: 2 | [M]: 200
+18.10,12,[K]: 400 | [L]: 2.1 | [M]: 840
+18.10,13,[K]: 500 | [L]: 2.08 | [M]: 1040 | [N]: Avg cost per unit
+18.10,14,[C]: 2004-05-01 00:00:00 | [H]: 200 | [I]: 2.08 | [J]: 416 | [K]: 300 | [L]: 2.08 | [M]: 624
+18.10,15,[C]: 2026-05-09 00:00:00 | [E]: 300 | [F]: 2.12 | [G]: 636 | [K]: 300 | [L]: 2.08 | [M]: 624
+18.10,16,[K]: 300 | [L]: 2.12 | [M]: 636
+18.10,17,[K]: 600 | [L]: 2.1 | [M]: 1260
+18.10,18,[C]: 2026-05-11 00:00:00 | [H]: 400 | [I]: 2.1 | [J]: 840 | [K]: 200 | [L]: 2.1 | [M]: 420
+18.10,19,[C]: 2026-05-18 00:00:00 | [E]: 100 | [F]: 2.4 | [G]: 240 | [K]: 200 | [L]: 2.1 | [M]: 420
+18.10,20,[K]: 100 | [L]: 2.4 | [M]: 240
+18.10,21,[K]: 300 | [L]: 2.2 | [M]: 660
+18.10,22,[C]: 2026-05-20 00:00:00 | [H]: 100 | [I]: 2.2 | [J]: 220 | [K]: 200 | [L]: 2.2 | [M]: 440.00000000000006
+18.10,24,[H]: Cost of goods sold | [J]: 1476
+18.10,25,[H]: Closing stock | [J]: 440
+18.10,28,[C]: Activity 7
+18.10,29,[C]: AVCO | [E]: Receipts | [H]: Issues | [K]: Balance
+18.10,30,[C]: Date | [D]: Particulars | [E]: Qty | [F]: $ per unit | [G]: Total $ | [H]: Qty | [I]: $ per unit | [J]: Total $ | [K]: Qty | [L]: $ per unit | [M]: Total $
+18.10,31,[C]: Opening balance | [K]: 30 | [L]: 2.5 | [M]: 75
+18.10,32,[C]: 2026-06-08 00:00:00 | [E]: 20 | [F]: 3 | [G]: 60 | [K]: 30 | [L]: 2.5 | [M]: 75
+18.10,33,[K]: 20 | [L]: 3 | [M]: 60
+18.10,34,[K]: 50 | [L]: 2.7 | [M]: 135
+18.10,35,[C]: 2026-06-10 00:00:00 | [H]: 10 | [I]: 2.7 | [J]: 27 | [K]: 40 | [L]: 2.7 | [M]: 108
+18.10,36,[C]: 2026-06-14 00:00:00 | [H]: 20 | [I]: 2.7 | [J]: 54 | [K]: 20 | [L]: 2.7 | [M]: 54
+18.10,38,[C]: 2026-06-18 00:00:00 | [E]: 40 | [F]: 2.4 | [G]: 96 | [K]: 20 | [L]: 2.7 | [M]: 54
+18.10,39,[K]: 40 | [L]: 2.4 | [M]: 96
+18.10,40,[K]: 60 | [L]: 2.5 | [M]: 150
+18.10,41,[C]: 2026-06-20 00:00:00 | [H]: 6 | [I]: 2.5 | [J]: 15 | [K]: 54 | [L]: 2.5 | [M]: 135
+18.10,45,[C]: AVCO | [E]: Receipts | [H]: Issues | [K]: Balance
+18.10,46,[C]: Date | [D]: Particulars | [E]: Qty | [F]: $ per unit | [G]: Total $ | [H]: Qty | [I]: $ per unit | [J]: Total $ | [K]: Qty | [L]: $ per unit | [M]: Total $
+18.10,48,[C]: Opening balance | [K]: 30 | [L]: 2.5 | [M]: 75
+18.10,49,[C]: 2026-06-08 00:00:00
+18.10,51,[G]: A | [H]: = | [I]: 10*3 | [J]: 30
+18.10,52,[C]: 2026-06-10 00:00:00 | [G]: B | [H]: = | [I]: 10*3 | [J]: 30
+18.10,53,[C]: 2026-06-14 00:00:00 | [I]: 10*2.5 | [J]: 25
+18.10,54,[J]: 55
+18.10,56,[G]: C | [H]: = | [I]: 6*2.4 | [J]: 14.399999999999999
+18.10,58,[C]: 2026-06-18 00:00:00 | [G]: D | [H]: = | [I]: 20*2.5 | [J]: 50
+18.10,59,[I]: 34*2.4 | [J]: 81.6
+18.10,60,[J]: 131.6
+18.10,61,[C]: 2026-06-20 00:00:00
+18.10,65,[C]: Accounting for labor
+18.10,67,[C]: Remunerations methods
+18.10,68,[D]: Time based remuneration | [G]: No of hours worked * Pay per hour
+18.10,69,[D]: Output based remuneration | [G]: No of units produced * Pay per unit
+18.10,72,[D]: Total time taken | [F]: 10 | [G]: hours
+18.10,73,[D]: Normal hours | [F]: 8 | [G]: hours | [H]: 8 hrs * $5 per hr | [K]: 40
+18.10,74,[D]: OT hours | [F]: 2 | [G]: hours | [H]: 2 hrs * $7 per hr | [K]: 14
+18.10,75,[H]: Extra $2 premium is given for OT hours | [K]: 54
+18.10,77,[D]: 10 hrs | [E]: in the normal scenraio | [H]: 50
+18.10,78,[D]: 10 hrs | [E]: in OT scenaio | [G]: 8 * 5 =40 | [H]: 54
+18.10,84,[E]: Direct labor cost | [G]: traceable back to the product
+18.10,85,[G]: Pay for normal working hours | [J]: Direct
+18.10,86,[G]: OT pay - only the basic pay for the hours worked | [J]: Direct
+18.10,87,[G]: Premium | [J]: Indirect
+18.10,89,[E]: Indirect labor cost | [G]: cannot be traced back to the product in full
+18.10,92,[G]: Basic pay element | [H]: 2*5=10 | [I]: Direct
+18.10,93,[G]: Premium element | [H]: 2*2=4 | [I]: Indirect
+18.10,95,"[G]: If OT happens at the request of the customer, consider OT pay as direct costs including the premium"
+18.10,96,[G]: If OT happens due to generat shortage of laborer - OT premium is an indircet costs
+18.10,99,[G]: Revenue
+18.10,100,[G]: Less COGS - DM+ DL+ DE + share of pdn OH
+18.10,101,[G]: Gross Profit
+18.10,102,"[G]: Selling, admin and marketing"
+18.10,103,[G]: Interest costs
+18.10,104,[G]: Net profit
+18.10,106,[F]: Straight piecework | [G]: flat rate per unit | [H]: $5 per unit
+18.10,107,[F]: Differential piecework | [G]: slabs
+18.10,108,[G]: 0-100 units | [H]: $5 per unit
+18.10,109,[G]: 101-150 units | [H]: $5.25 per unit
+18.10,110,[G]: Above 200 units | [H]: $5.5 per unit
+18.10,112,[F]: Illustration 1
+18.10,113,[F]: $5 per piecework hour
+18.10,115,[F]: Standard hours for actual output
+18.10,116,[F]: 3 units of A | [G]: 7.5 | [H]: hours
+18.10,117,[F]: 5 units of B | [G]: 40 | [H]: hours
+18.10,118,[F]: Time allowed | [G]: 47.5 | [H]: hours | [I]: He produced them in 35 hours
+18.10,119,[G]: 5
+18.10,120,[F]: Piecework pay | [G]: 237.5 | [H]: $
+18.10,122,[E]: Activity 2
+18.10,123,[F]: 100*4 | [G]: 400
+18.10,124,[F]: 50*4.5 | [G]: 225
+18.10,125,[F]: 13*5 | [G]: 65
+18.10,126,[G]: 690
+18.10,128,[F]: Std time for 340 units | [G]: 680 | [H]: 11.333333333333334 | [I]: hrs
+18.10,130,[F]: Actual hrs | [G]: 8 hrs at $6 per hr | [H]: 48 | [I]: $ | [J]: Basic Pay
+18.10,131,[F]: Time saved | [G]: 3.33 hrs * 75% * $6 per hr | [H]: 14.985 | [I]: $ | [J]: Bonus
+18.10,132,[H]: 62.985
+18.10,134,[F]: Labor performance measures
+18.10,136,[F]: Efficiency | [G]: speed of work | [H]: How soon can you complete a chapter?
+18.10,137,[F]: Capacity | [G]: ability to work longer hours | [H]: How many hours can you sit and prepare?
+18.10,138,[F]: Production volume | [H]: Actual output = efficiency * capacity
+18.10,139,[F]: Staff turnover rate
+18.10,142,[F]: Efficiency
+18.10,143,[F]: Expected (budgeted) hours of preparation | [G]: 8 hours
+18.10,144,[F]: Std hours per chapter | [G]: 2 hours
+18.10,145,[F]: Actual no of chapters | [G]: 4 chapters
+18.10,146,[F]: Actual hours taken | [G]: 6 hours
+18.10,148,[F]: std time | [G]: 8 hrs | [H]: 8 hrs
+18.10,149,[F]: Actual time | [G]: 6 hrs | [H]: 10 hrs
+18.10,151,[F]: Efficiency rate | [G]: 1.3333333333333333 | [I]: Std hours  * 100
+18.10,152,[I]: Actual hours
+18.10,154,[G]: 0.8
+18.10,156,[F]: Capacity ratio -6 hrs/ 8 hrs | [G]: 0.75 | [I]: Actual hrs * 100
+18.10,157,[I]: Budgeted hrs
+18.10,159,[F]: Production volume ratio
+18.10,160,[G]: Efficiency | [H]: * | [I]: Capacity
+18.10,162,[G]: Std hours | [I]: Actual hrs
+18.10,163,[G]: Actual hours | [I]: Budgeted hrs
+18.10,166,[G]: Std hrs | [H]: 4 chapters * 2 hrs each
+18.10,167,[G]: Budgeted hrs | [H]: expected hrs of work per day - 8 hrs
+18.10,169,[G]: 8 hrs
+18.10,170,[G]: 8 hrs
+18.10,172,[G]: 1
+18.10,173,[F]: Illustration 2
+18.10,174,[F]: Budgeted hours | [G]: 100000 | [H]: hrs
+18.10,175,[F]: Budgeted production | [G]: 25000 | [H]: units at 4 hrs each
+18.10,176,[F]: Actual output | [G]: 27000 | [H]: units | [I]: 108000 | [J]: std hrs
+18.10,177,[F]: Actual hrs | [G]: 120000 | [H]: hrs
+18.10,179,[F]: Efficiency | [G]: 108000 | [H]: std hrs | [I]: 0.9
+18.10,180,[G]: 120000 | [H]: actual hrs
+18.10,182,[F]: Capacity | [G]: 120000 | [H]: actual hrs | [I]: 1.2
+18.10,183,[G]: 100000 | [H]: budgeted hrs
+18.10,185,[F]: Production volume | [G]: 108000 | [H]: std hrs | [I]: 1.08
+18.10,186,[G]: 100000 | [H]: Budgeted hrs
+18.10,189,[G]: 1.08 | [I]: 27000/25000
+18.10,195,[F]: Efficiency | [G]: 28000 | [H]: std hrs
+18.10,196,[G]: 35000 | [H]: actual hrs
+18.10,198,[G]: 0.8
+18.10,200,[F]: Capacity | [G]: 35000 | [H]: Actual hrs
+18.10,201,[G]: 26000 | [H]: Budgeted
+18.10,203,[G]: 1.3461538461538463
+18.10,205,[F]: PV ratio | [G]: 1.076923076923077 | [H]: Std hrs | [I]: 80% * 135%
+18.10,206,[H]: Budgeted hrs
+18.10,207,[G]: 1.0769230769230769 | [I]: 14000 units/ 13000 units
+18.10,210,[F]: Staff T.O Rate
+18.10,212,[F]: No of leavers who need replacement | [G]: * 100
+18.10,213,[F]: Average no of employees (start of the year+end of year)/2
+18.10,215,[F]: 500
+18.10,216,[F]: 1500
+18.10,218,[F]: 0.3333333333333333
+18.10,220,[F]: Employee is a cleaning worker in the factory | [G]: basic pay for norm al hours | [H]: Direct/Indirect?
+18.10,221,[F]: (Indirect laborer) | [H]: Indirect labor cost
+18.10,224,[F]: Basic Pay | [G]: 2 hrs of OT at $5 per hr | [H]: 10 | [I]: $ | [J]: Direct cost
+18.10,225,[F]: OT premium | [G]: $2 per hr | [H]: 4 | [I]: $ | [J]: Direct/indirect
+18.10,226,[F]: If OT is incurred due to general shortage of labor - OT premium is considered as an indirect cost
+18.10,227,[F]: If OT is incurred due to customer request - OT premium is considered as an direct cost
+18.10,229,[F]: OT premium policies | [J]: $
+18.10,230,[F]: Time and a half | [G]: OT hours * 1/2 * basic pay | [H]: 1 hr * 1/2 * $5 | [J]: 2.5
+18.10,231,[F]: Time and a quarter | [G]: OT hours * 1/4 * basic pay | [H]: 1 hr * 1/4 * $5 | [J]: 1.25
+18.10,232,[F]: Twice the basic pay - Total pay for OT including basic pay | [J]: 10
+18.10,233,"[F]: ( basic pay is $5, OT premium is also $5)"
+18.10,235,[G]: Direct labor
+18.10,236,[F]: Direct workers -Summary notes
+18.10,237,[F]: Basic pay for normal hours as well as OT hours | [G]: Direct costs only | [I]: OT cost
+18.10,238,[F]: OT premium | [I]: Basic Pay | [J]: Direct cost
+18.10,239,[F]: General shortage | [G]: Indirect cost | [I]: OT premium | [J]: Direct or Indirect
+18.10,240,[F]: Customer request | [G]: Direct cost
+18.10,242,[F]: If direct workers are asked to do indirect work
+18.10,243,[F]: Both basic pay as well as OT premium | [G]: Indirect costs
+18.10,245,[F]: If indirect workers are asked to do direct labor work - treat that time as direct labor time and decide based on the usual rule.
+18.10,246,[F]: Basic pay for normal hours as well as OT hours | [G]: Direct costs only
+18.10,247,[F]: OT premium
+18.10,248,[F]: General shortage | [G]: Indirect cost
+18.10,249,[F]: Customer request | [G]: Direct cost
+18.10,253,[F]: Activity 6 | [G]: Direct | [H]: Indirect
+18.10,254,[F]: Basic pay for normal hours
+18.10,255,[F]: Skilled (direct laborers)  -35 hrs at $10 per hr | [G]: 2450 | [I]: For 7 employees
+18.10,256,[F]: Semi skilled (indirect laborers) -35 hrs at $7.5 per hr | [H]: 1050 | [I]: For 4 employees
+18.10,258,[F]: OT Pay -Skilled
+18.10,259,[F]: General pdn -30 hours
+18.10,260,[F]: Basic Pay | [G]: 300
+18.10,261,[F]: OT premium | [H]: 150
+18.10,263,[F]: Customer request -20 hours
+18.10,264,[F]: Basic Pay | [G]: 200
+18.10,265,[F]: OT premium | [G]: 100
+18.10,267,[F]: OT Pay -Semi skilled
+18.10,268,[F]: General pdn - 10 hrs
+18.10,269,[F]: Basic Pay | [H]: 75
+18.10,270,[F]: OT premium | [H]: 37.5
+18.10,272,[F]: Specific request -10 hrs
+18.10,273,[F]: Basic Pay | [G]: 75
+18.10,274,[F]: OT premium | [G]: 37.5
+18.10,276,[G]: 3162.5 | [H]: 1312.5
+18.10,285,[F]: 1200 | [H]: 0.2857142857142857 | [I]: $m per km
+18.10,286,[F]: 1440 | [H]: 0.3116883116883117 | [I]: $m per km
+18.10,287,[H]: 0.09090909090909094
+18.10,288,[F]: 0.2
+18.10,290,[H]: Cost= qty * rate
+18.10,293,[F]: 1000 | [G]: 12923.076923076924
+18.10,294,[F]: 1200 | [G]: 14000
+18.10,295,[F]: 200 | [G]: 1076.9230769230762
+18.10,296,[F]: VC per unit | [G]: 5.3846153846153815
+24.10,3,[E]: Wages control account
+24.10,4,[C]: Dr | [G]: Cr
+24.10,6,[C]: Bank a/c | [E]: xx | [F]: Direct costs -WIP a/c | [H]: xxx
+24.10,7,[F]: Indirect costs -Pdn OH a/c | [H]: xxx
+24.10,8,[F]: Statement of P&L
+24.10,9,[E]: xxx | [H]: xxx
+24.10,11,[B]: Practice from kit
+24.10,12,[C]: Accounting for materials
+24.10,14,[B]: 6.2 | [C]: Free inventory | [E]: = | [F]: In hand + in-transit - to be despatched
+24.10,16,[C]: 13000 | [E]: = | [F]: In hand + 27500 - 16250
+24.10,18,[C]: In hand | [E]: = | [F]: 13000-27500+16250
+24.10,19,[C]: Physical inventory | [F]: 1750 | [G]: units
+24.10,23,[B]: 6.19 | [D]: 50 | [F]: 25 | [G]: 1250
+24.10,24,[D]: 400 | [F]: 25.75 | [G]: 10300
+24.10,25,[D]: 450 | [F]: 25.666666666666668 | [G]: 11550
+24.10,28,[F]: 175 | [G]: 25.67 | [H]: 4492.25
+24.10,31,[E]: 15000
+24.10,32,[E]: 20000
+24.10,33,[E]: 14000
+24.10,34,[E]: 6000
+24.10,35,[E]: 54000
+24.10,37,[G]: 58000
+24.10,39,[G]: 1.0740740740740742
+24.10,43,[D]: Basic | [E]: 35
+24.10,44,[D]: Bonus | [E]: 15 | [H]: 720
+24.10,45,[E]: 50 | [H]: 12 | [I]: hours
+24.10,46,[H]: 7 | [I]: hpurs
+24.10,47,[H]: 5 | [I]: hours saved
+24.10,49,[H]: Direct | [I]: Indirect
+24.10,50,[D]: Normal hours | [F]: 36 hrs | [H]: 129.6
+24.10,51,[D]: Idle time | [F]: 4 hrs | [I]: 14.4
+24.10,52,[D]: OT -Basic Pay | [F]: 2 hrs OT | [H]: 7.2
+24.10,53,[D]: OT-premium | [F]: Machine breakdown -indirect | [I]: 7.2
+24.10,54,[F]: Customer request -direct | [H]: 3.6
+24.10,55,[H]: 140.39999999999998
+24.10,56,[J]: COGS | [K]: Std cost
+24.10,57,[J]: Closing stock | [K]: Std cost
+24.10,58,[D]: Accounting for overheads | [J]: Opening stock | [K]: Std cost
+24.10,59,[J]: P&L | [K]: Std cost
+24.10,60,[E]: Cost sheet | [F]: Planning and budgeting stage -pre production stage
+24.10,61,[E]: a | [F]: Direct material cost per unit | [H]: AM | [I]: 4
+24.10,62,[E]: a | [F]: Direct labor cost per unit | [H]: AL | [I]: 5
+24.10,63,[D]: OAR per unit | [F]: Production overhead per unit | [H]: A -OH | [I]: 8 | [J]: Budgeted pdn OH
+24.10,64,[F]: Total production cost per unit | [H]: xxx | [I]: 17 | [J]: (full cost)
+24.10,65,[F]: Add: profit mark up/margin
+24.10,66,[F]: Selling price
+24.10,68,[E]: Problem statement - | [G]: how to fairly share the production overhead to every unit produced?
+24.10,69,[E]: Solution | [G]: Absorption costing
+24.10,72,[F]: Production overheads
+24.10,73,[G]: Indirect materials - material control account
+24.10,74,[G]: Indirect labor cost - wages control account
+24.10,75,[G]: Factory rent
+24.10,76,[G]: Electricity
+24.10,77,"[G]: Depreciation of factory equipment, buildings"
+24.10,78,[G]: Insurance for the factory
+24.10,79,[G]: Supervisor's salary
+24.10,80,[G]: Total budgeted production OH | [I]: a share of this to every unit we produce
+24.10,81,[D]: Step 3: Absorption
+24.10,82,[I]: Single product scenario | [K]: Multi-product scenario
+24.10,83,[D]: Share of pdn OH per unit | [F]: = | [G]: Budgeted production overheads | [I]: 40000 | [J]: $ | [K]: 40000 | [L]: $
+24.10,84,[D]: (OAR per unit) | [G]: Budgeted units/labor hours/machine hours | [I]: 5000 | [J]: units | [K]: 20250 | [L]: hrs
+24.10,85,[D]: Overhead Absorption Rate per unit
+24.10,86,[I]: 8 | [J]: $ per unit | [K]: 1.9753086419753085 | [L]: $ per labor hour
+24.10,88,[K]: SP per unit
+24.10,89,[E]: Total labor time
+24.10,90,[E]: 20000 | [F]: 4000 units | [G]: Product A | [H]: Complex | [I]: 5 hours | [K]: 500 | [L]: $ per unit
+24.10,91,[E]: 250 | [F]: 1000 units | [G]: Product B | [H]: Simple | [I]: 0.25 | [J]: hours | [K]: 7 | [L]: $ per unit
+24.10,92,[E]: 20250 | [F]: 5000 units
+24.10,93,[M]: OAR per unit = No of labor hrs * OAR per labor hr
+24.10,94,[G]: OAR per labor hour | [H]: = | [I]: 1.98 | [J]: $ per hr
+24.10,95,[J]: OAR | [K]: OAR per unit
+24.10,96,[G]: OAR per unit -A | [H]: = | [I]: 5 hrs | [J]: 1.98 | [K]: 9.9 | [L]: $ per unit
+24.10,97,[G]: OAR per unit -B | [H]: = | [I]: 0.25 hrs | [J]: 1.98 | [K]: 0.495 | [L]: $ per unit
+24.10,99,[F]: Multi-product scenario
+24.10,100,[G]: If production is labor intensive -we use budgeted labor hrs as the basis of absorption
+24.10,101,"[G]: If production is capital intensive, most of the work is done by machines - we use budgeted machine hrs as the basis of absorption"
+24.10,103,[F]: Absorption costing
+24.10,104,[G]: Helps to allocate a share of production overhead into the cost per unit of a product
+24.10,105,[G]: It is a full costing method | [I]: Direct cost of pdn and indirect cost of pdn
+24.10,106,[G]: Since it gives us a full pdn cost per unit - it is helpful for us to assess product profitability
+24.10,107,[G]: Appropriate selling prices can be fixed
+24.10,108,[G]: It is useful for financial reporting  - COGS and closing inventory
+24.10,110,[G]: IAS 2 inventories - every unit of inventory should be valued at cost or NRV whichever is lower
+24.10,111,[G]: NRV = sale price - cost to sell(sales commission etc)
+24.10,113,[G]: Cost here refers to the full cost of production - since absorption costing gives full cost of pdn - it is useful for financial reproting
+24.10,115,[G]: AC absorb a share of overhead into the cost per unit
+24.10,116,[G]: Hence the name!
+24.10,119,[E]: Steps in AC - AC for absorption costing
+24.10,120,[F]: Step 1 | [G]: Allocation
+24.10,121,[F]: Step 2 | [G]: Apportionment
+24.10,122,[F]: Step 3 | [G]: Absorption
+24.10,124,[F]: Steps in AC -Budgeted production OH | [H]: Pdn depts | [J]: Service depts
+24.10,125,[H]: Assembly | [I]: Finishing | [J]: Stores | [K]: Maintenance
+24.10,126,[G]: Allocation
+24.10,127,[E]: directly traceable to the dept | [G]: Indirect materials | [H]: ?? | [I]: ?? | [J]: ?? | [K]: ??
+24.10,128,[E]: directly traceable to the dept | [G]: Indirect labor
+24.10,130,[G]: Apportionment
+24.10,131,[G]: General OH
+24.10,132,[F]: Area | [G]: Rent | [H]: 1400 | [I]: 1000 | [J]: 2000 | [K]: 600 | [L]: 5000 | [M]: $
+24.10,133,[F]: Value of machinery | [G]: Depreciation
+24.10,134,[F]: Value of machinery | [G]: Insurance
+24.10,135,[F]: Kilowatt | [G]: Electricity
+24.10,137,[G]: Total | [H]: 1400 | [I]: 1000 | [J]: 2000 | [K]: 600
+24.10,138,[E]: Requisitions | [F]: of stores | [G]: Reapportionment | [H]: 1000 | [I]: 1000 | [J]: -2000 | [K]: -600
+24.10,139,[E]: time | [F]: of maintenance | [G]: Reapportionment | [H]: 200 | [I]: 400 | [J]: 0 | [K]: 0
+24.10,140,[G]: Budgeted pdn OH | [H]: 1400 | [I]: 1000 | [J]: 0 | [K]: 0
+24.10,142,[G]: Basis of apportionment
+24.10,143,[G]: Area | [H]: 700 | [I]: 500 | [J]: 1000 | [K]: 300 | [L]: 2500 | [M]: sq.ft
+24.10,146,[G]: Blanket OAR
+24.10,147,[G]: OAR per unit | [H]: = | [I]: 2400 | [J]: $
+24.10,148,[I]: 1000 | [J]: units | [K]: assumed units
+24.10,150,[I]: 2.4 | [J]: $ per unit
+24.10,152,[G]: Departmental OAR
+24.10,154,[H]: Assembly OAR | [J]: 1400
+24.10,155,[J]: 1000 | [K]: units
+24.10,157,[J]: 1.4 | [K]: $ per unit
+24.10,159,[H]: Finishing | [J]: 1000 | [K]: $
+24.10,160,[J]: 1000 | [K]: units
+24.10,162,[J]: 1 | [K]: $ per unit
+24.10,165,[G]: Step 2 -Reapportionment
+24.10,166,[H]: Three types
+24.10,167,[I]: Direct method
+24.10,168,[I]: Step down method
+24.10,169,[I]: Reciprocal method or repeated distribution method
+24.10,171,[H]: Impact on the final P&L of the absorption costing
+24.10,173,[H]: Marginal costing
+24.10,175,[H]: AC Vs MC
+25.10,2,[D]: Absorption costing | [I]: Preparation
+25.10,3,"[D]: Homework | [J]: Complex | [K]: AC, MC, Variance analysis,. Capital budgeting, time series"
+25.10,4,"[D]: Activity 4 in chapter 8 | [J]: Simple | [K]: Data, statistics, cost classification, forecatsing, budgeting, performance measurement"
+25.10,5,[D]: Illustration 4
+25.10,7,"[C]: Must!!! | [D]: Complete - Chapter 1,2,6,7 and 8 (uptil MC) | [F]: Please spend 2 hrs per day"
+25.10,8,[D]: Essential reading part for all chapters till accounting for labor
+25.10,9,[D]: Do BPP MCQs and MTQs
+25.10,11,[D]: Illustration 1
+25.10,13,[D]: Particulars | [F]: Department A | [G]: Department B
+25.10,14,[D]: Allocation
+25.10,15,[D]: Supervisor | [F]: 200 | [G]: 150
+25.10,16,[D]: Indirect materials | [F]: 50
+25.10,17,[D]: Apportionment
+25.10,18,[D]: Rent
+25.10,21,[D]: Illustration 2
+25.10,22,[C]: Basis | [D]: Particulars | [F]: A | [G]: B | [H]: Maintenance | [I]: Stores | [J]: Total
+25.10,23,[C]: Area | [D]: Heat and light | [F]: 7680 | [G]: 5120 | [H]: 3840 | [I]: 2560 | [J]: 19200
+25.10,24,[C]: Area | [D]: Repair costs | [F]: 3840 | [G]: 2560 | [H]: 1920 | [I]: 1280 | [J]: 9600 | [L]: 19200 | [M]: = | [N]: 15000
+25.10,25,[C]: BV of machinery | [D]: Machine depreciation | [F]: 32400.000000000004 | [G]: 13500 | [H]: 5400 | [I]: 2700 | [J]: 54000 | [L]: x | [M]: = | [N]: 6000
+25.10,26,[C]: Area | [D]: Rent and rates | [F]: 15360 | [G]: 10240 | [H]: 7680 | [I]: 5120 | [J]: 38400
+25.10,27,[C]: No of employees | [D]: Canteen | [F]: 3750 | [G]: 3000 | [H]: 1500 | [I]: 750 | [J]: 9000 | [L]: x | [M]: = | [N]: 19200*6000
+25.10,28,[C]: BV of machinery | [D]: Machinery insurance | [F]: 15000 | [G]: 6250 | [H]: 2500 | [I]: 1250 | [J]: 25000 | [N]: 15000
+25.10,29,[F]: 78030 | [G]: 40670 | [H]: 22840 | [I]: 13660 | [J]: 155200
+25.10,31,[G]: 155200
+25.10,33,[D]: Data
+25.10,34,[D]: Area | [F]: 6000 | [G]: 4000 | [H]: 3000 | [I]: 2000 | [J]: 15000
+25.10,35,[D]: BV of machinery | [F]: 48000 | [G]: 20000 | [H]: 8000 | [I]: 4000 | [J]: 80000
+25.10,36,[D]: No of emp | [F]: 50 | [G]: 40 | [H]: 20 | [I]: 10 | [J]: 120
+25.10,37,[D]: Maintenance hrs | [F]: 5000 | [G]: 4000 | [H]: 0 | [I]: 1000 | [J]: 10000
+25.10,38,[D]: Stores req. | [F]: 3000 | [G]: 1000 | [H]: 0 | [I]: 0 | [J]: 4000
+25.10,42,[D]: Activity 1 | [E]: Particulars | [G]: Mixing | [H]: Stirring | [I]: Stores | [J]: Canteen | [K]: Total
+25.10,43,[E]: Rent and rates | [G]: 54000 | [H]: 18000 | [I]: 6000 | [J]: 12000 | [K]: 90000
+25.10,44,[E]: Insurance | [G]: 20000 | [H]: 10000 | [I]: 6000 | [J]: 4000 | [K]: 40000
+25.10,45,[E]: Stores costs | [I]: 75000 | [K]: 75000
+25.10,46,[E]: Heating | [G]: 34200 | [H]: 11400 | [I]: 3800 | [J]: 7600 | [K]: 57000
+25.10,47,[E]: Total allocated and apportioned | [G]: 108200 | [H]: 39400 | [I]: 90800 | [J]: 23600 | [K]: 262000
+25.10,49,[C]: Direct method | [E]: Reapportionment
+25.10,50,[E]: Stores | [G]: 56750 | [H]: 34050 | [I]: -90800 | [J]: 0
+25.10,52,[E]: Canteen | [G]: 12494.117647058823 | [H]: 11105.882352941175 | [J]: -23600
+25.10,53,[G]: 177444.11764705883 | [H]: 84555.88235294117 | [I]: 0 | [J]: 0 | [L]: 262000
+25.10,55,[E]: Area | [G]: 9000 | [H]: 3000 | [I]: 1000 | [J]: 2000 | [K]: 15000
+25.10,56,[E]: CV | [G]: 2000 | [H]: 1000 | [I]: 600 | [J]: 400 | [K]: 4000
+25.10,59,[E]: Direct method
+25.10,60,[F]: Take service dept OH - reapportion them only to the production departments
+25.10,62,[E]: Step down method
+25.10,63,[F]: If one of the service dept alone is servicing all the depts whereas the remaining service depts
+25.10,64,[F]: serve only the production depts - we use step down
+25.10,65,[F]: We reapportion one of the service dept (the one that serves all depts) costs to every other dept
+25.10,66,"[F]: And in the second step, take the remaining service depts and reapportion to pdn depts only"
+25.10,69,[E]: Particulars | [G]: Mixing | [H]: Stirring | [I]: Stores | [J]: Canteen | [K]: Total
+25.10,70,[E]: Rent and rates | [G]: 54000 | [H]: 18000 | [I]: 6000 | [J]: 12000 | [K]: 90000
+25.10,71,[E]: Insurance | [G]: 20000 | [H]: 10000 | [I]: 6000 | [J]: 4000 | [K]: 40000
+25.10,72,[E]: Stores costs | [I]: 75000 | [K]: 75000
+25.10,73,[E]: Heating | [G]: 34200 | [H]: 11400 | [I]: 3800 | [J]: 7600 | [K]: 57000
+25.10,74,[E]: Total allocated and apportioned | [G]: 108200 | [H]: 39400 | [I]: 90800 | [J]: 23600 | [K]: 262000
+25.10,76,[E]: Reapportionment
+25.10,77,[E]: Stores | [G]: 45400 | [H]: 27240 | [I]: -90800 | [J]: 18160
+25.10,79,[E]: Canteen | [G]: 22108.235294117647 | [H]: 19651.764705882353 | [J]: -41760
+25.10,80,[G]: 175708.23529411765 | [H]: 86291.76470588235 | [I]: 0 | [J]: 0 | [L]: 262000
+25.10,82,[E]: Repeated distribution method
+25.10,83,[G]: every service dept serves every other dept
+25.10,85,[E]: Particulars | [G]: Mixing | [H]: Stirring | [I]: Stores | [J]: Canteen
+25.10,86,[E]: Rent and rates | [G]: 54000 | [H]: 18000 | [I]: 6000 | [J]: 12000
+25.10,87,[E]: Insurance | [G]: 20000 | [H]: 10000 | [I]: 6000 | [J]: 4000
+25.10,88,[E]: Stores costs | [I]: 75000
+25.10,89,[E]: Heating | [G]: 34200 | [H]: 11400 | [I]: 3800 | [J]: 7600
+25.10,90,[E]: Total allocated and apportioned | [G]: 108200 | [H]: 39400 | [I]: 90800 | [J]: 23600
+25.10,92,[E]: Reapportionment
+25.10,93,[E]: Stores | [G]: 45400 | [H]: 27240 | [I]: -90800 | [J]: 18160
+25.10,94,[E]: Canteen | [G]: 18792 | [H]: 16704 | [I]: 6264 | [J]: -41760
+25.10,95,[E]: Stores | [G]: 3132 | [H]: 1879.1999999999998 | [I]: -6264 | [J]: 1252.8000000000002
+25.10,96,[E]: Canteen | [G]: 563.85 | [H]: 501.20000000000005 | [I]: 187.95 | [J]: -1253
+25.10,97,[E]: Stores | [G]: 94 | [H]: 56.4 | [I]: -188 | [J]: 37.6
+25.10,98,[E]: Canteen | [G]: 17.1 | [H]: 15.200000000000001 | [I]: 5.7 | [J]: -38
+25.10,99,[E]: Stores | [G]: 3 | [H]: 1.7999999999999998 | [I]: -6 | [J]: 1.2000000000000002
+25.10,100,[E]: Canteen | [G]: 0.54 | [H]: 0.48 | [I]: 0.18 | [J]: -1.2
+25.10,101,[G]: 176202.49000000002 | [H]: 85798.27999999998 | [I]: -0.1700000000000112 | [J]: -0.5999999999998165
+25.10,102,[G]: 262000.77000000002
+25.10,104,[E]: Algebraic method
+25.10,106,[F]: Let a be the total OH in mixing
+25.10,107,[F]: Let b be the total OH in stirring
+25.10,108,[F]: Let c be the total OH in stores
+25.10,109,[F]: Let d be the total OH in canteen
+25.10,111,[F]: a | [G]: = | [H]: 108200 | [I]: + | [J]: 0.5c | [K]: + | [L]: 0.45d
+25.10,112,[F]: b | [G]: = | [H]: 39400 | [I]: + | [J]: 0.3c | [K]: + | [L]: 0.4d
+25.10,113,[F]: c | [G]: = | [H]: 90800 | [I]: + | [J]: 0.15d
+25.10,114,[F]: d | [G]: = | [H]: 23600 | [I]: + | [J]: 0.2c
+25.10,116,[F]: c | [G]: = | [H]: 90800 | [I]: + | [J]: 0.15d
+25.10,117,[F]: c | [G]: = | [H]: 90800 | [I]: + | [J]: 0.15 (23600+0.2c)
+25.10,118,[F]: c | [G]: = | [H]: 90800 | [I]: + | [J]: 3540 | [K]: + | [L]: 0.03 | [M]: c
+25.10,119,[E]: 0.97 | [F]: c | [G]: = | [H]: 94340
+25.10,120,[F]: c | [G]: = | [H]: 97257.73195876289 | [I]: $
+25.10,122,[F]: d | [G]: = | [H]: 23600 | [I]: + | [J]: 0.2c
+25.10,123,[H]: 23600 | [I]: + | [J]: 0.2*97258
+25.10,124,[H]: 23600 | [I]: + | [J]: 19451.600000000002
+25.10,125,[F]: d | [G]: = | [H]: 43051.600000000006 | [I]: $
+25.10,127,[F]: a | [G]: = | [H]: 108200 | [I]: + | [J]: 0.5c | [K]: + | [L]: 0.45d
+25.10,128,[H]: 108200 | [I]: + | [J]: 48628.865979381444 | [K]: + | [L]: 19373.220000000005
+25.10,129,[F]: a | [G]: = | [H]: 176202.08597938143
+25.10,133,[F]: Budgeted OH | [G]: = | [H]: 40000 | [I]: $
+25.10,134,[F]: Direct material cost | [G]: = | [H]: 20000 | [I]: $
+25.10,135,[F]: OH as a % of direct material cost | [G]: = | [H]: 2
+25.10,137,[F]: Direct material cost per unit | [G]: = | [H]: 6 | [I]: $
+25.10,138,[F]: OAR per unit | [G]: = | [H]: 12 | [I]: $
+25.10,140,[F]: Illustration 3
+25.10,142,[F]: Single factory rate
+25.10,143,[H]: Job X | [I]: Job Y
+25.10,144,[F]: Prime cost | [G]: = | [H]: 100 | [I]: 100
+25.10,145,[F]: OAR | [G]: = | [H]: 69.9 | [I]: 69.9
+25.10,146,[H]: 169.9 | [I]: 169.9
+25.10,147,[F]: Separate rates | [H]: Job X | [I]: Job Y
+25.10,148,[F]: Prime cost | [G]: = | [H]: 100 | [I]: 100
+25.10,149,[F]: OAR | [G]: = | [H]: 150 | [I]: 60.4
+25.10,150,[H]: 250 | [I]: 160.4
+25.10,152,[F]: Costing - Budgeted figures
+25.10,154,[F]: Budgeted OH | [G]: = | [H]: 40000 | [I]: $
+25.10,155,[F]: Budgeted units | [G]: = | [H]: 5000 | [I]: units
+25.10,156,[F]: OAR per unit | [G]: = | [H]: 8 | [I]: $ per unit
+25.10,157,[F]: Actual units produced | [G]: = | [H]: 4800 | [I]: units | [J]: 4800 units *$8 share of OH
+25.10,158,[F]: SP per unit | [G]: = | [H]: 20 | [I]: $ per unit
+25.10,159,[F]: Actual OH | [G]: = | [H]: 40000 | [I]: $ case i | [J]: 38000 | [K]: $ case ii
+25.10,162,[F]: Profit or loss account for the actual results | [J]: Revenue - full pdn costs = Gross profit
+25.10,163,[F]: Revenue | [G]: = | [H]: 96000 | [J]: Gross profit - all non pdn costs= Net profit
+25.10,164,[F]: Less: COGS (DM+DL) | [H]: 20000 | [I]: (assumed)
+25.10,165,[F]: Less: COGS (OAR) | [G]: = | [H]: 38400 | [I]: $ | [J]: 4800*8 | [L]: 38400 | [M]: Absorbed
+25.10,166,[F]: Debit: under absorption | [H]: 1600 | [I]: $ | [L]: 38000 | [M]: Actual
+25.10,167,[F]: Gross profit | [G]: = | [H]: 36000 | [I]: $ | [L]: 400 | [M]: over absorbed (Credit)
+25.10,170,[F]: Budgeted OH
+25.10,171,[F]: Absorbed OH | [G]: Actual units produced *OAR per unit | [J]: how much of OH is charged or absorbed into the P&L
+25.10,172,[G]: 4800 * 8 =38400
+25.10,173,[F]: Actual OH | [G]: 40000
+25.10,174,[F]: Under absorption | [G]: 1600 | [H]: $ | [I]: Debit the P&L
+25.10,177,[F]: Absorbed OH | [G]: Actual units | [H]: * | [I]: OAR per unit
+25.10,178,[G]: 5300 unts | [H]: * | [I]: 8 | [J]: $
+25.10,179,[F]: Absorbed OH | [G]: 42400 | [H]: $
+25.10,180,[F]: Actual OH | [G]: 40000 | [H]: $
+25.10,181,[F]: Over absorbed | [G]: 2400 | [H]: $ | [I]: Credit: 2400 | [L]: 40000/5300
+25.10,182,[L]: 7.547169811320755
+25.10,183,"[F]: Note: if actual oh and actual units are different, we do not go back and recalculate OAR"
+25.10,184,[F]: Because it will yield different costs- leading to different SP and different profitability each period.
+25.10,185,[F]: This is not practically feasible. Hence we stick to a standard cost and any difference between absorbed and actual is adjusted in the P&L
+25.10,186,[I]: Cost | [J]: 58
+25.10,187,[I]: Profit mark up | [J]: 11.600000000000001 | [K]: 20% on cost
+25.10,188,[I]: SP | [J]: 69.6
+25.10,191,[F]: Example:
+25.10,192,[F]: Absorbed OH | [G]: = | [H]: Actual labor hours * OAR per labor hr
+25.10,193,[H]: 45000 | [I]: * | [J]: 2
+25.10,194,[F]: Absorbed OH | [H]: 90000
+25.10,195,[F]: Actual OH | [G]: = | [H]: 84000
+25.10,196,[F]: Over absorption | [H]: 6000 | [I]: Credit | [J]: Increase the profit
+25.10,198,[F]: Absorbed is more than actual = over absorption | [I]: credit | [J]: Increase the profit
+25.10,199,[F]: Absorbed is less than actual = under absorption | [I]: Debit | [J]: Decrease the profit
+25.10,202,[F]: Dr | [G]: Production OH A/c | [J]: Cr
+25.10,203,[F]: Bank/Cash | [G]: 78875 | [H]: WIP (absorbed OH) | [J]: 75000 | [K]: (Actual units*OAR per unit)
+25.10,204,[H]: P&L -Under absorption | [J]: 3875
+25.10,205,[F]: Over absorption | [G]: xxx
+25.10,206,[G]: 78875 | [J]: 78875
+25.10,211,[F]: Marginal costing
+25.10,212,"[F]: The word ""marginal"" means additional"
+25.10,214,[F]: Marginal costs - additional costs incurred when we produce additional units
+25.10,215,[F]: Marginal costs - variable costs
+25.10,217,"[F]: In MC, we value all inventories at marginal or variable costs only"
+25.10,218,[F]: There is no share of fixed pdn OH that goes into the units produced
+25.10,219,[F]: It is not a full costing method
+25.10,220,[F]: It is not useful for financial reporting
+25.10,221,[F]: It is useful decision making in the short term
+25.10,222,[F]: MC is used by management -internal use. Decisions are assessed based on contribution as fixed costs remains fixed in the short term and profit is just a consequence
+25.10,225,[F]: P&L format
+25.10,226,[F]: Revenue | [H]: xxxx | [I]: Revenue - all VC = contribution
+25.10,227,"[E]: Variable pdn costs | [F]: Less: COGS - DM, DL, Variable pdn OH | [H]: (xxx)"
+25.10,228,[F]: Less: variable non pdn costs | [H]: (xxx)
+25.10,229,[F]: Contribution | [H]: xxx | [I]: This figure contributes towards covering fixed costs and left over contribution is called profit
+25.10,230,[F]: Less: fixed pdn OH | [H]: (xxx)
+25.10,231,[F]: Less: fixed non pdn OH | [H]: (xxx)
+25.10,232,[F]: Profit/loss | [H]: xxx/(xxx)
+25.10,233,[J]: Revenue
+25.10,234,[F]: Is it a full costing method? | [J]: Less:
+25.10,236,[E]: Example | [G]: $
+25.10,237,[F]: SP per unit | [G]: 10
+25.10,238,[F]: VC per unit | [G]: 4
+25.10,239,[F]: Contribution per unit | [G]: 6
+25.10,240,[F]: FC | [G]: 2000 | [H]: $
+25.10,241,[G]: units | [I]: units
+25.10,242,[F]: Production and sales | [G]: 1000 | [I]: 2000
+25.10,244,[F]: Revenue | [G]: 10000 | [I]: 20000
+25.10,245,[F]: Less: COGS | [G]: 4000 | [I]: 8000
+25.10,246,[F]: Contribution | [G]: 6000 | [I]: 12000
+25.10,247,[F]: FC | [G]: 2000 | [I]: 2000
+25.10,248,[F]: Profit | [G]: 4000 | [I]: 10000
+25.10,250,[F]: When we increase the pdn
+25.10,251,[F]: Contribution per unit | [G]: 6 | [I]: 6
+25.10,252,[F]: Total contribution | [G]: 6000 | [I]: 12000 | [J]: (amount of contribution for the additional products)
+25.10,253,[F]: Total profit | [G]: 4000 | [I]: 10000 | [J]: (amount of contribution for the additional products)
+25.10,254,[F]: Profit per unit | [G]: 4 | [I]: 5
+25.10,257,[F]: Product E
+25.10,258,[E]: Activity 6
+25.10,259,[F]: Revenue | [G]: 90000 | [I]: Sales units
+25.10,260,[F]: Less: COGS
+25.10,261,[F]: Opening | [G]: 3800 | [I]: Opening | [J]: 400
+25.10,262,[F]: Add: cost of pdn | [G]: 47500 | [I]: Production | [J]: 5000
+25.10,263,[F]: Less:closing | [G]: -8550 | [I]: We have | [J]: 5400
+25.10,264,[G]: 42750 | [I]: Remaining bal | [J]: -900
+25.10,265,[F]: Contribution | [G]: 47250 | [I]: Sales | [J]: 4500
+25.10,266,[F]: Less: Fixed OH | [G]: 29500
+25.10,267,[F]: Profit | [G]: 17750
+25.10,271,[E]: Absorption costing | [F]: Profit manipulation by over production
+25.10,272,[F]: Pdn | [G]: 1000 units
+25.10,273,[F]: Sales | [G]: 200 units | [H]: 1000
+25.10,274,[F]: Closing stock | [G]: 800 units
+25.10,275,[F]: OAR per unit | [G]: $5
+25.10,276,[F]: Closing stock contains $4000 of OH hidden - not charged in this period's P&L
+25.10,279,[E]: In the next class - AC Vs MC
+25.10,280,[E]: Chapter 9 process costing
+25.10,281,[E]: Chapter 10 -costing methods
+31.10,2,[B]: Illustration 5
+31.10,3,[B]: P&L for year 1 and year 2 for Goodtimes Co | [E]: Marginal costing
+31.10,5,[B]: Particulars | [D]: Year 1 | [F]: Year 2
+31.10,6,[B]: Revenue | [D]: 325000 | [F]: 312500
+31.10,7,[A]: Only VC of pdn | [B]: Less: COGS | [H]: Year 2
+31.10,8,[A]: 0 | [B]: Opening | [C]: 0 | [E]: 20000 | [H]: Opening | [I]: 1000
+31.10,9,[A]: 14000 | [B]: Add: cost of pdn | [C]: 280000 | [E]: 230000 | [H]: Pdn | [I]: 11500
+31.10,10,[A]: -1000 | [B]: Less: Closing stock | [C]: 20000 | [D]: 260000 | [E]: 0 | [F]: 250000 | [H]: They had | [I]: 12500
+31.10,11,[A]: 13000 | [B]: Less: Variable selling cost | [D]: 6500 | [F]: 6250 | [H]: Sold | [I]: 12500
+31.10,12,[H]: Closing | [I]: 0
+31.10,13,[B]: Contribution | [D]: 58500 | [F]: 56250
+31.10,14,[B]: Less: Fixed pdn OH | [D]: 11000 | [F]: 11000
+31.10,15,[B]: Less: Fixed selling OH | [D]: 5000 | [F]: 5000
+31.10,16,[B]: Profit | [D]: 42500 | [F]: 40250
+31.10,19,[B]: Activity 6
+31.10,20,[B]: Opening | [C]: 400
+31.10,21,[B]: Prdn | [C]: 5000
+31.10,22,[C]: 5400
+31.10,23,[B]: Sales | [C]: 4500
+31.10,24,[B]: Closing | [C]: 900
+31.10,27,[B]: Revenue | [C]: 90000
+31.10,28,[B]: COGS | [C]: 42750
+31.10,29,[C]: 47250
+31.10,30,[B]: Fixed pdn OH | [C]: 29500
+31.10,31,[C]: 17750
+31.10,33,[B]: Illustration 6
+31.10,34,[B]: 1) | [C]: OAR per unit | [D]: = | [E]: Budgeted OH
+31.10,35,[E]: Budgeted units
+31.10,37,[C]: 0.9 | [D]: = | [E]: Budgeted OH
+31.10,38,[E]: 12000
+31.10,40,[C]: Budgeted OH | [D]: = | [E]: 10800 | [F]: $
+31.10,42,[A]: 2) | [B]: P&L for year 1 and year 2 for Goodtimes Co | [E]: Absorption costing
+31.10,43,[B]: Particulars | [D]: Year 1 | [F]: Year 2 | [G]: Absorbed OH | [I]: Yr 1 | [J]: Yr 2
+31.10,44,[B]: Revenue | [D]: 325000 | [F]: 312500 | [H]: Absorbed | [I]: 12600 | [J]: 10350 | [K]: Actual pdn * OAR
+31.10,45,[A]: 0.9 of OAR per unit | [B]: Less: COGS | [H]: Actual | [I]: 11000 | [J]: 11000
+31.10,46,[B]: Opening | [C]: 0 | [E]: 20900 | [G]: 900 | [I]: 1600 | [J]: 650
+31.10,47,[A]: 12600 | [B]: Add: cost of pdn | [C]: 292600 | [E]: 240349.99999999997 | [G]: 10350 | [I]: over absorption | [J]: Under absorption
+31.10,48,[A]: -900 | [B]: Less: Closing stock | [C]: 20900 | [D]: 271700 | [E]: 0 | [F]: 261249.99999999997 | [I]: Cr | [J]: Dr
+31.10,49,[A]: -1600 | [B]: Credit: Over absorption | [D]: 1600
+31.10,50,[A]: 10100 | [B]: Debit: Under absorption | [F]: 650 | [G]: 650
+31.10,51,[B]: Gross Profit | [D]: 54900 | [F]: 50600.00000000003 | [G]: 11900
+31.10,52,[B]: Less: Variable selling OH | [D]: 6500 | [F]: 6250
+31.10,53,[B]: Less: Fixed selling OH | [D]: 5000 | [F]: 5000
+31.10,54,[A]: AC | [B]: Net profit | [D]: 43400 | [F]: 39350.00000000003
+31.10,55,[A]: MC | [B]: Profit | [D]: 42500 | [F]: 40250
+31.10,57,[B]: Difference in profit | [D]: 900 | [E]: AC is higher | [F]: 899.9999999999709 | [G]: MC is higher
+31.10,59,"[B]: In Marginal costing, we differentiate between variable costs and fixed costs"
+31.10,60,[B]: All variable costs are charged before contribution and fixed costs are charged after contributiom
+31.10,62,"[B]: In Absorption costing, we differentiate between production and non production costs"
+31.10,63,[B]: All production costs are charged before gross profit and all non production costs are charged after gross profit
+31.10,65,[B]: Difference in profit | [D]: = | [E]: Difference in inventories | [G]: * | [H]: OAR per unit
+31.10,66,[E]: (opening - closing stock)
+31.10,67,[E]: 0-1000 | [G]: Yr 1
+31.10,68,[E]: 1000 units | [G]: * | [H]: 0.9
+31.10,69,[E]: 900 | [F]: $
+31.10,70,[B]: If opening stock > closing stock = AC reports lesser profit
+31.10,71,[B]: If closing stock > opening stock = AC reports higher profit
+31.10,73,[B]: AC
+31.10,74,[B]: Opening stock | [C]: 50 | [D]: units | [E]: Charged | [F]: 100
+31.10,75,[B]: Closing stock | [C]: 100 | [D]: units | [E]: Deducted | [F]: -200
+31.10,76,[B]: OAR per unit | [C]: 2 | [D]: $ per unit | [F]: -100
+31.10,77,[E]: Profit increases by $100 as 200 is deducted from expenses and only 100 is charged into expenses
+31.10,78,[E]: As a net result $100 deducted from expenses -profit increases by $100
+31.10,80,[B]: Opening stock | [C]: 200 | [D]: units | [E]: Charged | [F]: 400
+31.10,81,[B]: Closing stock | [C]: 25 | [D]: units | [E]: Deducted | [F]: -50
+31.10,82,[B]: OAR per unit | [C]: 2 | [D]: $ per unit | [E]: Net charge | [F]: 350 | [H]: Profit decreases by $350 in AC
+31.10,86,[B]: Illustration 7
+31.10,87,[B]: Opening | [C]: 8500 | [D]: Litres
+31.10,88,[B]: Closing | [C]: 6750 | [D]: litres
+31.10,89,[B]: OAR per litre | [C]: 3 | [D]: $
+31.10,90,[B]: MC profit | [C]: 62100 | [D]: $
+31.10,91,[B]: AC profit | [C]: 56850 | [D]: $
+31.10,93,[B]: Difference in profit | [D]: 25500 | [E]: charged | [F]: to AC expense
+31.10,94,[D]: 20250 | [E]: deducted | [F]: from AC expense
+31.10,95,[D]: 5250 | [E]: charged | [F]: to AC expense
+31.10,97,[B]: Activity 7
+31.10,99,[B]: OAR per unit | [D]: 157500 | [F]: Budgeted OH
+31.10,100,[D]: 35000 | [F]: Budgeted units
+31.10,102,[D]: 4.5
+31.10,104,[B]: Closing stock | [D]: 5000 | [E]: units
+31.10,105,[B]: Diff in profit | [D]: 22500
+31.10,107,[B]: Closing stock is greater than opening = AC reports higher profit
+31.10,108,[B]: AC profit | [D]: 90000 | [E]: $ (Given)
+31.10,109,[B]: MC profit | [D]: 67500 | [E]: $ | [F]: (90000-22500)
+31.10,114,[B]: Process costing | [D]: Split off point
+31.10,115,[E]: Joint products | [F]: SP | [G]: Cost | [H]: Profit
+31.10,116,[B]: Crude oil | [C]: refining (process) | [E]: Petrol | [F]: 115 | [G]: ?? | [H]: ?
+31.10,117,[C]: Common costs | [E]: Diesal | [F]: 95 | [G]: ?? | [H]: ?
+31.10,118,[E]: Kerosene | [F]: 80 | [G]: ?? | [H]: ?
+31.10,119,[E]: Lubricants
+31.10,120,[E]: Vaseline
+31.10,121,[E]: Deepam oil
+31.10,123,[A]: 1 | [B]: How to apportion the common costs over joint products?
+31.10,125,[A]: 2 | [B]: By products | [C]: Ancillary products
+31.10,128,[C]: Wood | [D]: ---processed --- | [F]: Timber | [G]: Main product | [H]: Revenue making product
+31.10,129,[F]: Saw dust | [G]: By product | [H]: Scrap value
+31.10,130,[B]: By-product accounting?
+31.10,132,[B]: Inputs | [C]: 100 | [D]: kgs | [E]: Flour
+31.10,133,"[B]: Normal loss | [C]: 2 | [D]: kgs | [E]: waste through spilling, handling etc"
+31.10,134,[B]: Expected output | [C]: 98 | [D]: kgs | [E]: Dough
+31.10,136,[B]: Loss | [C]: 160 | [D]: INR
+31.10,138,[B]: Illustration 1
+31.10,139,[B]: Input | [C]: 1000 | [D]: units
+31.10,140,[B]: Normal loss | [C]: 100 | [D]: units | [E]: 0.1
+31.10,141,[B]: Expected output | [C]: 900 | [D]: units | [G]: Actual output > expected output =Abnormal gain
+31.10,142,[G]: 10. units > 7 units = 3 units gain
+31.10,143,[B]: Illustration 2
+31.10,144,[B]: Input | [C]: 1000 | [D]: units
+31.10,145,[B]: Expected loss | [C]: 100 | [D]: units | [E]: 0.1
+31.10,146,[B]: Expected output | [C]: 900 | [D]: units
+31.10,147,[B]: Actual output | [C]: 880 | [D]: units
+31.10,148,[B]: Abnormal loss | [C]: 20 | [D]: units
+31.10,149,[B]: Actual loss | [C]: 120 | [D]: units
+31.10,151,[A]: Input raw materials | [B]: Process 1 ----- process 2 ---- process 3 ---- finished goods
+31.10,152,[B]: OP of P1 ---IP of P2 | [C]: OP of P2 ---IP of P3 | [E]: Output of P3
+31.10,154,[A]: Activity 1 | [C]: Expected OP | [D]: Actual OP | [E]: Abnormal loss | [F]: Abnormal gain
+31.10,155,[B]: J | [C]: 82450 | [D]: 82400 | [E]: 50
+31.10,156,[B]: K | [C]: 43710 | [D]: 44000 | [F]: 290
+31.10,161,[B]: Illustration 4
+31.10,162,[D]: 1 | [E]: 2
+31.10,163,[B]: Output | [D]: 600 | [E]: 1200 | [F]: tons
+31.10,164,[B]: SP | [D]: 4 | [E]: 2 | [F]: $ per ton
+31.10,165,[B]: Common cost | [C]: 3000 | [D]: $
+31.10,167,[B]: Physical measurement
+31.10,168,[B]: Share of costs | [D]: 1000 | [E]: 2000
+31.10,169,[B]: Cost per ton | [D]: 1.6666666666666667 | [E]: 1.6666666666666667
+31.10,170,[B]: GP | [D]: 2.333333333333333 | [E]: 0.33333333333333326
+31.10,171,[B]: GPM | [D]: 0.5833333333333333 | [E]: 0.16666666666666663
+31.10,172,[C]: Total costs is $3000 for 1800 tons of output (pdt 1+2 together)
+31.10,174,[B]: Relative sales value method | [F]: Total
+31.10,175,[B]: Sales value of output | [D]: 2400 | [E]: 2400 | [F]: 4800
+31.10,176,[B]: Share of costs | [D]: 1500 | [E]: 1500 | [F]: 3000
+31.10,177,[B]: Cost per unit | [D]: 2.5 | [E]: 1.25
+31.10,178,[B]: Gross profit per unit | [D]: 1.5 | [E]: 0.75
+31.10,179,[B]: GPM | [D]: 0.375 | [E]: 0.375
+31.10,180,[A]: Note:
+31.10,181,[B]: Sales revenue | [C]: Units sold * SP per unit
+31.10,182,[B]: Sales value | [C]: Units produced * SP per unit
+31.10,184,[A]: If one off by product occurrence
+31.10,185,[B]: Trading income (revenue from sale of products
+31.10,186,"[B]: Other income -property rental income, interest received on deposits, commission | [G]: By product income"
+31.10,187,[A]: If by products are usual occurrence
+31.10,188,[B]: Reduce by product income from joint costs and then apportion joint costs
+31.10,190,[B]: Joint cost | [C]: 5000 | [D]: $
+31.10,191,[B]: By product income | [C]: 50 | [D]: $
+31.10,192,[C]: 4950 | [D]: $
+31.10,193,[C]: P1 | [D]: P2
+31.10,194,[B]: Sales units | [C]: 600 | [D]: 1200
+31.10,195,[B]: SP | [C]: 2 | [D]: 5
+31.10,196,[C]: 1200 | [D]: 6000 | [E]: 7200
+31.10,197,[B]: Share of costs | [C]: 825 | [D]: 4125
+31.10,198,[B]: Cost per unit | [C]: 1.375 | [D]: 3.4375
+31.10,199,[B]: Profit per unit | [C]: 0.625 | [D]: 1.5625
+31.10,200,[B]: Total profit | [C]: 375 | [D]: 1875
+31.10,203,[B]: Activity 5
+31.10,205,[B]: Joint costs | [C]: 262500 | [E]: physical units method
+31.10,208,[B]: Total output | [C]: units | [E]: Share of joint costs
+31.10,209,[B]: S | [C]: 315000 | [E]: 147000
+31.10,210,[B]: TT | [C]: 247500 | [E]: 115500
+31.10,211,[C]: 562500 | [E]: 262500
+31.10,214,[B]: TT
+31.10,215,[B]: Share of joint costs | [C]: 115500
+31.10,216,[B]: Further process cost | [C]: 49500
+31.10,217,[C]: 165000
+31.10,218,[B]: Total units | [C]: 247500
+31.10,219,[B]: Cost per unit | [C]: 0.6666666666666666
+31.10,220,[B]: Closing inventory | [C]: 22500 | [D]: units | [E]: 15000 | [F]: $
+31.10,224,[F]: 9000
+31.10,225,[D]: 36.125
+31.10,226,[G]: 0.75
+31.10,227,[G]: 0.375
+31.10,232,[E]: Avg time | [G]: Total time
+31.10,233,[C]: 10 units | [D]: = | [E]: 12 | [F]: hrs | [G]: 120 | [H]: hrs | [I]: =
+31.10,234,[C]: 20 units | [D]: = | [E]: 12 * r | [G]: xx | [H]: hrs | [I]: 28.799999999999997
+31.10,235,[C]: 40 units | [D]: = | [E]: 12*r*r | [F]: hrs | [G]: 270 | [I]: 6.911999999999999
+31.10,238,[D]: 40 units | [E]: * | [F]: 12r^2 | [G]: = | [H]: 270 | [I]: hrs | [J]: 276.47999999999996
+31.10,239,[E]: 480 | [F]: r^2 | [G]: = | [H]: 270
+31.10,240,[F]: r^2 | [G]: = | [H]: 0.5625
+31.10,241,[F]: r | [G]: = | [H]: 0.75
+31.10,248,[F]: 3.837
+31.10,249,[F]: 2.991
+31.10,250,[F]: 0.8460000000000001
+31.10,252,[I]: 1.731789
+31.10,253,[C]: Cost | [D]: T0 | [E]: 150000 | [F]: 1 | [G]: 150000
+31.10,254,[C]: Cost | [D]: T1-T3 | [E]: 5000 | [F]: 2.106 | [G]: 10530
+31.10,255,[C]: Cost | [D]: T4-T8 | [E]: 8000 | [F]: 1.7310000000000003 | [G]: 13848.000000000002
+31.10,256,[C]: Saving | [D]: T8 | [E]: 25000 | [F]: 0.233 | [G]: -5825
+31.10,257,[G]: 168553 | [I]: 43928.32942402919
+31.10,258,[G]: 3.837
+31.10,264,"[A]: Process costing-Contd.,"
+31.10,265,[A]: Illustration 6
+31.10,266,[B]: By product revenue treated as other income
+31.10,267,[B]: Sales revenue | [D]: 150000
+31.10,268,[B]: Less: COGS
+31.10,269,[B]: Opening | [C]: 0
+31.10,270,[B]: Add: cost pf pdn | [C]: 120000
+31.10,271,[B]: Less: closing | [C]: 12000 | [D]: 108000 | [F]: One off occurrence - treat it as other income
+31.10,272,[B]: Other income | [D]: 700
+31.10,273,[B]: Gross Profit | [D]: 42700
+31.10,275,[B]: Closing stock
+31.10,276,[C]: Main product | [D]: 12000
+31.10,277,[C]: By product | [D]: 300
+31.10,278,[D]: 12300
+31.10,279,[A]: Method 2 | [B]: By product NRV deducted from joint costs
+31.10,280,[B]: NRV = Net Realisable Value | [D]: Sale value - costs to sell | [F]: Usual occurrence - deduct NRV of by product from joint costs
+31.10,282,[B]: NRV = sale value in this case = $1000
+31.10,285,[B]: Joint costs | [C]: 120000
+31.10,286,[B]: Less: By product NRV | [C]: -1000
+31.10,287,[B]: Cost of production | [C]: 119000
+31.10,289,[B]: Revenue | [C]: 150000
+31.10,290,[B]: Less: COGS
+31.10,291,[B]: Opening | [C]: 0
+31.10,292,[B]: Cost of pdn | [C]: 119000
+31.10,293,[B]: Less: Closing | [C]: 11900
+31.10,294,[C]: 107100
+31.10,295,[B]: Gross Profit | [C]: 42900
+31.10,299,[B]: Illustration 7 | [F]: At split off
+31.10,300,[C]: A | [D]: 100 | [E]: units | [F]: 90 | [G]: $
+31.10,301,[C]: C | [D]: 100 | [E]: units | [F]: 120 | [G]: $
+31.10,302,[F]: 30 | [G]: $ per unit of C
+31.10,303,[D]: Incremental revenue | [F]: 3000 | [G]: $
+31.10,304,[D]: Incremental costs | [F]: -2000 | [G]: $
+31.10,305,[F]: 1000 | [G]: $
+31.10,306,"[E]: Hence, the decision is to further process A"
+31.10,308,[C]: Costing methods
+31.10,309,[D]: A method to estimate the cost per unit
+31.10,310,[D]: Traditional costing methods
+31.10,311,[D]: Absorption costing
+31.10,312,[D]: Marginal costing
+31.10,314,[D]: Costing technique
+31.10,315,[D]: Process costing | [F]: Joint costs - includes fixed pdn OH
+31.10,317,[D]: Traditional business model
+31.10,318,[E]: Brick and Mortar
+31.10,319,[F]: Single product or two
+31.10,320,[F]: Most of your production costs - Raw material and labor costs
+31.10,321,[F]: Overheads form a smaller proportion of total costs - 20% of total costs
+31.10,322,"[F]: Rent, dep, insurance., salaries, electricity OH - Pdn OH | [K]: Cost card"
+31.10,323,[F]: Absorption costing is more than enough! | [K]: DM | [L]: xx
+31.10,324,[E]: Modern Businesses | [K]: DL | [L]: xx
+31.10,325,"[F]: Unilever | [K]: OAR | [L]: ?? | [M]: ABC, Absorption"
+31.10,326,[K]: Total cost
+31.10,327,[F]: Activity Based Costing | [H]: ABC Method
+31.10,329,[E]: In AC | [F]: OAR per unit | [G]: = | [H]: Budgeted OH
+31.10,330,[H]: Budgeted units
+31.10,333,[E]: In ABC | [F]: Cost pools | [H]: $ | [I]: Cost driver | [L]: Cost per unit of cost driver
+31.10,334,[F]: Material handling | [H]: 5000 | [I]: No of material req. | [K]: 200 | [L]: Material handling cost per requisition | [O]: 25 | [P]: $ per req
+31.10,335,[F]: Production set up | [H]: 10000 | [I]: No of Production runs | [K]: 50 | [L]: Set up costs per run | [O]: 200 | [P]: $ per run
+31.10,336,[F]: Product scheduling | [H]: 4000 | [I]: No of runs | [K]: 50 | [L]: Scheduling cost per run | [O]: 80 | [P]: $ per run
+31.10,337,[F]: Order processing | [H]: 3000 | [I]: No of orders | [K]: 25 | [L]: Processing cost per order | [O]: 120 | [P]: $ per order
+31.10,338,[F]: Packaging costs | [H]: 2000 | [I]: No of orders | [K]: 25 | [L]: Packaging costs per order | [O]: 80 | [P]: $ per order
+31.10,341,[H]: A | [I]: B
+31.10,342,[G]: No of units | [H]: 100 | [I]: 500
+31.10,343,[G]: No of runs | [H]: 30 | [I]: 20
+31.10,344,[G]: No of orders | [H]: 10 | [I]: 15
+31.10,345,[G]: No of req | [H]: 120 | [I]: 80
+31.10,347,[H]: A | [I]: B | [J]: OH
+31.10,348,[G]: Material handling | [H]: 3000 | [I]: 2000 | [J]: 5000
+31.10,349,[G]: Production set up | [H]: 6000 | [I]: 4000 | [J]: 10000
+31.10,350,[G]: Product scheduling | [H]: 2400 | [I]: 1600 | [J]: 4000
+31.10,351,[G]: Order processing | [H]: 1200 | [I]: 1800 | [J]: 3000
+31.10,352,[G]: Packaging costs | [H]: 800 | [I]: 1200 | [J]: 2000
+31.10,353,[G]: Total allocated OH | [H]: 13400 | [I]: 10600
+31.10,354,[G]: No of units | [H]: 100 | [I]: 500
+31.10,355,[G]: OAR per unit | [H]: 134 | [I]: 21.2
+31.10,360,[F]: Job costing
+31.10,361,[F]: Activity 2 | [H]: $
+31.10,362,[G]: Materials | [H]: 1350
+31.10,363,[G]: Labor | [H]: 900
+31.10,364,[G]: Variable OH | [H]: 300
+31.10,365,[G]: Fixed OH | [H]: 450
+31.10,366,[G]: Cost of Job X112 | [H]: 3000
+31.10,367,[G]: Profit 30% | [H]: 900
+31.10,368,[G]: Quoted price | [H]: 3900
+31.10,369,[F]: Batch costing
+31.10,371,[G]: Mark up | [H]: profit as a % on cost | [J]: 20% profit | [K]: cost 100% + profit 20% = SP 120%
+31.10,372,[G]: Margin | [H]: profit as a % on selling price | [K]: SP 100% - profit 20% = cost 80%
+31.10,376,[G]: CT (Margin) | [H]: 0.2 | [I]: 37.5
+31.10,377,[G]: SP | [H]: 1 | [I]: 187.5 | [J]: 150/80*100
+31.10,378,[G]: Cost | [H]: 0.8 | [I]: 150
+31.10,380,[G]: HM (Mark up) | [H]: 0.2 | [I]: 130
+31.10,381,[G]: Cost | [H]: 1 | [I]: 650
+31.10,382,[G]: SP | [H]: 1.2 | [I]: 780
+31.10,384,[G]: JT (mark up) | [H]: 0.1 | [I]: 85
+31.10,385,[G]: SP | [H]: 1.1 | [I]: 935
+31.10,386,[G]: Cost | [H]: 1 | [I]: 850
+31.10,388,[G]: Illustration 1
+31.10,389,[G]: Batch costing
+31.10,390,[H]: Cost per unit | [I]: = | [J]: Total cost of the batch
+31.10,391,[J]: Total no of units per batch
+31.10,393,"[J]: 34800 | [L]: (Materials, labor, Pdn OH, hire charges)"
+31.10,394,[J]: 500
+31.10,396,[I]: Pdn cost | [J]: 69.6 | [K]: $ per unit
+31.10,397,[I]: Admin and selling cost | [J]: 17.4 | [K]: $ per unit
+31.10,398,[I]: Total cost | [J]: 87 | [K]: $ per unit
+31.10,401,[I]: OAR per hr in welding | [K]: 4 | [L]: $ per hr
+31.10,402,[I]: OAR per hr in Assembly | [K]: 10 | [L]: $ per hr
+31.10,406,[G]: Target costing
+31.10,408,[G]: If you are a price taker - you can sell at the market price only
+31.10,410,[G]: Market price | [H]: 25 | [I]: $ per unit | [J]: External source
+31.10,411,[G]: Desired profit | [H]: 10 | [I]: $ per unit | [J]: Discretion - industry average margins
+31.10,412,[F]: Calculation | [G]: Target cost | [H]: 15 | [I]: $ per unit
+31.10,414,"[F]: Our work | [G]: Estimated cost | [H]: 18 | [I]: $ per unit | [J]: Product specification - size, quality, features, durability"
+31.10,415,[G]: Cost gap | [H]: 3 | [I]: $ per unit
+31.10,416,[G]: We need to try and close the cost gap
+31.10,417,[H]: Increase the scale of operation
+31.10,418,[H]: Alternate raw materials -cheaper but of good quality
+31.10,419,[H]: Labor - training the laborers - labor cost per unit comes down
+31.10,420,[H]: Procure in bulk and avail discounts
+31.10,421,"[H]: Automation, technology upgradation to increase the efficieny and reduce labor cost"
+31.10,423,[G]: Designs costs out of the product rather than controlling it later
+31.10,425,[H]: P&L for the year ended ….
+31.10,426,[H]: A | [I]: B | [J]: C | [K]: D
+31.10,427,[G]: Revenue | [H]: xx | [I]: xx | [J]: xx | [K]: xx
+31.10,428,[G]: Less: COGS (pdn costs) | [H]: xx | [I]: xx | [J]: xx | [K]: xx
+31.10,429,[G]: Gross profit | [H]: xx | [I]: (xx) | [J]: xx | [K]: xx
+31.10,431,[E]: Lifecycle costing
+31.10,432,[F]: At the pre production - assess the profitability and to make product launch decisions
+31.10,433,[F]: At the end of life - Compare actual results against the estimated lifecycle profit to validate your decision
+31.10,435,[G]: Life cycle revenues | [H]: ?? | [I]: 3 years
+31.10,436,"[G]: Lifecycle costs | [H]: (??) | [I]: R&D, initial marketing, pdn costs, CS costs, IT costs, Disposal costs"
+31.10,437,[G]: Profit/loss | [H]: ??
+31.10,439,[G]: Stages in the products lifecycle
+31.10,440,[H]: R&D | [I]: Only costs are incurred. Losses
+31.10,441,[H]: Intro | [I]: Product is launched. Sales are less. Initial marketing
+31.10,442,[H]: Growth | [I]: Sales and profits are growing - You achieve breakeven (no profit no loss) and start making profits
+31.10,443,"[H]: Maturity | [I]: Demand, revenue and profits are at the peak."
+31.10,444,[I]: Competition increases.
+31.10,445,"[I]: Increased spends on R&D to improve and add more value to the product, redesign marketing"
+31.10,446,[H]: Decline | [I]: Sales and profits start falling
+31.10,449,[G]: About 90% of the lifecycle costs of the product is determined by decisions made in nthe design and development stage
+31.10,452,[G]: Service costing
+31.10,453,[H]: Characteristics
+31.10,454,[H]: S | [I]: Simulateneity or insperability
+31.10,455,[H]: H | [I]: Heterogeneity - non std outputs
+31.10,456,[H]: I | [I]: Intangibility
+31.10,457,[H]: P | [I]: Perishability
+31.10,459,[H]: Composite units
+31.10,461,[H]: Aircraft | [I]: Chennai to Delhi Via Mumbai
+31.10,462,[I]: Passengers can board in chennai or Mumbai
+31.10,463,[I]: Chennai to Mumbai
+31.10,464,[I]: Mumbai to Delhi
+31.10,465,[I]: Chennai to Delhi
+31.10,467,[H]: One flight | [I]: costs | [J]: 20000 | [K]: $
+31.10,468,[I]: No of passengers | [J]: 200 | [K]: seats
+31.10,470,[I]: Cost per passenger | [J]: 100 | [K]: $ per passenger
+31.10,471,[I]: Ticket fee | [J]: 150 | [K]: $ per passenger
+31.10,473,[I]: Cost unit | [J]: = | [K]: No of passengers * No of miles
+31.10,474,[K]: 200 | [L]: * | [M]: 1200 | [N]: miles
+31.10,475,[K]: 240000 | [L]: passenger miles
+31.10,477,[I]: Cost per passenger mile | [K]: = | [L]: 20000
+31.10,478,[L]: 240000
+31.10,480,[L]: 0.08333333333333333 | [M]: $ per passenger mile
+31.10,482,[I]: Passengers | [J]: 2
+31.10,483,[I]: Distance | [J]: 700 | [K]: miles
+31.10,484,[J]: 1400 | [K]: passenger miles
+31.10,485,[I]: Ticket fare | [J]: 116.66666666666666 | [K]: $
+31.10,488,[J]: Batch costing | [K]: = | [L]: Total cost of the batch
+31.10,489,[L]: No of units in a batch
+31.10,492,[K]: 2500 | [L]: kgs
+31.10,493,[J]: Expected loss | [K]: 250 | [L]: 10% loss
+31.10,494,[K]: 2250 | [L]: kgs
+31.10,495,[J]: Abnormal loss | [K]: -75 | [L]: kgs
+31.10,496,[K]: 2175 | [L]: kgs
+31.10,499,[J]: Normal loss | [K]: 5 | [L]: units | [M]: 0 | [N]: 50 | [O]: $
+31.10,500,[J]: Abnormal loss | [K]: 2 | [L]: units | [N]: Shared over the cost of good units
+31.10,501,[J]: Abnormal loss | [K]: 20 | [L]: $ | [N]: 95 good units
+31.10,502,[L]: (loss in the P&L)
+31.10,503,[J]: Assuming cost per unit is $10 | [N]: 0.5263157894736842 | [O]: $ of normal loss included per unit
+31.10,504,[N]: (50/95)
+31.10,506,[J]: Input - losses = Output
+31.10,507,[I]: Input - | [J]: 0.15 | [K]: 340
+31.10,508,[I]: 1 | [J]: -0.15 | [K]: 0.85
+31.10,509,[I]: 400 | [M]: 340 | [N]: = | [O]: 0.85
+31.10,510,[M]: ? | [N]: = | [O]: 1
+31.10,513,[I]: Available | [J]: 1200 | [K]: room nights
+31.10,514,[I]: Occupied | [J]: 780 | [K]: room nights
+31.10,515,[I]: Costs | [J]: 3900 | [K]: $
+31.10,516,[I]: Cost per occupied room night | [J]: 5
+31.10,519,[I]: 35 hrs per week * 48 weeks | [K]: 1680 | [L]: hrs
+31.10,520,[I]: Chargeable hrs | [K]: 1512 | [L]: hrs
+31.10,521,[I]: Sales revenue | [K]: 21000 | [L]: $
+31.10,522,[I]: Revenue per chargeable hr | [K]: 13.88888888888889
+31.10,523,[I]: Price per color and cut | [K]: 41.66666666666667
+31.10,528,[I]: 10000 | [J]: x | [K]: + | [L]: y | [M]: = | [N]: 81900 | [O]: multiply with 2
+31.10,529,[I]: 20000 | [J]: x | [K]: + | [L]: 1.15y | [M]: = | [N]: 126060
+31.10,531,[I]: 20000 | [J]: x | [K]: + | [L]: y | [M]: = | [N]: 81900
+31.10,532,[I]: 20000 | [J]: x | [K]: + | [L]: 1.15y | [M]: = | [N]: 126060 | [O]: change signs
+31.10,534,[I]: 20000 | [J]: x | [K]: + | [L]: y | [M]: = | [N]: 81900
+31.10,535,[I]: -20000 | [J]: x | [K]: - | [L]: 1.15y | [M]: = | [N]: -126060
+31.10,536,[K]: -0.1499999999999999 | [L]: y | [M]: = | [N]: -126060
+31.10,537,[L]: y | [M]: = | [N]: -126060
+31.10,538,[N]: -0.15
+31.10,540,[L]: y | [M]: = | [N]: 840400
+31.10,577,[I]: Cost pool | [P]: Cost drivers
+31.10,578,[I]: Car costs | [K]: Fuel costs + road tax + Insurance + Repairs & maintenance | [P]: No of kms travelled
+31.10,579,"[I]: Household expenses | [K]: Groceries, fruits, utilities | [P]: No of meals produced"
+31.10,580,[I]: Education
+31.10,581,[I]: Outings and travel | [P]: No of trips
+31.10,582,"[I]: Hosting, Festives | [P]: No of occasions"
+14.11,1,[B]: Illustration 1
+14.11,2,[B]: Budgeting Illustration -1
+14.11,5,"[B]: Price taker - we have to accept the market price., We cant sell products at any price we want"
+14.11,7,[C]: Target price - Market price | [E]: 100
+14.11,8,[C]: Less: Desired profit | [E]: -30
+14.11,9,[C]: Target cost | [E]: 70
+14.11,10,[C]: Estimated cost | [E]: 75
+14.11,11,[C]: Cost gap | [E]: 5 | [F]: Try to close this gap through making decisions
+14.11,14,[C]: DM | [D]: 45
+14.11,15,[C]: DL | [D]: 30 | [E]: 4 | [F]: hrs | [G]: 30/7.5
+14.11,16,[C]: OAR | [D]: 50
+14.11,17,[C]: Non pdn | [D]: 45
+14.11,18,[D]: 170
+14.11,22,[B]: Setting budgets
+14.11,24,[C]: Budgetary committee
+14.11,25,[D]: Departmental managers as members
+14.11,26,[D]: Chairman
+14.11,27,[D]: Secretary
+14.11,29,"[C]: Budget Manual | [E]: inflation, growth rate, corporate mission, startegic objectives, strategy chosen"
+14.11,32,"[E]: Functional budgets ---- master budget | [H]: (Budgeted P&L, balance sheet et )"
+14.11,33,"[E]: Sales, pdn  budget"
+14.11,36,[C]: Principal budget factor - limiting factor | [F]: Starting point
+14.11,37,[E]: Sales demand
+14.11,38,[E]: Productioin capacity
+14.11,39,[E]: Marketing expenditure is limited
+14.11,43,[F]: 15600 | [G]: units
+14.11,45,[F]: Sponge | [G]: jam | [H]: Cream
+14.11,46,[C]: Sales budget
+14.11,47,[D]: No of unitts | [F]: 2400 | [G]: 4800 | [H]: 1200
+14.11,48,[D]: SP per unit | [F]: 150 | [G]: 175 | [H]: 200
+14.11,49,[C]: Budgeted sales revenue | [F]: 360000 | [G]: 840000 | [H]: 240000
+14.11,51,[C]: Production budget
+14.11,52,[C]: Needed | [D]: Sales | [F]: 2400 | [G]: 4800 | [H]: 1200
+14.11,53,[C]: Needed | [D]: Add: Closing stock | [F]: 240 | [G]: 480 | [H]: 120
+14.11,54,[C]: Total needed | [D]: Needed | [F]: 2640 | [G]: 5280 | [H]: 1320
+14.11,55,[C]: Less: we have | [D]: Less: Opening stock | [F]: -480 | [G]: -480 | [H]: -240
+14.11,56,[C]: Remaining | [D]: Production | [F]: 2160 | [G]: 4800 | [H]: 1080
+14.11,59,[C]: Material usage budget
+14.11,60,[D]: Flour | [F]: 5 | [G]: 6 | [H]: 7 | [I]: kgs
+14.11,61,[D]: Milk | [F]: 4 | [G]: 5 | [H]: 6 | [I]: litres
+14.11,62,[J]: $ / kg
+14.11,63,[C]: For pdn | [D]: Flour req | [F]: 10800 | [G]: 28800 | [H]: 7560 | [I]: kgs | [J]: 0.5 | [K]: 23580
+14.11,64,[C]: For pdn | [D]: Milk req | [F]: 8640 | [G]: 24000 | [H]: 6480 | [I]: litres | [J]: 0.7 | [K]: 27384
+14.11,66,[C]: Material purchase budget
+14.11,67,[E]: Milk | [F]: Flour
+14.11,68,[C]: Usage | [E]: 39120 | [F]: 47160
+14.11,69,[C]: Add: Closing stock | [E]: 8160 | [F]: 9840
+14.11,70,[E]: 47280 | [F]: 57000
+14.11,71,[C]: Less: opening stock | [E]: -500 | [F]: -1000
+14.11,72,[C]: RM purchase budget | [E]: 46780 | [F]: 56000
+14.11,73,[E]: 0.7 | [F]: 0.5
+14.11,74,[E]: 32745.999999999996 | [F]: 28000
+14.11,75,[E]: $ | [F]: $
+14.11,76,[J]: 10000 | [K]: INR per sq.ft
+14.11,77,[C]: Labor budget | [J]: 1500 | [K]: sq ft
+14.11,78,[J]: 15000000 | [K]: 1.5 Cr | [L]: Balance sheet
+14.11,79,[C]: OH budgets | [K]: 1.85 | [L]: Cr | [M]: Balance sheet?
+14.11,82,[C]: Closing stock of Flour | [E]: Sponge | [F]: Jam | [G]: Cream | [K]: Capital exp | [M]: Asset | [N]: Capitalised in a Balance sheet | [Q]: Improves the earning or value of the item
+14.11,83,[C]: Sales | [E]: 2400 | [F]: 4800 | [G]: 1200 | [H]: units | [K]: Revenue exp | [M]: Expense | [N]: Written off in P&L | [Q]: Restores the item back to its original condition
+14.11,84,[C]: Closing stock =20% of sales | [E]: 480 | [F]: 960 | [G]: 240
+14.11,85,[C]: Usage per cake | [E]: 5 | [F]: 6 | [G]: 7 | [H]: kgs | [M]: Capital expenditure budget
+14.11,86,[C]: Total kgs of closing stock | [E]: 2400 | [F]: 5760 | [G]: 1680 | [I]: 9840 | [J]: kgs
+14.11,88,[C]: Closing stock of milk | [E]: 4 | [F]: 5 | [G]: 6
+14.11,89,[C]: Closing stock req -milk | [E]: 1920 | [F]: 4800 | [G]: 1440 | [H]: liitres | [I]: 8160 | [J]: litres
+14.11,92,[C]: Labor utilisation | [H]: Total
+14.11,93,[C]: Production | [E]: 2160 | [F]: 4800 | [G]: 1080
+14.11,94,[C]: Mixer hrs per unit | [E]: 0.5 | [F]: 0.75 | [G]: 1
+14.11,95,[E]: 1080 | [F]: 3600 | [G]: 1080 | [H]: 5760 | [I]: hours
+14.11,96,[H]: 2 | [I]: $ per hr
+14.11,97,[H]: 11520 | [I]: $
+14.11,99,[C]: Cooks per unit | [E]: 0.5 | [F]: 0.5 | [G]: 1
+14.11,100,[C]: No of cooks hrs req | [E]: 1080 | [F]: 2400 | [G]: 1080 | [H]: 4560 | [I]: hrs
+14.11,101,[H]: 3 | [I]: $ per hr
+14.11,102,[H]: 13680 | [I]: $
+14.11,103,[D]: Total labor cost budget | [F]: 25200
+14.11,106,[D]: Product A
+14.11,107,[F]: Sales budget | [G]: 7500 | [H]: $
+14.11,108,[F]: Demand | [G]: 500 | [H]: units
+14.11,109,[F]: SP per unit | [G]: 15 | [H]: $
+14.11,111,[F]: Production budget
+14.11,112,[F]: Sales | [G]: 500 | [H]: units
+14.11,113,[F]: Add: closing | [G]: 100 | [H]: units
+14.11,114,[G]: 600 | [H]: units
+14.11,115,[F]: Less: opening | [G]: -50 | [H]: units
+14.11,116,[F]: Production budget | [G]: 550 | [H]: units
+14.11,119,[F]: Each unit requires 2 kg of material
+14.11,120,[F]: Closing stock of material is equal to 10% of demand
+14.11,121,[F]: Opening stock of material is 200 kgs
+14.11,124,[F]: Material usage
+14.11,125,[F]: Production units | [G]: 550
+14.11,126,[F]: RM per unit | [G]: 2 | [H]: kgs
+14.11,127,[G]: 1100 | [H]: kgs
+14.11,128,[F]: RM cost per kg | [G]: 0.75 | [H]: $
+14.11,129,[G]: 825 | [H]: $
+14.11,132,[F]: Material purchase
+14.11,133,[F]: Usage | [G]: 1100 | [H]: kgs
+14.11,134,[F]: Add: closing stock | [G]: 100 | [H]: kgs
+14.11,135,[G]: 1200 | [H]: kgs
+14.11,136,[F]: Less: opening stock | [G]: -200 | [H]: kgs
+14.11,137,[G]: 1000 | [H]: kgs
+14.11,138,[F]: RM cost per kg | [G]: 0.75 | [H]: $
+14.11,139,[G]: 750 | [H]: $
+15.11,1,[H]: Homework
+15.11,2,[I]: Revise compounding and discounting
+15.11,3,[I]: Read the budgeting chapters and Do quiz
+15.11,4,[I]: Be upto date with the syllabus
+15.11,6,[H]: Cash budget
+15.11,7,[I]: Cash receipts -cash inflows
+15.11,8,[I]: Receipts from customers
+15.11,9,[I]: Interest receipt
+15.11,10,[I]: Rental receipts
+15.11,11,[I]: Sale proceeds an of asset
+15.11,12,[H]: A | [I]: Total cash inflows
+15.11,14,[I]: Cash payments -cash outflows
+15.11,15,[I]: Payments to suppliers
+15.11,16,[I]: Purchase of an asset
+15.11,17,"[I]: Payment of wages, OH"
+15.11,18,[I]: Interest payments
+15.11,19,[H]: B | [I]: Total cash outflows
+15.11,21,[H]: A-B | [I]: Net surplus/(deficit)
+15.11,22,[I]: Opening balance
+15.11,23,[I]: Closing cash balance
+15.11,26,[F]: Illustration 2
+15.11,28,[F]: Particulars | [H]: April | [I]: May | [J]: June
+15.11,29,[F]: Cash receipts
+15.11,30,[F]: Receipts from customers
+15.11,31,[G]: Same month sales | [H]: 1380 | [I]: 1500 | [J]: 1605
+15.11,32,[G]: Previous month sales | [H]: 2975 | [I]: 3220 | [J]: 3500
+15.11,33,[F]: A | [H]: 4355 | [I]: 4720 | [J]: 5105
+15.11,34,[F]: Cash Payments
+15.11,35,[G]: Payment to suppliers | [H]: 1200 | [I]: 1300 | [J]: 1500
+15.11,36,[G]: Wages | [H]: 800 | [I]: 850 | [J]: 850
+15.11,37,[G]: OH | [H]: 250 | [I]: 275 | [J]: 275
+15.11,38,[G]: Capex | [I]: 3000 | [J]: 1000
+15.11,39,[F]: B | [H]: 2250 | [I]: 5425 | [J]: 3625
+15.11,40,[F]: A-B | [G]: Net suprlus/(Deficit) | [H]: 2105 | [I]: -705 | [J]: 1480
+15.11,41,[G]: Opening balance | [H]: 750 | [I]: 2855 | [J]: 2150
+15.11,42,[H]: 2855 | [I]: 2150 | [J]: 3630
+15.11,44,[F]: Activity 7 | [H]: Jan | [I]: Feb | [J]: mar
+15.11,45,[F]: Sales revenue | [H]: 1000000 | [I]: 1118000 | [J]: 1185600
+15.11,47,[F]: Cash receipts relating to Jan sales | [J]: 600000
+15.11,48,[F]: Cash receipts relating to Feb sales | [J]: 447200
+15.11,51,[F]: Budgeted labor cost - Actual labor cost= Adverse labor cost variance
+15.11,54,[G]: Common costs | [H]: 450000
+15.11,55,[H]: Units | [I]: $
+15.11,56,[G]: G | [H]: 345000 | [I]: 270000
+15.11,57,[G]: H | [H]: 230000 | [I]: 180000
+15.11,58,[H]: 575000
+15.11,61,[G]: H | [H]: 180000
+15.11,62,[G]: Further processing | [H]: 66000
+15.11,63,[G]: Total costs | [H]: 246000
+15.11,64,[G]: Total units of HH | [H]: 230000
+15.11,65,[G]: Cost per unit | [H]: 1.0695652173913044
+15.11,67,[G]: Closing stock | [H]: 36900 | [I]: $ | [J]: (34500*1.06)
+15.11,71,[G]: Margin
+15.11,72,[G]: Sales revenue | [H]: 1
+15.11,73,[G]: Profit margin | [H]: 0.4
+15.11,74,[G]: Cost | [H]: 0.6
+15.11,77,[G]: Diff in profit = | [H]: Diff in inv | [I]: * | [J]: OAR
+15.11,78,[G]: 5000 | [H]: 2500 | [J]: 2
+15.11,79,[H]: units
+15.11,82,[G]: Sales | [H]: 10000 | [I]: units
+15.11,83,[H]: 2500 | [I]: units
+15.11,84,[G]: Production | [H]: 12500 | [I]: units
+15.11,87,[G]: Budgeted labor hours | [H]: Primary | [J]: Finishing
+15.11,88,[G]: X | [H]: 3600 | [I]: hrs | [J]: 2500 | [K]: hrs
+15.11,89,[G]: Y | [H]: 6000 | [I]: hrs | [J]: 4375 | [K]: hrs
+15.11,90,[H]: 9600 | [I]: hrs | [J]: 6875 | [K]: hrs
+15.11,92,[G]: Budgeted OH | [H]: 96000 | [J]: 82500
+15.11,93,[G]: Budgetd hrs | [H]: 9600 | [J]: 6875
+15.11,95,[H]: 10 | [I]: $ per hr | [J]: 12 | [K]: $ per hr
+15.11,97,[G]: OAR per unit
+15.11,98,[G]: Y
+15.11,99,[G]: Primary | [H]: 8
+15.11,100,[G]: Finishing | [H]: 7
+15.11,101,[H]: 15
+15.11,105,[H]: 60000
+15.11,106,[H]: 8000
+15.11,107,[H]: 7200
+15.11,108,[H]: 266.6666666666667
+15.11,109,[H]: 75466.66666666667
+15.11,122,[F]: Mark Distribution
+15.11,123,[G]: Sec A | [H]: All chapters evenly
+15.11,124,[G]: Sec B
+15.11,125,[G]: 3 - 10 marks | [H]: 98% chance | [I]: all 3 will come from the second 50% of syllabus
+15.11,126,[H]: Chapter 11 - chapter 18
+21.11,5,[D]: Mark Distribution
+21.11,6,[E]: Sec A | [F]: All chapters evenly
+21.11,7,[E]: Sec B
+21.11,8,[E]: 3 - 10 marks | [F]: 98% chance | [G]: all 3 will come from the second 50% of syllabus
+21.11,9,[F]: Chapter 11 - chapter 18
+21.11,11,[D]: Project Appraisal
+21.11,13,"[D]: Financial Management | [G]: long term decisions - investing, financing and dividend"
+21.11,14,"[D]: Management Accounting | [G]: short term decisions - make or buy, shut donw, further processing, pricing, optimum production plan"
+21.11,17,[D]: Time Value of Money
+21.11,19,[E]: 1940's | [F]: INR 8 per gram
+21.11,20,[E]: 2 grounds | [F]: INR 200 | [G]: 5000 | [H]: sq ft | [J]: 10 Crores
+21.11,21,[F]: 1950's
+21.11,25,[E]: Compounding
+21.11,26,[F]: Principal
+21.11,27,[F]: Interest
+21.11,28,[F]: Maturity sum | [G]: = | [H]: P + I
+21.11,30,[F]: Simple interest
+21.11,31,[F]: Principal | [G]: = | [H]: 100 | [I]: $
+21.11,32,[F]: Interest | [G]: = | [H]: 0.1 | [I]: $
+21.11,33,[F]: No of years | [G]: = | [H]: 3 | [I]: years
+21.11,34,[F]: Maturity | [G]: = | [H]: ?
+21.11,36,[E]: Year 1 | [F]: P | [G]: = | [H]: 100 | [I]: $
+21.11,37,[F]: Interest | [G]: = | [H]: 10 | [I]: $
+21.11,38,[H]: 110 | [I]: $
+21.11,40,[E]: Year 2 | [F]: P | [G]: = | [H]: 100 | [I]: $
+21.11,41,[F]: Interest | [G]: = | [H]: 10 | [I]: $
+21.11,42,[H]: 110 | [I]: $
+21.11,43,[E]: Year 3 | [F]: P | [G]: = | [H]: 100 | [I]: $
+21.11,44,[F]: Interest | [G]: = | [H]: 10 | [I]: $
+21.11,45,[H]: 110 | [I]: $
+21.11,47,[E]: At year 3 end | [F]: Maturity | [G]: = | [H]: 130 | [I]: $
+21.11,50,[E]: Simple interest | [G]: = | [H]: P | [I]: + | [J]: PNR
+21.11,51,[J]: 100
+21.11,53,[H]: 100 | [I]: + | [J]: 100*3*10
+21.11,54,[J]: 100
+21.11,56,[H]: 100 | [I]: + | [J]: 30
+21.11,57,[H]: 130
+21.11,59,[E]: Compounding
+21.11,60,[F]: Year 1 | [G]: P | [H]: = | [I]: 100 | [J]: $
+21.11,61,[G]: Interest | [H]: = | [I]: 10 | [J]: $
+21.11,62,[I]: 110 | [J]: $
+21.11,64,[F]: Year 2 | [G]: P | [H]: = | [I]: 110 | [J]: $
+21.11,65,[G]: Interest | [H]: = | [I]: 11 | [J]: $
+21.11,66,[I]: 121 | [J]: $
+21.11,68,[F]: Year 3 | [G]: P | [H]: = | [I]: 121 | [J]: $
+21.11,69,[G]: Interest | [H]: = | [I]: 12.100000000000001 | [J]: $
+21.11,70,[G]: Maturity | [I]: 133.1 | [J]: $
+21.11,73,[F]: Sum | [G]: = | [H]: P*(1+r)^n
+21.11,74,[F]: 133.1 | [H]: 100*(1+0.10)^3
+21.11,75,[H]: 133.10000000000005
+21.11,77,[H]: P+ Pr + Pr + Pr
+21.11,78,[H]: 100 + 10 +11 + 12.1
+21.11,79,[H]: 133.1
+21.11,81,[F]: Principal | [G]: ------> | [H]: Future Sum | [J]: Compunding
+21.11,82,[H]: P*(1+r)^n
+21.11,84,[F]: P | [G]: = | [H]: Future Sum | [J]: Discounting
+21.11,85,[H]: (1+r)^n
+21.11,87,[F]: Sum | [G]: = | [H]: P*(1+r)^n
+21.11,88,[F]: 5000 | [G]: = | [H]: P*(1+r)^n
+21.11,90,[F]: 5000 | [G]: = | [H]: P
+21.11,91,[F]: (1+r)^n
+21.11,93,[F]: Assume future sum =1 (received in one year's time  and the rate of interest is 10%
+21.11,95,[E]: SUM | [F]: 1 | [G]: = | [H]: PV
+21.11,96,[E]: (1+R)^N | [F]: (1+0.10)^1
+21.11,98,[F]: 1 | [G]: = | [H]: PV
+21.11,99,[F]: 1.1
+21.11,101,[F]: 0.9090909090909091 | [G]: = | [H]: PV | [I]: PV of $1 received in one year's time at 10%
+21.11,103,[F]: 0.8264462809917354 | [G]: = | [H]: PV | [I]: PV of $1 received in two year's time at 10%
+21.11,105,[F]: 0.7513148009015775 | [G]: = | [H]: PV | [I]: PV of $1 received in three year's time at 10%
+21.11,107,[E]: Discounting
+21.11,108,[F]: What is the value of $5000 future sum at 10% interest received after a year?
+21.11,109,[G]: 5000 | [H]: * | [I]: 0.909 | [J]: = | [K]: 4545 | [L]: $
+21.11,110,[G]: If you invest $4545 today at 10% - it becomes 5000 after a year
+21.11,111,[G]: 5000 | [I]: = | [K]: 4545/0.909
+21.11,113,[E]: Discounting | [G]: PV | [H]: = | [I]: FV | [J]: * | [K]: Discount factor (PV of $1 earned in the future)
+21.11,114,[E]: Compounding | [G]: FV | [H]: = | [I]: PV | [J]: / | [K]: Discount factor (PV of $1 earned in the future)
+21.11,117,[H]: 0.909+0.826 | [I]: = | [J]: 1.7349999999999999
+21.11,118,[J]: 0.7513148009015775
+21.11,119,[J]: 2.486314800901577
+21.11,121,[G]: Example:
+21.11,122,[H]: Investment | [I]: = | [J]: $50000
+21.11,123,[H]: Rate of interest | [I]: = | [J]: 0.08
+21.11,124,[H]: No of years | [I]: = | [J]: 5 | [K]: years
+21.11,126,[K]: PV of $1 earned in different yrs at different rates
+21.11,127,[H]: Time | [J]: Cashflows | [K]: Discount factor | [L]: Present value of CFs
+21.11,128,[G]: Today | [H]: Year 0 | [I]: = | [J]: -50000 | [K]: 1 | [L]: -50000
+21.11,130,[G]: End of first yr | [H]: Year 1 | [I]: = | [J]: 20000 | [K]: 0.926 | [L]: 18520
+21.11,131,[G]: End of 2nd yr | [H]: Year 2 | [I]: = | [J]: 30000 | [K]: 0.857 | [L]: 25710
+21.11,132,[H]: Year 3 | [I]: = | [J]: 35000 | [K]: 0.794 | [L]: 27790
+21.11,133,[H]: Year 4 | [I]: = | [J]: 15000 | [K]: 0.735 | [L]: 11025
+21.11,134,[H]: Year 5 | [I]: = | [J]: 12000 | [K]: 0.681 | [L]: 8172.000000000001
+21.11,135,[J]: SUM OF PV OF INFLOWS | [L]: 91217
+21.11,137,[J]: SURPLUS | [L]: 41217 | [M]: $
+21.11,140,[H]: Interest rate =8% | [K]: PV of $1 earned in different yrs at different rates
+21.11,141,[H]: Time | [J]: Cashflows | [K]: Discount factor | [L]: Present value of CFs
+21.11,142,[G]: Today | [H]: Year 0 | [I]: = | [J]: -50000 | [K]: 1 | [L]: -50000
+21.11,144,[G]: End of first yr | [H]: Year 1 | [I]: = | [J]: 10000 | [K]: 0.926 | [L]: 9260
+21.11,145,[G]: End of 2nd yr | [H]: Year 2 | [I]: = | [J]: 10000 | [K]: 0.857 | [L]: 8570
+21.11,146,[H]: Year 3 | [I]: = | [J]: 10000 | [K]: 0.794 | [L]: 7940
+21.11,147,[H]: Year 4 | [I]: = | [J]: 10000 | [K]: 0.735 | [L]: 7350
+21.11,148,[H]: Year 5 | [I]: = | [J]: 10000 | [K]: 0.681 | [L]: 6810.000000000001
+21.11,149,[H]: Year 6 | [I]: = | [J]: 10000 | [K]: 0.63 | [L]: 6300
+21.11,150,[J]: SUM OF PV OF INFLOWS | [L]: 46230
+21.11,152,[J]: SURPLUS | [L]: -3770 | [M]: $
+21.11,154,[J]: 10000 | [K]: 4.623 | [L]: 46230
+21.11,155,[J]: Annuity cashflow | [K]: * Annuity factor | [L]: = | [M]: PV of annuituy cashflows
+21.11,157,[H]: Even cashflows or constant cashflows is called annuity cashflows
+21.11,159,[H]: Activity 1
+21.11,160,[I]: Future sum | [J]: = | [K]: 500*(1+10%)^5
+21.11,161,[K]: 805.2550000000002
+21.11,163,[K]: 1000*(1+0.06)^2 | [M]: No of periods | [O]: = | [P]: No of periods over which interest is dispersed
+21.11,164,[J]: Sum | [K]: 1123.6000000000001 | [L]: $
+21.11,165,[J]: Interest | [K]: 123.6 | [M]: 0.12359999999999999 | [N]: Effective rate of interest (compound interest)
+21.11,166,[M]: (123.6/1000)
+21.11,169,[K]: 1060
+21.11,170,[J]: Interest for a half yr | [K]: 60 | [M]: 0.12 | [N]: Per annum (Nominal rate of interest -it excludes compounding)
+21.11,171,[J]: Interest for another half yr | [K]: 60
+21.11,172,[K]: 120 | [M]: 120
+21.11,175,[K]: Whenever the interest is paid quartly/monthly or half yearly and when we are calculating the equivalent annual rate of interest
+21.11,176,[K]: We will consider the effective interest rate
+21.11,179,[K]: Effective rate of interest | [M]: = | [N]: (1+R)=(1+r)^n | [P]: R | [Q]: Effective rate of interest
+21.11,180,[P]: r | [Q]: Rate of interest
+21.11,181,[M]: 1+R | [N]: = | [O]: (1+r)^n
+21.11,182,[M]: 1+R | [N]: = | [O]: 1.1236000000000002 | [Q]: Rate of interest =6%
+21.11,183,[M]: R | [N]: = | [O]: 0.12360000000000015 | [Q]: No of period =2
+21.11,184,[O]: 0.12360000000000015
+21.11,187,[L]: Activity 3
+21.11,188,[M]: Sum | [N]: = | [O]: 300*(1+0.02)^24 | [Q]: n=24 | [R]: Total sum in two years
+21.11,189,[M]: Sum | [N]: = | [O]: 482.5311748425675
+21.11,192,[M]: 1+R | [N]: = | [O]: 1.2682417945625453 | [Q]: n=12 | [R]: Annual rate of interest
+21.11,193,[M]: R | [N]: = | [O]: 0.26824179456254527
+21.11,196,[L]: Activity 4 | [M]: Sum | [N]: = | [O]: 1160.7545177229986 | [P]: 1.25 | [Q]: % per month
+21.11,199,[O]: 0.16075 | [P]: Effective interest rate
+21.11,201,[M]: PV | [N]: = | [O]: FV
+21.11,202,[O]: DF
+21.11,204,[O]: 999.81
+21.11,206,[P]: Sum
+21.11,207,[M]: 1200 | [N]: 1 yr | [O]: 0.926 | [P]: 1111.2
+21.11,208,[M]: 1400 | [N]: 2 yrs | [O]: 0.857 | [P]: 1199.8
+21.11,209,[M]: 1600 | [N]: 3 yrs | [O]: 0.794 | [P]: 1270.4
+21.11,210,[M]: 1800 | [N]: 4 yrs | [O]: 0.735 | [P]: 1323
+21.11,212,[L]: Annuity | [O]: 10% -PV factor
+21.11,213,[M]: Yr 1 | [N]: 100 | [O]: 0.909 | [P]: 90.9
+21.11,214,[M]: Yr 2 | [N]: 100 | [O]: 0.826 | [P]: 82.6
+21.11,215,[M]: Yr 3 | [N]: 100 | [O]: 0.751 | [P]: 75.1
+21.11,216,[P]: 248.6
+21.11,219,[L]: PV of this annuity cashflow | [N]: 100 | [O]: 2.487 | [P]: 248.70000000000002
+21.11,221,[K]: Complex annuity
+21.11,222,[L]: Cashflows | [N]: R=5%
+21.11,223,[M]: Yr 0 | [N]: 6432.444
+21.11,224,[M]: Yr 1
+21.11,225,[K]: End of yr 2 or beginning of yr 3 | [M]: Yr 2 | [N]: 7092 | [O]: PV of 2000 Annuity
+21.11,226,[M]: Yr 3 | [N]: 2000
+21.11,227,[M]: Yr 4 | [N]: 2000
+21.11,228,[M]: Yr 5 | [N]: 2000 | [P]: 6 yr AF - 2 yr AF
+21.11,229,[M]: Yr 6 | [N]: 2000 | [P]: 5.076-1.859
+21.11,230,[P]: 3.2169999999999996
+21.11,231,[K]: Main Method 1 | [L]: 2000 | [M]: 3.2169999999999996 | [N]: 6433.999999999999
+21.11,234,[K]: Backup method | [L]: 2000 | [M]: 3.546 | [N]: 7092 | [O]: $
+21.11,235,[M]: 4 yr AF
+21.11,239,[J]: Movie of the week: | [K]: grave of the fireflies
+21.11,242,[K]: Perpetuity | [L]: annuity but it happens indefinitely
+21.11,244,[K]: PV | [L]: = | [M]: 12500 | [N]: $
+21.11,247,[K]: Payback period
+21.11,248,[K]: Discounted payback period
+21.11,249,[K]: Net Present Value
+21.11,250,[K]: Internal Rate of Return
+22.10,1,"[B]: Home work: | [D]: Budgeting chapters | [F]: Setting budgets, implementing budgets, project appraisal"
+22.10,2,[F]: Practice questions
+22.10,5,[B]: Links shared in class for upskilling and study support:
+22.10,6,[B]: https://share.gemini.google/cXfCQjiwNI9H
+22.10,7,[B]: https://www.theforage.com/simulations
+22.10,10,[B]: Project Appraisal -Contd.
+22.10,11,[B]: 1 | [C]: Payback period
+22.10,12,[B]: 2 | [C]: Discounted payback period | [F]: considers time value of money
+22.10,13,[C]: Net Present Value
+22.10,14,[C]: Internal Rate of Return
+22.10,16,[B]: Illustration 5
+22.10,17,[C]: Year
+22.10,18,[C]: 0 | [D]: -105000 | [G]: $
+22.10,19,[C]: 1 | [D]: 25000 | [E]: -80000 | [G]: 40000 | [H]: = | [I]: 12
+22.10,20,[C]: 2 | [D]: 35000 | [E]: -45000 | [G]: 10000 | [H]: = | [I]: ?
+22.10,21,[C]: 3 | [D]: 35000 | [E]: -10000
+22.10,22,[C]: 4 | [D]: 40000 | [E]: 30000 | [G]: 120000 | [H]: = | [I]: 3 | [J]: months
+22.10,23,[C]: 5 | [D]: 50000 | [G]: 40000
+22.10,25,[C]: Payback period | [E]: 3 years and 3 months
+22.10,28,[C]: Activity 8
+22.10,29,[D]: 0 | [E]: -550000 | [H]: 150000 | [I]: = | [J]: 12
+22.10,30,[D]: 1 | [E]: 150000 | [F]: -400000 | [H]: 100000 | [I]: = | [J]: ?
+22.10,31,[D]: 2 | [E]: 150000 | [F]: -250000
+22.10,32,[D]: 3 | [E]: 150000 | [F]: -100000
+22.10,33,[D]: 4 | [E]: 150000 | [F]: 50000 | [G]: 3 years | [H]: 8 | [I]: months
+22.10,34,[D]: 5 | [E]: 175000
+22.10,40,[D]: r
+22.10,41,[D]: Discount rate | [F]: 0.08 | [G]: 0.1
+22.10,42,[D]: Cost of capital
+22.10,43,[D]: Minimum required rate of return | [H]: DR | [I]: PV
+22.10,44,[G]: $10 | [H]: 0.02 | [I]: 8
+22.10,46,[H]: 2% represents the minimum return that we require from the project
+22.10,47,[C]: Essential Reading -Illustration 8
+22.10,48,[E]: CFs | [F]: Discount Factor at 10% | [G]: Discounted CFs
+22.10,49,[D]: Yr 0 | [E]: -18000 | [F]: 1 | [G]: -18000
+22.10,50,[D]: Yr 1 | [E]: 10000 | [F]: 0.909 | [G]: 9090 | [H]: -8910
+22.10,51,[D]: Yr 2 | [E]: 8000 | [F]: 0.826 | [G]: 6608 | [H]: -2302
+22.10,52,[D]: Yr 3 | [E]: 6000 | [F]: 0.751 | [G]: 4506 | [H]: 2204
+22.10,53,[D]: Yr 4 | [E]: 9000 | [F]: 0.683 | [G]: 7000 | [H]: 4781
+22.10,55,[C]: DPBP | [F]: 2 years | [G]: 6.130492676431425 | [H]: months
+22.10,57,[E]: PV of cash outflows | [G]: -18000
+22.10,58,[E]: PV of cash inflows | [G]: 27204
+22.10,59,[F]: NPV | [G]: 9204 | [H]: $ as surplus
+22.10,62,[D]: NPV | [E]: Net Present Value
+22.10,64,[E]: NPV | [F]: = | [G]: PV of Cashinflows - PV of Cashflows
+22.10,65,[E]: If NPV is positive = accept the project
+22.10,66,[E]: If NPV is negative =reject the project
+22.10,69,[E]: Activity 9 | [H]: 0.1 | [I]: PV OF CFS
+22.10,70,[F]: 0 | [G]: -550000 | [H]: 1 | [I]: -550000
+22.10,71,[F]: 1 | [G]: 150000 | [H]: 0.909 | [I]: 136350
+22.10,72,[F]: 2 | [G]: 150000 | [H]: 0.826 | [I]: 123900
+22.10,73,[F]: 3 | [G]: 150000 | [H]: 0.751 | [I]: 112650
+22.10,74,[F]: 4 | [G]: 150000 | [H]: 0.683 | [I]: 102450.00000000001
+22.10,75,[F]: 5 | [G]: 175000 | [H]: 0.621 | [I]: 108675
+22.10,76,[H]: NPV | [I]: 34025.000000000015
+22.10,78,[G]: PV of Cash inflows | [I]: 584025
+22.10,79,[G]: PV of cash outflows | [I]: -550000
+22.10,80,[H]: NPV | [I]: 34025
+22.10,82,"[H]: NPV is positive - Hence, accept the project"
+22.10,83,[D]: Internal Rate of Return -IRR
+22.10,84,[E]: This is the discount rate at which NPV =0
+22.10,85,"[E]: In other words, it indicates the break even discount rate"
+22.10,86,[E]: PV of cash inflows = PV of cash outflows
+22.10,87,[E]: NPV =0
+22.10,89,[E]: IRR | [F]: 0.18 | [G]: NPV =0
+22.10,90,[E]: IRR | [F]: 0.15 | [G]: Negative | [H]: Npv is positive
+22.10,91,[H]: :
+22.10,92,[F]: $100 = Cashflow | [H]: : | [J]: below 18%
+22.10,93,[F]: Discount rate =18% | [H]: :
+22.10,94,[H]: 0 | [I]: At IRR | [J]: 0.18
+22.10,95,[F]: 82 | [G]: $ | [H]: :
+22.10,96,[H]: :
+22.10,97,[F]: Discount rate =15% | [H]: NPV is negative | [J]: Above 18%
+22.10,98,[F]: 85 | [G]: $
+22.10,100,[F]: When a project's cost of capital is < IRR = Accept the project
+22.10,101,[F]: When a project's cost of capital is > IRR = Reject the project
+22.10,104,[F]: Illustration 7
+22.10,105,[F]: Kirby | [H]: 0.15 | [I]: PV of CFs
+22.10,106,[F]: 0 | [G]: -550000 | [H]: 1 | [I]: -550000
+22.10,107,[F]: 1 | [G]: 150000 | [H]: 0.87 | [I]: 130500
+22.10,108,[F]: 2 | [G]: 150000 | [H]: 0.756 | [I]: 113400
+22.10,109,[F]: 3 | [G]: 150000 | [H]: 0.658 | [I]: 98700
+22.10,110,[F]: 4 | [G]: 150000 | [H]: 0.572 | [I]: 85800
+22.10,111,[F]: 5 | [G]: 175000 | [H]: 0.497 | [I]: 86975
+22.10,112,[I]: -34625 | [J]: $
+22.10,114,[F]: NPV is positive @10% | [G]: NPVa | [H]: 34025 | [I]: $ | [J]: 0.1
+22.10,115,[G]: 10%- a | [I]: 34025
+22.10,116,[F]: NPV is zero at IRR | [H]: 0 | [I]: $ | [K]: For a 5% increase in DR | [M]: 0.05 | [N]: increase
+22.10,117,[I]: 34625 | [K]: Total fall in NPV | [M]: 68650 | [N]: Fall
+22.10,118,[F]: NPV is negative @15% | [G]: NPVb | [H]: -34625 | [I]: $ | [J]: 0.15
+22.10,119,[G]: 15% -b
+22.10,121,[G]: 0.05 | [H]: = | [I]: 68650
+22.10,122,[G]: ? | [H]: = | [I]: 34025 | [L]: IRR
+22.10,123,[O]: NPVa | [P]: * (b-a)
+22.10,124,[G]: Increase required to base DR | [I]: = | [J]: 170125 | [M]: a | [N]: + | [O]: NPVa-(NPVb)
+22.10,125,[J]: 68650
+22.10,126,[M]: 0.1 | [N]: + | [O]: 34025 | [P]: * (15-10)
+22.10,127,[J]: 2.478150036416606 | [K]: % | [O]: 34025-(-34625)
+22.10,129,[G]: To base DR of 10% - we add 2.5% =AT 12.5% DR =NPV will be zero | [M]: 0.1 | [N]: + | [O]: 0.025
+22.10,131,[M]: 0.125
+22.10,132,[H]: NPV | [I]: an absolute measure | [K]: $
+22.10,133,[H]: IRR | [I]: a relatiev measure | [K]: %
+22.10,136,[G]: Unconventional cashflow | [I]: Multiple IRRs
+22.10,138,[G]: yr 0 | [H]: -100000
+22.10,139,[G]: Yr 1 | [H]: 25000
+22.10,140,[G]: Yr 2 | [H]: -5000
+22.10,141,[G]: Yr 3 | [H]: 40000
+22.10,142,[G]: Yr 4 | [H]: -9000
+22.10,144,[G]: Mutually exclusive projects | [J]: You can go with either of the two. Not both at the same time
+22.10,148,[H]: Diff in cost of capital | [J]: 0.05
+22.10,149,[H]: Diff inNPV | [J]: 6835
+22.10,151,[H]: 0.05 | [I]: = | [J]: 6835
+22.10,152,[H]: ? | [I]: = | [J]: 4645
+22.10,154,[J]: 23225
+22.10,155,[J]: 6865
+22.10,157,[J]: 3.383102694828842
+22.10,159,[J]: 10% + 3.4%
+22.10,160,[J]: 0.134
+22.10,165,[I]: Current plan - Budget | [K]: 200000 | [L]: INR
+22.10,166,[I]: Extended plan | [K]: 250000 | [L]: INR
+22.10,167,[K]: 50000 | [L]: INR
+22.10,169,[I]: Further processing in process costing
+22.10,170,[K]: Incremental revenue | [M]: = | [N]: Revenue after further processing
+22.10,171,[N]: Less: Revenue at split off
+22.10,172,[N]: Incremental revenue
+22.10,174,[K]: Incremental costs | [M]: = | [N]: Further processing costs
+22.10,177,[I]: Relevant costs | [K]: Costs and savings
+22.10,179,"[J]: Future, incremental, cashflows"
+22.10,181,[K]: Current factory space | [N]: 2500 | [O]: units | [P]: Rent of $300
+22.10,182,[K]: If you increase the factory space -300 sq.ft | [N]: 4000 | [O]: units | [P]: Rent of $370
+22.10,184,[N]: Revenue from additional 1500 units | [Q]: ???
+22.10,185,[N]: Less: incremental costs
+22.10,186,[O]: Incremental rent | [Q]: 70
+22.10,187,[O]: Incremental VC -1500*VC per unit | [Q]: xx
+22.10,188,[Q]: xx/(xx)
+22.10,189,[K]: Irrelevant costs | [O]: Relevant costs
+22.10,190,[K]: Existing FC ($300) | [O]: Specific fixed costs ($70 rent)
+22.10,191,[K]: Sunk costs (incurred in the past) | [O]: Avoidable costs
+22.10,192,[K]: Committed costs | [O]: Opportunity costs
+22.10,193,"[K]: Notional expenses like depreciation, gain on sale of machinery | [O]: Differential costs"
+22.10,196,[M]: 300
+22.10,198,[M]: One off contract -Acceptance decision?
+22.10,200,[M]: Cash inflow from one off contract | [O]: 100000
+22.10,201,[M]: Less:
+22.10,202,[M]: Relevant costs of mat A | [O]: 1200
+22.10,203,[M]: Relevant costs of mat B | [O]: 300
+22.10,204,[M]: Relevant costs of Labor | [O]: 2000
+22.10,205,[M]: Relevant costs of assets used | [O]: 5000
+22.10,206,[M]: Relevant costs of OH | [O]: 20000
+22.10,207,[O]: 71500
+22.10,208,[N]: Revenue covers the relevant costs = Accept the project
+22.10,211,[M]: Theory
+22.10,212,[N]: Accounting for management
+22.10,213,[N]: Data and presenting info
+22.10,214,[N]: Cost calssifcation and behavior - some graphs
+22.10,215,[N]: Accounting for material -50%
+22.10,216,"[N]: Accounting for OH -10% (Uses, pros and cons)"
+22.10,217,"[N]: Costing method -lifecycle costing, target costing, ABC"
+22.10,218,[N]: Setting budgets  -50%
+22.10,219,[N]: Implementing budgets
+22.10,220,[N]: Project appraisal -Relevant costing
+22.10,221,[N]: Target setting
+22.10,222,[N]: Financial performance measurement-30%
+22.10,223,[N]: Assessing NFPs
+22.10,228,[N]: 240000
+22.10,231,[N]: Sale value | [O]: production units * SP
+22.10,232,[N]: Sale revenue | [O]: Sales units *SP
+22.10,235,[N]: 22000 | [P]: 1650.0000000000002 | [Q]: $
+22.10,236,[N]: 80000 | [P]: 6000
+22.10,238,[P]: 0.275
+22.10,242,[N]: R | [O]: = | [P]: 1.04060401
+22.10,243,[P]: 0.040604010000000024 | [R]: 0.8461538461538463
+22.10,244,[P]: 0.040604010000000024
+22.10,246,[R]: 0.8461538461538463
+22.10,247,[O]: 1016
+22.10,250,[N]: Yr 0 | [O]: 700 | [P]: 1
+22.10,251,[N]: Yr 1 | [O]: 700
+22.10,252,[N]: Yr 2 | [O]: 700
+22.10,253,[N]: 3 | [O]: 700
+22.10,254,[N]: 4 | [O]: 700 | [R]: 700
+22.10,255,[N]: 5 | [O]: 700 | [Q]: 700*6.247 | [R]: 4372.9
+22.10,256,[N]: 6 | [O]: 700 | [R]: 5072.9
+22.10,257,[N]: 7 | [O]: 700
+22.10,258,[N]: 8 | [O]: 700
+22.10,259,[N]: 9 | [O]: 700
+22.10,260,[Q]: Annuity * AF = PV of Annuity
+22.10,261,[Q]: 19260 * AF = 86400
+22.10,262,[P]: AF = | [Q]: 4.485981308411215
+22.10,263,[P]: Rate of interest | [Q]: 0.09
+28.11,3,[B]: Standard costing | [D]: Pre determined estimates
+28.11,4,[C]: Standard cost card: | [F]: Help us set a standard or benchmark for costs
+28.11,5,[D]: Direct material cost | [F]: xx
+28.11,6,[D]: Direct labor cost | [F]: xx
+28.11,7,[D]: Direct expenses | [F]: negligible
+28.11,8,[D]: Prime cost | [F]: xxx
+28.11,9,"[D]: Add: Variable production OH | [G]: Indirect labor, Indirect material"
+28.11,10,[D]: Variable production cost | [F]: xxxx | [G]: Marginal costing
+28.11,11,[D]: Add: Fixed production OH | [F]: xxx
+28.11,12,[D]: Std full production costs | [F]: xxx | [G]: Financial reporting (AC/ABC technique)
+28.11,13,[D]: Add: variable and fixed  non pdn cost | [F]: xxxx
+28.11,14,[D]: Std cost per unit
+28.11,15,[D]: Add: profit mark up
+28.11,16,[D]: Std selling price
+28.11,18,[D]: Inflation | [E]: 0.2 | [F]: for material cost | [H]: Inflation is gradual over the year
+28.11,19,[D]: Beginning material cost | [F]: 10 | [G]: $ per kg
+28.11,20,[D]: End of year | [F]: 12 | [G]: $ per kg
+28.11,21,[H]: Actual production - 500 units
+28.11,22,[D]: Average - Std material cost | [F]: 11 | [G]: $ per kg | [I]: 5500
+28.11,23,[C]: Initially | [D]: Actual cost - | [F]: 10 | [G]: $ per kg | [I]: 5000
+28.11,24,[D]: Variance | [F]: 1 | [G]: $ per kg | [H]: F | [I]: 500 | [J]: $ F
+28.11,26,[D]: Average - Std material cost | [F]: 11 | [G]: $ per kg
+28.11,27,[D]: Actual cost - | [F]: 12 | [G]: $ per kg
+28.11,28,[D]: Variance | [F]: -1 | [G]: $ per kg | [H]: A
+28.11,29,[J]: IDEAL STD | [L]: ATTAINABLE STD
+28.11,30,[D]: ANNUAL VARIANCE | [F]: 0 | [J]: (REFERENCE)
+28.11,32,[C]: Standard cost card:
+28.11,33,[D]: Absorption costing | [F]: Full production cost per unit
+28.11,34,[D]: or | [J]: ACTUAL WASTAGE | [L]: 0.1
+28.11,35,[D]: Marginal costing | [F]: Variable production cost per unit | [J]: STD WASTAGE | [L]: 0.05
+28.11,36,[J]: CAN WE REVISE THE STD?
+28.11,37,[D]: We use production cost to value inventories | [J]: We can revise it only uncontrollable factors!!
+28.11,39,[C]: Standard cost Card | [E]: Contains the per unit of a product or a service or a job
+28.11,40,[D]: To create budgets | [F]: Std material cost * budgeted no of units  = Budgeted material cost
+28.11,45,[E]: Ideal std | [F]: perfect scenario
+28.11,46,[E]: Attainable std | [F]: gives some reasonable allowances for practical challenges at work
+28.11,47,[E]: Current std | [F]: std set at current level of performance -not useful at all
+28.11,48,[E]: Basic std | [F]: out dated
+28.11,50,[F]: Standards over the years with the basic std ( base year figure)
+28.11,51,[F]: Trend analysis
+28.11,60,[E]: Std production costs | [G]: - | [H]: Inventory valuation
+28.11,61,[E]: Includes std OH - OAR per unit | [G]: - | [H]: $2 per unit | [J]: (Budgeted OH/Budgeted units)
+28.11,62,[E]: Budgeted OH | [G]: - | [H]: 100 $
+28.11,63,[E]: Budgeted units | [G]: - | [H]: 50 units
+28.11,65,[E]: Actual units | [G]: - | [H]: 60 units | [I]: $2 = Charged $120 as OH
+28.11,66,[E]: Absorbed OH (charged OH) | [G]: - | [H]: 120 | [I]: (Actual units * OAR per unit
+28.11,67,[E]: Actual OH | [G]: - | [H]: 90
+28.11,68,[F]: Over absorption | [H]: 30 | [I]: $ | [J]: Credit
+28.11,69,[F]: When absorbed is more - Over absorption
+28.11,70,[F]: When absorbed is less - Under absorption
+28.11,72,[H]: Flexible budgets | [K]: Budget flexed for actual activity
+28.11,73,[G]: Original -mostly | [H]: Scenario I | [I]: Scenario II | [J]: Actual -1200 units | [K]: Flexed budget | [L]: Variance
+28.11,74,[E]: Budget | [F]: Std cost per unit | [G]: 0.8 | [H]: 0.05 | [I]: 0.15
+28.11,75,[G]: 1000 units | [H]: 2400 units | [I]: 750 units | [K]: (1200*2)
+28.11,76,[E]: Budgeted material cost (1 kg @ $2 per kg) | [F]: 2 | [G]: 2000 | [H]: 4800 | [I]: 1500 | [J]: 2100 | [K]: 2400 | [L]: 300 | [M]: F | [N]: Total material cost variance | [Q]: flexed budget cost - actual cost
+28.11,77,[E]: Budgeted labor cost | [F]: 3 | [G]: 3000 | [H]: 7200 | [I]: 2250 | [J]: 3300 | [K]: 3600 | [L]: 300 | [M]: F | [N]: Total labor cost variance
+28.11,78,[E]: Budgeted variable OH | [F]: 0.75 | [G]: 750 | [H]: 1800 | [I]: 562.5 | [J]: 800 | [K]: 900 | [L]: 100 | [M]: F | [N]: Total OH variance
+28.11,79,[E]: Budgeted fixed OH | [F]: 0.25 | [G]: 250 | [H]: 250 | [I]: 250 | [J]: 230 | [K]: 250 | [L]: 20 | [M]: F
+28.11,80,[E]: Budgeted costs | [F]: 6 | [G]: 6000 | [H]: 14050 | [I]: 4562.5 | [J]: 6430 | [K]: 7150 | [L]: 720 | [M]: F | [N]: Total cost variance
+28.11,81,[E]: Budgeted revenues | [F]: 10 | [G]: 10000 | [H]: 24000 | [I]: 7500 | [J]: 11800 | [K]: 12000 | [L]: 200 | [M]: A (does imply the change in profit) | [N]: Sales variance
+28.11,82,[E]: Budgeted profits | [F]: 4 | [G]: 4000 | [H]: 9950 | [I]: 2937.5 | [J]: 5370 | [K]: 4850 | [L]: 520 | [M]: F
+28.11,86,[G]: Variance = Budgeted revenues/ costs - Actual revenues/costs
+28.11,89,[J]: P&L | [K]: 1200 units
+28.11,91,[J]: COGS | [K]: 7200 | [L]: 1200*6 | [M]: 300 | [N]: Absorbed OH
+28.11,92,[J]: Material | [M]: 230 | [N]: Actual
+28.11,93,[J]: Labor | [M]: 70 | [N]: Over
+28.11,94,[F]: Flexible budgets | [G]: Beginning year
+28.11,95,[F]: Flexed budgets | [G]: End of year | [L]: Budgeted | [M]: 250 | [N]: 1000 | [O]: units | [P]: 0.25
+28.11,96,[J]: P&L | [N]: 1200 | [P]: 0.20833333333333334
+28.11,97,[J]: COGS | [K]: 7200 | [L]: (=1200*0.25) | [M]: 300
+28.11,102,[J]: 12350 | [K]: units
+28.11,103,[I]: VC | [J]: 24700
+28.11,104,[I]: FC | [J]: 7000
+28.11,105,[J]: 31700
+28.11,108,[F]: Variance analysis
+28.11,110,[F]: Total cost variance | [G]: = | [H]: Flexed budget cost - Actual cost
+28.11,113,[F]: Material cost variances
+28.11,114,[G]: Total material cost variances
+28.11,115,[G]: Material price variance
+28.11,116,[G]: Material usage variance
+28.11,118,[F]: Illustration 1
+28.11,119,[G]: Std material cost | [H]: 4 kg @ $4.5 per kg | [J]: 18 | [K]: $ per unit
+28.11,121,[G]: Total material cost variance
+28.11,122,[H]: Flexed | [J]: 160200 | [K]: $
+28.11,123,[H]: Actual | [J]: 168454 | [K]: $
+28.11,124,[J]: -8254 | [K]: $ A | [L]: Total =price + usage
+28.11,125,[G]: Material price variance | [L]: 8866 A + xxx F
+28.11,126,[G]: Std | [H]: 35464 kgs @ $4.5 | [J]: 159588 | [L]: 612 | [M]: F
+28.11,127,[G]: Actual | [H]: 35464 kgs @ $4.75 | [J]: 168454
+28.11,128,[J]: 8866 | [K]: $ A | [L]: profit reduces by $8866
+28.11,130,[G]: Material usage variance
+28.11,131,[H]: 8900 units * 4 kgs | [J]: 35600 | [K]: kgs | [L]: Std qty
+28.11,132,[H]: Actually | [J]: 35464 | [K]: kgs | [L]: Act qty
+28.11,133,[J]: 136 | [K]: kgs
+28.11,134,[H]: Std cost per kg | [J]: 4.5
+28.11,135,[J]: 612 | [K]: $ F
+28.11,139,[G]: Price | [I]: Purchase manager | [K]: Market inflation - out of hands
+28.11,140,[G]: Usage | [I]: Production manager
+28.11,143,[G]: Material price variance
+28.11,144,[H]: 5 pieces for 5000 INR | [J]: 5*1000 | [K]: 5000
+28.11,146,[H]: 7 pieces for 6000 INR | [J]: 7 * 857 | [K]: 6000
+28.11,147,[J]: 7 * 1000 | [K]: 7000
+28.11,149,[J]: Act qty (7) * std price (1000) | [L]: 7000
+28.11,150,[J]: Act qty (7) * actual price (857) | [L]: 6000
+28.11,151,[L]: 1000 | [M]: F
+28.11,153,[H]: Activity 1
+28.11,154,[I]: Actual purchase | [K]: 53000 | [L]: kgs
+28.11,155,[I]: Actual cost per kg | [K]: 2.38 | [L]: $
+28.11,156,[I]: Budgeted units | [K]: 25000 | [L]: units
+28.11,157,[I]: Budgeted quantity | [K]: 50000 | [L]: kgs
+28.11,158,[I]: Budgeted material cost | [K]: 125000 | [L]: $
+28.11,159,[I]: Actual production | [K]: 27000 | [L]: units
+28.11,161,[I]: Std material cost per unit | [K]: 125000/25000 | [L]: 5 | [M]: $ per unit
+28.11,163,[I]: Std qty of materials per unit | [K]: 50000/25000 | [L]: 2 | [M]: kg per unit
+28.11,164,[I]: Std cost per kg | [K]: 125000/50000 | [L]: 2.5 | [M]: $ per kg
+28.11,165,[I]: Std material cost per unit | [K]: 2 kgs @ $2.5 | [L]: 5 | [M]: $ per unit
+28.11,168,[I]: Total material cost variance | [M]: $
+28.11,169,[I]: Flexed | [J]: Actual units * std mat cost per unit | [L]: 27000 *$5 | [M]: 135000
+28.11,170,[I]: Actual | [J]: Actual cost | [L]: 53000 *2.38 | [M]: 126140
+28.11,171,[M]: 8860 | [N]: $ F
+28.11,173,[I]: Material price variances | [N]: $
+28.11,174,[I]: Actual qty purchased * std cost per kg | [L]: 53000 kgs * $2.5 | [N]: 132500
+28.11,175,[I]: Actual qty purchased * actual cost per kg | [L]: 53000 kgs *$2.38 | [N]: 126140
+28.11,176,[N]: 6360 | [O]: $ F
+28.11,178,[I]: Material usage variance
+28.11,179,[I]: For actual production - std usage | [K]: 27000 units * 2 kg per unit | [M]: 54000 | [N]: kgs
+28.11,180,[I]: Actual usage | [M]: 53000 | [N]: kgs
+28.11,181,[M]: 1000 | [N]: kgs F
+28.11,182,[K]: Std material cost | [M]: 2.5 | [N]: $ per kg
+28.11,183,[M]: 2500 | [N]: $ F
+28.11,186,[I]: Total labor cost variance
+28.11,187,[I]: Labor rate variance
+28.11,188,[I]: Labor efficiency variance
+28.11,189,[I]: Labor idle time variance
+28.11,191,[G]: Illustration 2 | [I]: Total labor cost variance | [K]: $
+28.11,192,[I]: Flexed | [J]: 1000 units * $10 | [K]: 10000
+28.11,193,[I]: Actual | [K]: 8900
+28.11,194,[K]: 1100 | [L]: $ F
+28.11,196,[I]: Labor rate variance | [L]: $
+28.11,197,[I]: Actual labor time (including idle time) | [K]: 2300 hrs * $5 | [L]: 11500
+28.11,198,[I]: Actual labor cost incurred | [L]: 8900
+28.11,199,[L]: 2600 | [M]: $ F
+28.11,200,[I]: Labor efficiency variance
+28.11,201,[I]: Std hrs | [J]: Actual pdn * std hrs per unit | [K]: 1000 units * 2 hrs | [L]: 2000 | [M]: hrs
+28.11,202,[I]: Actual hrs | [L]: 2300 | [M]: hrs
+28.11,203,[L]: 300 | [M]: hrs
+28.11,204,[K]: Std labor cost per hr | [L]: 5 | [M]: $ per hr
+28.11,205,[L]: 1500 | [M]: $ A
+28.11,207,[I]: Activity 2
+28.11,208,[J]: Budgeted units | [K]: 3000 | [L]: units
+28.11,209,[J]: Budgeted labor hrs | [K]: 12000 | [L]: hrs
+28.11,210,[J]: Std labor hrs per unit | [K]: 4 | [L]: hrs per unit
+28.11,211,[J]: Std labor cost per hr | [K]: 12.5 | [L]: $ per hr
+28.11,212,[J]: Actual production | [K]: 2195 | [L]: units
+28.11,213,[J]: Actual hours | [K]: 9200 | [L]: hrs
+28.11,214,[J]: Actual labor cost incurred | [K]: 110750 | [L]: $
+28.11,216,[J]: Total labor cost variance
+28.11,217,[I]: Flexed | [J]: Actual pdn * std labor cost | [K]: 2195 units * 4 hrs *$12.5 | [M]: 109750
+28.11,218,[I]: Actual | [J]: Actual labor cost | [M]: 110750
+28.11,219,[M]: 1000 | [N]: $ A
+28.11,221,[J]: Labor rate variance
+28.11,222,[J]: Actual hrs * std rate per hr | [K]: 9200 hrs * $12.5 | [M]: 115000 | [N]: $
+28.11,223,[J]: Actual cost incurred | [M]: 110750 | [N]: $
+28.11,224,[M]: 4250 | [N]: $ F
+28.11,226,[J]: Labor efficiency variance
+28.11,227,[J]: Actual pdn * std hr | [K]: 2195 units * 4 hrs | [M]: 8780 | [N]: hrs
+28.11,228,[J]: Actual hrs  (exclude idle time) | [M]: 9200 | [N]: hrs
+28.11,229,[M]: 420 | [N]: hrs
+28.11,230,[K]: Std labor cost per hr | [M]: 12.5
+28.11,231,[M]: 5250 | [N]: $ A
+28.11,232,[J]: Illustration 3
+28.11,233,[K]: Idle time variance
+28.11,235,[K]: Total actual hours paid | [M]: 1500
+28.11,236,[K]: Actual hrs worked | [M]: 1375
+28.11,237,[K]: idle time | [M]: 125 | [N]: hrs
+28.11,238,[K]: Std labor cost per hr | [M]: 15
+28.11,239,[M]: 1875 | [N]: $ A
+28.11,241,[J]: Variable OH variance
+28.11,242,[K]: Total variable OH variance | [O]: $
+28.11,243,[J]: Flexed | [K]: Actual units * std hrs * variable OH rate per hr | [N]: = | [O]: 3000
+28.11,244,[J]: Actual | [K]: Actual var OH expenditure incurred | [N]: = | [O]: 3075
+28.11,245,[O]: 75 | [P]: $ A
+28.11,246,[J]: Variable OH efficiency variance
+28.11,247,[K]: Std hrs for actual pdn | [L]: 1000 units * 2hrs | [N]: = | [O]: 2000 | [P]: hrs
+28.11,248,[K]: Actual hrs worked | [N]: = | [O]: 1960 | [P]: hrs
+28.11,250,[K]: Labor efficiency variance in hrs | [O]: 40 | [P]: hrs F
+28.11,251,[K]: Std variable OH rate per hr | [O]: 1.5 | [P]: $
+28.11,252,[O]: 60 | [P]: $ F
+28.11,253,[J]: Variable OH expenditure variance
+28.11,254,[J]: Actual total hrs worked (exclude idle time) * std variable OH rate per hr | [N]: 1960 hrs *1.5 | [O]: 2940
+28.11,255,[J]: Actual variable OH expenditure | [N]: 1960 hrs * | [O]: 3075
+28.11,256,[O]: 135 | [P]: $ A
+28.11,258,[L]: Variable OH expenditure variance | [O]: 135 | [P]: $ A
+28.11,259,[L]: Variable OH efficiency variance | [O]: 60 | [P]: $ F
+28.11,260,[L]: Total variable OH variance | [O]: 75 | [P]: $ A
+28.11,263,[J]: Activity 4
+28.11,264,[K]: Total variable OH variance | [O]: $
+28.11,265,[K]: Flexed | [L]: 5000 units *4 hrs * $2 | [N]: = | [O]: 40000
+28.11,266,[K]: Actual | [O]: 42100
+28.11,267,[O]: 2100 | [P]: $ A
+28.11,268,[K]: Variable OH efficiency variance
+28.11,269,[K]: Std hrs for actual pdn | [M]: 5000* 4 hrs | [N]: = | [O]: 20000 | [P]: hrs
+28.11,270,[K]: Actual hrs worked | [O]: 20500 | [P]: hrs (exclude idle time)
+28.11,271,[O]: 500 | [P]: hrs A
+28.11,272,[L]: Std variable OH rate per hr | [O]: 2
+28.11,273,[O]: 1000 | [P]: $ A
+28.11,274,[K]: Variable OH expenditure variance
+28.11,275,[K]: Actual hrs worked | [L]: 20500 hrs * $2 each | [O]: 41000 | [P]: $
+28.11,276,[O]: 42100 | [P]: $
+28.11,277,[O]: 1100 | [P]: $ A
+28.11,278,[J]: Illustration 5
+28.11,279,[J]: Marginal cost - Fixed OH variance
+28.11,280,[L]: Budgeted fixed OH
+28.11,281,[L]: Actual fixed OH
+28.11,282,[L]: Fixed OH expenditure variance
+28.11,284,[J]: Absorption costing (AC)
+28.11,285,[K]: Total fixed OH variance
+28.11,286,[J]: Flexed | [K]: Actual production * OAR per unit | [M]: = | [N]: Absorbed OH
+28.11,287,[J]: Actual | [K]: Actual fixed OH incurred | [N]: Actual OH
+28.11,288,[N]: Under/(Over)  absorption
+28.11,289,[N]: Under - Adverse -Debit
+28.11,290,[N]: Over -credit -favorable
+28.11,292,[J]: OAR per unit | [K]: = | [L]: Budgeted OH | [M]: = | [N]: Actual OH | [O]: -Fixed OH exp variance
+28.11,293,[L]: Budgeted units | [M]: = | [N]: Actual units | [O]: -Fixed OH volume variance
+28.11,295,[K]: Difference btw the numerators
+28.11,296,[L]: Budgeted OH
+28.11,297,[L]: Actual OH
+28.11,298,[L]: Fixed OH expenditure variance
+28.11,300,[K]: Difference btw the denominators
+28.11,301,[L]: Fixed OH volume variance
+28.11,302,[L]: Budgeted units
+28.11,303,[L]: Actual units
+28.11,304,[L]: Variance in units
+28.11,305,[L]: OAR per unit
+28.11,306,[L]: Variance in $
+28.11,308,[L]: Fixed OH volume efficiency variance
+28.11,309,[M]: labor efficiency variance in hours
+28.11,310,[M]: OAR per hr
+28.11,311,[M]: Fixed OH volume efficiency variance
+28.11,313,[L]: Fixed OH volume capacity variance
+28.11,314,[M]: Budgeted hours
+28.11,315,[M]: Actual hours
+28.11,316,[M]: Variance in hours
+28.11,317,[M]: OAR per hr
+28.11,318,[M]: Variance in $
+28.11,320,[L]: Fixed OH variances
+28.11,322,[J]: MC | [P]: AC
+28.11,323,[J]: Fixed OH expenditure variance | [P]: Total fixed OH variance (under/over absorption)
+28.11,324,[J]: (Budgeted - Actual OH)
+28.11,325,[P]: Fixed OH expenditure variance | [S]: Budgeted - Actual OH
+28.11,326,[P]: Fixed OH volume variance | [S]: Budgeted -Actual units
+28.11,328,[Q]: Fixed OH volume efficiency -labor effieiciency in hrs*OAR per hr
+28.11,329,[Q]: Fixed OH volume capacity - Budgeted -Actual hrs*OAR per hr
+28.11,331,[L]: 300 | [M]: 10 | [N]: 3000 | [O]: hrs
+28.11,332,[N]: 2 | [O]: hrs per unit
+28.11,334,[N]: 1500 | [O]: units
+28.11,336,[N]: 3000 | [P]: 2000 | [Q]: units
+28.11,337,[N]: 3
+28.11,339,[N]: 1000 | [O]: units
+28.11,341,[N]: 2000 | [O]: kgs | [P]: 0.1
+28.11,342,[N]: 1800 | [O]: kgs | [P]: 1800 | [Q]: units
+28.11,344,[N]: 1600 | [O]: kgs | [P]: 1600 | [Q]: units
+28.11,347,[K]: Saturday | [L]: 3 chapters | [M]: 2.5 hrs | [O]: 7.5 | [P]: hours | [Q]: Estimate (Budgeted hrs)
+28.11,348,[L]: 3 chapters | [O]: 10 | [P]: hours
+28.11,349,[O]: 2.5 | [P]: hrs Adverse efficiency
+28.11,351,[O]: 2.5 | [P]: hrs favorable capacity
+28.11,353,[L]: Output -Production volume  = efficiency * capacity
+29.11,5,[E]: Total labor cost variance
+29.11,6,[E]: Labor rate variance
+29.11,7,[E]: Labor efficiency variance
+29.11,8,[E]: Labor idle time variance
+29.11,10,[C]: Illustration 2 | [E]: Total labor cost variance | [G]: $
+29.11,11,[E]: Flexed | [F]: 1000 units * $10 | [G]: 10000
+29.11,12,[E]: Actual | [G]: 8900
+29.11,13,[G]: 1100 | [H]: $ F
+29.11,15,[E]: Labor rate variance | [H]: $
+29.11,16,[E]: Actual labor time (including idle time) | [G]: 2300 hrs * $5 | [H]: 11500
+29.11,17,[E]: Actual labor cost incurred | [H]: 8900
+29.11,18,[H]: 2600 | [I]: $ F
+29.11,19,[E]: Labor efficiency variance
+29.11,20,[E]: Std hrs | [F]: Actual pdn * std hrs per unit | [G]: 1000 units * 2 hrs | [H]: 2000 | [I]: hrs
+29.11,21,[E]: Actual hrs | [H]: 2300 | [I]: hrs
+29.11,22,[H]: 300 | [I]: hrs
+29.11,23,[G]: Std labor cost per hr | [H]: 5 | [I]: $ per hr
+29.11,24,[H]: 1500 | [I]: $ A
+29.11,26,[E]: Activity 2
+29.11,27,[F]: Budgeted units | [G]: 3000 | [H]: units
+29.11,28,[F]: Budgeted labor hrs | [G]: 12000 | [H]: hrs
+29.11,29,[F]: Std labor hrs per unit | [G]: 4 | [H]: hrs per unit
+29.11,30,[F]: Std labor cost per hr | [G]: 12.5 | [H]: $ per hr
+29.11,31,[F]: Actual production | [G]: 2195 | [H]: units
+29.11,32,[F]: Actual hours | [G]: 9200 | [H]: hrs
+29.11,33,[F]: Actual labor cost incurred | [G]: 110750 | [H]: $
+29.11,35,[F]: Total labor cost variance
+29.11,36,[E]: Flexed | [F]: Actual pdn * std labor cost | [G]: 2195 units * 4 hrs *$12.5 | [I]: ####
+29.11,37,[E]: Actual | [F]: Actual labor cost | [I]: ####
+29.11,38,[I]: 1000 | [J]: $ A
+29.11,40,[F]: Labor rate variance
+29.11,41,[F]: Actual hrs * std rate per hr | [G]: 9200 hrs * $12.5 | [I]: #### | [J]: $
+29.11,42,[F]: Actual cost incurred | [I]: #### | [J]: $
+29.11,43,[I]: 4250 | [J]: $ F
+29.11,45,[F]: Labor efficiency variance
+29.11,46,[F]: Actual pdn * std hr | [G]: 2195 units * 4 hrs | [I]: 8780 | [J]: hrs
+29.11,47,[F]: Actual hrs  (exclude idle time) | [I]: 9200 | [J]: hrs
+29.11,48,[I]: 420 | [J]: hrs
+29.11,49,[G]: Std labor cost per hr | [I]: 12.5
+29.11,50,[I]: 5250 | [J]: $ A
+29.11,51,[F]: Illustration 3
+29.11,52,[G]: Idle time variance
+29.11,54,[G]: Total actual hours paid | [I]: 1500
+29.11,55,[G]: Actual hrs worked | [I]: 1375
+29.11,56,[G]: idle time | [I]: 125 | [J]: hrs
+29.11,57,[G]: Std labor cost per hr | [I]: 15
+29.11,58,[I]: 1875 | [J]: $ A
+29.11,60,[F]: Variable OH variance
+29.11,61,[G]: Total variable OH variance | [K]: $
+29.11,62,[F]: Flexed | [G]: Actual units * std hrs * variable OH rate per hr | [J]: = | [K]: 3000
+29.11,63,[F]: Actual | [G]: Actual var OH expenditure incurred | [J]: = | [K]: 3075
+29.11,64,[K]: 75 | [L]: $ A
+29.11,65,[F]: Variable OH efficiency variance
+29.11,66,[G]: Std hrs for actual pdn | [H]: 1000 units * 2hrs | [J]: = | [K]: 2000 | [L]: hrs
+29.11,67,[G]: Actual hrs worked | [J]: = | [K]: 1960 | [L]: hrs
+29.11,69,[G]: Labor efficiency variance in hrs | [K]: 40 | [L]: hrs F
+29.11,70,[G]: Std variable OH rate per hr | [K]: 1.5 | [L]: $
+29.11,71,[K]: 60 | [L]: $ F
+29.11,72,[F]: Variable OH expenditure variance
+29.11,73,[F]: Actual total hrs worked (exclude idle time) * std variable OH rate per hr | [J]: 1960 hrs *1.5 | [K]: 2940
+29.11,74,[F]: Actual variable OH expenditure | [J]: 1960 hrs * | [K]: 3075
+29.11,75,[K]: 135 | [L]: $ A
+29.11,77,[H]: Variable OH expenditure variance | [K]: 135 | [L]: $ A
+29.11,78,[H]: Variable OH efficiency variance | [K]: 60 | [L]: $ F
+29.11,79,[H]: Total variable OH variance | [K]: 75 | [L]: $ A
+29.11,82,[F]: Activity 4
+29.11,83,[G]: Total variable OH variance | [K]: $
+29.11,84,[G]: Flexed | [H]: 5000 units *4 hrs * $2 | [J]: = | [K]: 40000
+29.11,85,[G]: Actual | [K]: 42100
+29.11,86,[K]: 2100 | [L]: $ A
+29.11,87,[G]: Variable OH efficiency variance
+29.11,88,[G]: Std hrs for actual pdn | [I]: 5000* 4 hrs | [J]: = | [K]: 20000 | [L]: hrs
+29.11,89,[G]: Actual hrs worked | [K]: 20500 | [L]: hrs (exclude idle time)
+29.11,90,[K]: 500 | [L]: hrs A
+29.11,91,[H]: Std variable OH rate per hr | [K]: 2
+29.11,92,[K]: 1000 | [L]: $ A
+29.11,93,[G]: Variable OH expenditure variance
+29.11,94,[G]: Actual hrs worked | [H]: 20500 hrs * $2 each | [K]: 41000 | [L]: $
+29.11,95,[K]: 42100 | [L]: $
+29.11,96,[K]: 1100 | [L]: $ A
+29.11,97,[F]: Illustration 5
+29.11,98,[F]: Marginal cost - Fixed OH variance
+29.11,99,[H]: Budgeted fixed OH
+29.11,100,[H]: Actual fixed OH
+29.11,101,[H]: Fixed OH expenditure variance
+29.11,103,[F]: Absorption costing (AC)
+29.11,104,[G]: Total fixed OH variance
+29.11,105,[F]: Flexed | [G]: Actual production * OAR per unit | [I]: = | [J]: Absorbed OH
+29.11,106,[F]: Actual | [G]: Actual fixed OH incurred | [J]: Actual OH
+29.11,107,[J]: Under/(Over)  absorption
+29.11,108,[J]: Under - Adverse -Debit
+29.11,109,[J]: Over -credit -favorable
+29.11,111,[F]: OAR per unit | [G]: = | [H]: Budgeted OH | [I]: = | [J]: Actual OH | [K]: -Fixed OH exp variance
+29.11,112,[H]: Budgeted units | [I]: = | [J]: Actual units | [K]: -Fixed OH volume variance
+29.11,114,[G]: Difference btw the numerators
+29.11,115,[H]: Budgeted OH
+29.11,116,[H]: Actual OH
+29.11,117,[H]: Fixed OH expenditure variance
+29.11,119,[G]: Difference btw the denominators
+29.11,120,[H]: Fixed OH volume variance
+29.11,121,[H]: Budgeted units
+29.11,122,[H]: Actual units
+29.11,123,[H]: Variance in units
+29.11,124,[H]: OAR per unit
+29.11,125,[H]: Variance in $
+29.11,127,[H]: Fixed OH volume efficiency variance
+29.11,128,[I]: labor efficiency variance in hours
+29.11,129,[I]: OAR per hr
+29.11,130,[I]: Fixed OH volume efficiency variance
+29.11,132,[H]: Fixed OH volume capacity variance
+29.11,133,[I]: Budgeted hours
+29.11,134,[I]: Actual hours
+29.11,135,[I]: Variance in hours
+29.11,136,[I]: OAR per hr
+29.11,137,[I]: Variance in $
+29.11,139,[H]: Fixed OH variances
+29.11,141,[F]: MC | [L]: AC
+29.11,142,[F]: Fixed OH expenditure variance | [L]: Total fixed OH variance (under/over absorption)
+29.11,143,[F]: (Budgeted - Actual OH)
+29.11,144,[L]: Fixed OH expenditure variance | [O]: Budgeted - Actual OH
+29.11,145,[L]: Fixed OH volume variance | [O]: Budgeted -Actual units
+29.11,147,[M]: Fixed OH volume efficiency -labor effieiciency in hrs*OAR per hr
+29.11,148,[M]: Fixed OH volume capacity - Budgeted -Actual hrs*OAR per hr
+29.11,150,[H]: 300 | [I]: 10 | [J]: 3000 | [K]: hrs
+29.11,151,[J]: 2 | [K]: hrs per unit
+29.11,153,[J]: 1500 | [K]: units
+29.11,155,[J]: 3000 | [L]: 2000 | [M]: units
+29.11,156,[J]: 3
+29.11,158,[J]: 1000 | [K]: units
+29.11,160,[J]: 2000 | [K]: kgs | [L]: 0.1
+29.11,161,[J]: 1800 | [K]: kgs | [L]: 1800 | [M]: units
+29.11,163,[J]: 1600 | [K]: kgs | [L]: 1600 | [M]: units
+29.11,166,[G]: Saturday | [H]: 3 chapters | [I]: 2.5 hrs | [K]: 7.5 | [L]: hours | [M]: Estimate (Budgeted hrs)
+29.11,167,[H]: 3 chapters | [K]: 10 | [L]: hours
+29.11,168,[K]: 2.5 | [L]: hrs Adverse efficiency
+29.11,170,[K]: 2.5 | [L]: hrs favorable capacity
+29.11,172,[H]: Output -Production volume  = efficiency * capacity
+29.11,175,[F]: Sales variances
+29.11,176,[G]: Total sales variance | [I]: = | [J]: Budgeted revenue - Actual revenue | [P]: 3900 | [Q]: $
+29.11,178,[G]: Sales volume variance | [I]: = | [J]: (Budgeted volume - Actual volume) * std profit/std contribution | [P]: 900 | [Q]: $ A
+29.11,180,[G]: Sales price variance | [I]: = | [J]: Actual volume of sales * std SP | [M]: = | [N]: Std revenue | [P]: 30000
+29.11,181,[J]: Actual sales revenue | [N]: Actual revenue | [P]: 30600
+29.11,182,[P]: 600 | [Q]: $ F
+29.11,184,[G]: Activity 6
+29.11,185,[J]: Std SP per unit | [L]: 5.1 | [M]: (51000/10000)
+29.11,187,[J]: Actual units * std SP | [L]: 51510 | [M]: $
+29.11,188,[J]: Actual revenue | [L]: 52520 | [M]: $
+29.11,189,[L]: 1010 | [M]: $ F
+29.11,192,[H]: Reconciliation statement or operating statement
+29.11,193,[G]: AC | [I]: Budgeted profit | [K]: xxx | [L]: 10000
+29.11,194,[I]: Add/less: sales volume variance | [K]: xx/(xx) | [L]: 100
+29.11,195,[I]: Std profit for actual sales | [L]: 10100
+29.11,196,[I]: Add/Less: sales price | [K]: xx/(xx)
+29.11,197,[I]: Add/Less: Material price | [K]: xx/(xx)
+29.11,198,[I]: Add/Less: Material usage | [K]: xx/(xx)
+29.11,199,[I]: Add/Less: Labor rate | [K]: xx/(xx)
+29.11,200,[I]: Add/Less: Labor efficiencienct | [K]: xx/(xx)
+29.11,201,[I]: Add/Less: Variable OH exp | [K]: xx/(xx)
+29.11,202,[I]: Add/Less: Variable OH efficiency | [K]: xx/(xx)
+29.11,203,[I]: Add/Less: Fixed OH exp | [K]: xx/(xx)
+29.11,204,[I]: Add/Less: Fixed OH volume efficiency | [K]: xx/(xx)
+29.11,205,[I]: Add/Less: Fixed OH volume capacity | [K]: xx/(xx)
+29.11,206,[I]: Actual profit | [L]: 8500 | [M]: $
+29.11,208,[G]: MC | [I]: Budgeted contribution | [K]: xxx
+29.11,209,[I]: Add/Less - Sales volume contribution var
+29.11,210,[I]: Std contribution for actual sales | [K]: xxx
+29.11,211,[I]: Add/Less: sales price
+29.11,212,[I]: Add/Less: Material price
+29.11,213,[I]: Add/Less: Material usage
+29.11,214,[I]: Add/Less: Labor rate
+29.11,215,[I]: Add/Less: Labor efficiencienct
+29.11,216,[I]: Add/Less: Variable OH exp
+29.11,217,[I]: Add/Less: Variable OH efficiency
+29.11,219,[I]: Actual contribution | [K]: xxx
+29.11,220,[I]: Less: Budgeted fixed OH
+29.11,221,[I]: Adjusted for: fixed OH exp variance
+29.11,223,[I]: Actual profit
+29.11,226,[I]: Actual contribution
+29.11,227,[I]: Less: Actual Fixed OH
+29.11,228,[I]: Actual profit
+29.11,233,[I]: Homework
+29.11,234,"[J]: Illustration 7, Activity 7, Activity 10"
+29.11,235,[J]: Do Essential reading for variances
+29.11,238,[I]: Illustration 8
+29.11,239,[J]: Actual hrs * Std rate | [K]: 52000
+29.11,240,[J]: Actual hrs * Actual rate | [K]: 52416 | [L]: $ | [M]: 10400 hrs | [N]: 5.04 | [O]: $ per hr
+29.11,241,[K]: 416 | [L]: A
+29.11,244,[I]: Activity 9
+29.11,245,[J]: Std labor cost for actual hours | [L]: 109200 | [M]: $ (std) | [N]: 28000 hrs | [O]: 3.9 | [P]: $ per hr
+29.11,246,[J]: Actual labor cost | [L]: 117600 | [M]: $
+29.11,247,[J]: Labor rate variance | [L]: 8400 | [M]: A
+29.11,250,[J]: Labor efficiency variance | [L]: 3900 | [M]: $ A
+29.11,251,[J]: Std rate per hr | [L]: 3.9
+29.11,252,[J]: Labor efficiciency in hrs | [L]: 1000 | [M]: hrs A
+29.11,253,[J]: Actual hrs worked | [L]: 28000 | [M]: hrs
+29.11,254,[J]: Std hrs for actual pdn | [L]: 27000 | [M]: hrs

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import {
   generateQuestionLabPack,
   generateTutorReply,
+  getModelFailoverStatus,
   isQuotaExhaustedError,
   mapUpstreamError,
   markStudentWorking,
@@ -95,6 +96,11 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  app.get('/api/ai/models', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(getModelFailoverStatus());
+  });
+
   // Streaming SSE endpoint for ultra-low time-to-first-token tutor replies
   app.post('/api/tutor/stream', async (req, res) => {
     const clientIp = req.ip || 'local';
@@ -134,7 +140,11 @@ async function startServer() {
       const result = await streamTutorReply(payload, (chunkText) => {
         writeEvent('chunk', { text: chunkText });
       });
-      writeEvent('done', { cached: result.cached, model: result.model });
+      writeEvent('done', {
+        cached: result.cached,
+        model: result.model,
+        switchedFrom: result.switchedFrom,
+      });
     } catch (err) {
       const mapped = mapUpstreamError(err);
       writeEvent('error', { status: mapped.status, message: mapped.message });
@@ -161,6 +171,7 @@ async function startServer() {
         reply: result.text,
         cached: result.cached,
         model: result.model,
+        switchedFrom: result.switchedFrom,
       });
     } catch (err) {
       const mapped = mapUpstreamError(err);

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { TOPIC_DRILLS } from '../src/data/accaData.ts';
+import { CHAPTER_LECTURE_NOTES_SEED } from './classNotesSeed.ts';
 import type {
   KbSearchHit,
   KnowledgeBaseStats,
@@ -112,6 +113,18 @@ export interface BppSyllabusIndexRow {
   topic_name: string;
   marks: number | null;
   time_allocation_mins: number | null;
+}
+
+export interface ChapterLectureNoteRow {
+  note_id: number;
+  chapter_ref: string;
+  area_code: SyllabusArea;
+  session_date: string;
+  topic: string;
+  explanation_summary: string;
+  analogies_and_rules: string;
+  worked_examples: string;
+  source_file: string;
 }
 
 export interface MathLookupResult {
@@ -270,6 +283,17 @@ function ensureSupplementalTables(db: DatabaseSync): void {
       correct_answer TEXT,
       explanation TEXT,
       marks INTEGER
+    );
+    CREATE TABLE IF NOT EXISTS chapter_lecture_notes (
+      note_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      chapter_ref TEXT NOT NULL,
+      area_code TEXT NOT NULL,
+      session_date TEXT NOT NULL,
+      topic TEXT NOT NULL,
+      explanation_summary TEXT NOT NULL,
+      analogies_and_rules TEXT NOT NULL,
+      worked_examples TEXT NOT NULL,
+      source_file TEXT NOT NULL
     );
   `);
 }
@@ -485,6 +509,56 @@ function seedTopicDrillsIntoFts(db: DatabaseSync): void {
   }
 }
 
+function seedChapterLectureNotes(db: DatabaseSync): void {
+  ensureSupplementalTables(db);
+  const existing = db
+    .prepare('SELECT count(*) as c FROM chapter_lecture_notes')
+    .get() as { c: number };
+  if (existing && existing.c >= CHAPTER_LECTURE_NOTES_SEED.length) return;
+
+  const insertNote = db.prepare(
+    `INSERT INTO chapter_lecture_notes
+      (chapter_ref, area_code, session_date, topic, explanation_summary, analogies_and_rules, worked_examples, source_file)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  const insertFts = db.prepare(
+    'INSERT INTO kb_search (entity_type, ref_id, area_code, title, body) VALUES (?, ?, ?, ?, ?)'
+  );
+
+  db.exec('BEGIN TRANSACTION');
+  try {
+    db.exec('DELETE FROM chapter_lecture_notes');
+    db.exec("DELETE FROM kb_search WHERE entity_type = 'lecture_note'");
+
+    CHAPTER_LECTURE_NOTES_SEED.forEach((note, idx) => {
+      const refId = idx + 1;
+      insertNote.run(
+        note.chapterRef,
+        note.areaCode,
+        note.sessionDate,
+        note.topic,
+        note.explanationSummary,
+        note.analogiesAndRules,
+        note.workedExamples,
+        note.sourceFile
+      );
+      const body = `${note.explanationSummary} ${note.analogiesAndRules} Worked Illustration: ${note.workedExamples}`;
+      insertFts.run(
+        'lecture_note',
+        refId,
+        note.areaCode,
+        `[${note.chapterRef}] ${note.topic}`,
+        body
+      );
+    });
+
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+}
+
 export function getKnowledgeDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
 
@@ -513,6 +587,7 @@ export function getKnowledgeDb(): DatabaseSync {
 
   mergeLegacyKaplanBppDump(db);
   seedTopicDrillsIntoFts(db);
+  seedChapterLectureNotes(db);
 
   dbInstance = db;
   return db;
@@ -630,6 +705,9 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
   const suppConceptsCount = (
     db.prepare('SELECT count(*) as c FROM supplemental_concepts').get() as { c: number }
   ).c;
+  const lectureNotesCount = (
+    db.prepare('SELECT count(*) as c FROM chapter_lecture_notes').get() as { c: number }
+  ).c;
   const formulasCount = (db.prepare('SELECT count(*) as c FROM formulas').get() as { c: number }).c;
   const trapsCount = (db.prepare('SELECT count(*) as c FROM examiner_traps').get() as { c: number }).c;
   const masterQuestionsCount = (
@@ -671,9 +749,9 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
   return {
     engine: 'ACCA MA Master SQLite 3 + FTS5 (BM25)',
     areasCount,
-    sourcesCount,
+    sourcesCount: sourcesCount + (lectureNotesCount > 0 ? 1 : 0),
     chaptersCount,
-    conceptsCount: chaptersCount + suppConceptsCount,
+    conceptsCount: chaptersCount + suppConceptsCount + lectureNotesCount,
     formulasCount,
     trapsCount,
     practiceQuestionsCount: masterQuestionsCount + suppQuestionsCount,
@@ -683,7 +761,10 @@ export function getKnowledgeBaseStats(): KnowledgeBaseStats {
     syllabusIndexCount,
     architectureRulesCount,
     ftsIndexedDocs,
-    publishers: categoryRows.map((r) => r.category),
+    publishers: [
+      ...categoryRows.map((r) => r.category),
+      ...(lectureNotesCount > 0 ? ['Classroom Chapter Notes'] : []),
+    ],
   };
 }
 
@@ -919,10 +1000,11 @@ export function getTutorRagContext(message: string, area: SyllabusFilter): strin
   const db = getKnowledgeDb();
   const { directive } = classifyAccaQueryRoute(message);
 
-  // 1. Search across all high-value Master & supplemental records
+  // 1. Search across all high-value Master, Classroom Lecture Notes & Supplemental records
   const hits = searchKnowledgeBase(message, {
-    limit: 6,
+    limit: 8,
     entityTypes: [
+      'lecture_note',
       'concept',
       'formula',
       'examiner_trap',
@@ -930,6 +1012,12 @@ export function getTutorRagContext(message: string, area: SyllabusFilter): strin
       'supplemental_concept',
       'supplemental_question',
     ],
+  });
+
+  const lectureHits = searchKnowledgeBase(message, {
+    limit: 2,
+    entityTypes: ['lecture_note'],
+    area: area !== 'ALL' ? area : undefined,
   });
 
   const inferredArea: SyllabusArea =
@@ -947,7 +1035,34 @@ export function getTutorRagContext(message: string, area: SyllabusFilter): strin
     );
   }
 
-  // 3. Examiner Trap Intercepts for the active area
+  // 3. Dedicated Classroom Chapter Notes (analogies, mnemonics & worked classroom illustrations)
+  let lectureRows: ChapterLectureNoteRow[] = [];
+  if (lectureHits.length > 0) {
+    const ids = lectureHits.map((h) => h.refId).filter((id) => Number.isInteger(id) && id > 0);
+    if (ids.length > 0) {
+      const ph = ids.map(() => '?').join(', ');
+      lectureRows = db
+        .prepare(`SELECT * FROM chapter_lecture_notes WHERE note_id IN (${ph})`)
+        .all(...ids) as unknown as ChapterLectureNoteRow[];
+    }
+  }
+  if (lectureRows.length === 0) {
+    lectureRows = db
+      .prepare('SELECT * FROM chapter_lecture_notes WHERE area_code = ? ORDER BY note_id ASC LIMIT 2')
+      .all(inferredArea) as unknown as ChapterLectureNoteRow[];
+  }
+  if (lectureRows.length > 0) {
+    lines.push(
+      `=== CLASSROOM CHAPTER EXPLANATIONS, ANALOGIES & WORKED ILLUSTRATIONS ===\n${lectureRows
+        .map(
+          (n) =>
+            `- [${n.chapter_ref} · ${n.topic}]\n  Core Explanation: ${n.explanation_summary}\n  Classroom Analogies & Rules: ${n.analogies_and_rules}\n  Worked Illustrations: ${n.worked_examples}`
+        )
+        .join('\n')}`
+    );
+  }
+
+  // 4. Examiner Trap Intercepts for the active area
   const traps = db
     .prepare('SELECT * FROM examiner_traps WHERE area_code = ? ORDER BY trap_id ASC')
     .all(inferredArea) as unknown as MasterTrapRow[];
@@ -962,20 +1077,23 @@ export function getTutorRagContext(message: string, area: SyllabusFilter): strin
     );
   }
 
-  // 4. Official ACCA Math Tables exact SQLite lookup (PV, Annuity, Normal Z)
+  // 5. Official ACCA Math Tables exact SQLite lookup (PV, Annuity, Normal Z)
   const mathBlock = extractMathLookupContext(message, inferredArea);
   if (mathBlock) {
     lines.push(mathBlock);
   }
 
-  // 5. Top BM25 FTS5 matches from Master + Supplemental SQLite DB
-  if (hits.length > 0) {
+  // 6. Top BM25 FTS5 matches from Master + Supplemental SQLite DB
+  const nonDuplicateHits = hits.filter(
+    (h) => !(h.entityType === 'lecture_note' && lectureRows.some((r) => r.note_id === h.refId))
+  );
+  if (nonDuplicateHits.length > 0) {
     lines.push('=== RETRIEVED MASTER SQLITE KNOWLEDGE BASE (FTS5 BM25 MATCHES) ===');
-    for (const hit of hits) {
+    for (const hit of nonDuplicateHits.slice(0, 6)) {
       const snippet = hit.body.length > 560 ? `${hit.body.slice(0, 560)}...` : hit.body;
       lines.push(`- [${hit.entityType.toUpperCase()} · Area ${hit.area}] ${hit.title}: ${snippet}`);
     }
-  } else {
+  } else if (lectureRows.length === 0) {
     const areaChapters = db
       .prepare('SELECT * FROM study_concepts WHERE area_code = ? ORDER BY concept_id ASC LIMIT 3')
       .all(inferredArea) as unknown as MasterStudyConceptRow[];
@@ -1106,11 +1224,29 @@ export function getQuestionLabDbGrounding(params: {
     );
   }
 
-  // 5. Student Custom Focus FTS5 Retrieval
+  // 5. Classroom Chapter Teaching Notes for the target areas
+  const classNotes = db
+    .prepare(
+      `SELECT * FROM chapter_lecture_notes WHERE area_code IN (${areaPlaceholders}) ORDER BY note_id ASC LIMIT 4`
+    )
+    .all(...targetAreas) as unknown as ChapterLectureNoteRow[];
+  if (classNotes.length > 0) {
+    sourceLabels.push(`${classNotes.length} Classroom Chapter Notes`);
+    blocks.push(
+      `=== CLASSROOM CHAPTER TEACHING NOTES & WORKED PATTERNS ===\n${classNotes
+        .map(
+          (n) =>
+            `- [${n.chapter_ref}] ${n.topic}: ${n.analogies_and_rules.slice(0, 260)} | Worked pattern: ${n.worked_examples.slice(0, 220)}`
+        )
+        .join('\n')}`
+    );
+  }
+
+  // 6. Student Custom Focus FTS5 Retrieval
   if (params.customFocus && params.customFocus.trim().length > 2) {
     const ftsHits = searchKnowledgeBase(params.customFocus, {
-      limit: 5,
-      entityTypes: ['concept', 'formula', 'examiner_trap', 'question', 'supplemental_concept'],
+      limit: 6,
+      entityTypes: ['lecture_note', 'concept', 'formula', 'examiner_trap', 'question', 'supplemental_concept'],
     });
     if (ftsHits.length > 0) {
       sourceLabels.push(`${ftsHits.length} FTS5 Focus Hits`);

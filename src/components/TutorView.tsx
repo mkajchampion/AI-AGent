@@ -432,6 +432,18 @@ export function TutorView({
                   : m
               )
             );
+          } else if (eventName === 'done') {
+            if (
+              typeof parsedData.switchedFrom === 'string' &&
+              typeof parsedData.model === 'string' &&
+              parsedData.switchedFrom !== parsedData.model
+            ) {
+              const targetLabel =
+                parsedData.model === 'sqlite-fts5-kb'
+                  ? 'offline ACCA SQLite Knowledge Base'
+                  : parsedData.model;
+              onToast(`Rate limit reached — switched automatically to ${targetLabel}`);
+            }
           } else if (eventName === 'error') {
             throw new Error(parsedData.message || 'AI Tutor error.');
           }
@@ -450,8 +462,23 @@ export function TutorView({
           const errBody = await fallbackRes.json().catch(() => ({}));
           throw new Error(errBody.error || `Tutor request failed (${fallbackRes.status})`);
         }
-        const fallbackJson = (await fallbackRes.json()) as { reply?: string };
+        const fallbackJson = (await fallbackRes.json()) as {
+          reply?: string;
+          model?: string;
+          switchedFrom?: string;
+        };
         accumulated = fallbackJson.reply || '';
+        if (
+          fallbackJson.switchedFrom &&
+          fallbackJson.model &&
+          fallbackJson.switchedFrom !== fallbackJson.model
+        ) {
+          const targetLabel =
+            fallbackJson.model === 'sqlite-fts5-kb'
+              ? 'offline ACCA SQLite Knowledge Base'
+              : fallbackJson.model;
+          onToast(`Rate limit reached — switched automatically to ${targetLabel}`);
+        }
       }
 
       const { cleanText, quizSet, diagramKey, customDiagram } = parseTutorReply(accumulated);
